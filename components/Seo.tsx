@@ -1,99 +1,45 @@
-// components/Seo.tsx
-// Site-wide tags only. Per-page title/description/canonical/og live in <PageSeo>,
-// rendered inside each page so they can override these when both target the same key.
 import Head from 'next/head';
+import { type PageName, useLang, useT } from '@/lib/i18n';
+import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from '@/lib/site';
 
-const SITE_URL = 'https://webwitch.click';
-
-const structuredData = {
+const graph = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: 'Web Witch',
-      url: SITE_URL,
-      logo: `${SITE_URL}/images/og-image.png`,
-      description:
-        'Boutique web studio for creative and spiritual businesses in Israel.',
-      founder: {
-        '@type': 'Person',
-        name: 'Julia Savransky-Perl',
-        jobTitle: 'Web Designer & Developer',
-      },
-      areaServed: { '@type': 'Country', name: 'Israel' },
-      knowsLanguage: ['he', 'en'],
-      sameAs: [
-        'https://github.com/Juliasavransky/',
-        'https://www.linkedin.com/in/julia-savransky-perl/',
-      ],
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/#service`,
-      name: 'Web Witch',
-      provider: { '@id': `${SITE_URL}/#organization` },
-      serviceType: [
-        'Web Design',
-        'Web Development',
-        'Marketing Automation',
-        'Brand Identity',
-      ],
-      areaServed: { '@type': 'Country', name: 'Israel' },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Web Witch Packages',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            name: 'הלחש / The Spell',
-            price: '4500',
-            priceCurrency: 'ILS',
-            description: 'Custom website + 1 automation. Delivery 14 business days.',
-          },
-          {
-            '@type': 'Offer',
-            name: 'הקלחת / The Cauldron',
-            price: '6500',
-            priceCurrency: 'ILS',
-            description:
-              'Full website + brand system + 3 automations. Delivery 21 business days.',
-          },
-          {
-            '@type': 'Offer',
-            name: 'הכישוף המלא / The Full Enchantment',
-            price: '9900',
-            priceCurrency: 'ILS',
-            description:
-              'Full rebrand + website + visual identity + 5 automations. Delivery 45 days.',
-          },
-        ],
-      },
-    },
-  ],
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#service`,
+  name: 'Web Witch',
+  url: SITE_URL,
+  description: 'Boutique web studio for creative and spiritual businesses in Israel.',
+  founder: { '@type': 'Person', name: 'Julia Savransky-Perl', jobTitle: 'Web Designer & Developer' },
+  areaServed: { '@type': 'Country', name: 'Israel' },
+  knowsLanguage: ['he', 'en'],
+  sameAs: [GITHUB_URL, LINKEDIN_URL],
 };
 
-const Seo = () => {
-  const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
-
+export default function Seo({ page }: { page: PageName }) {
+  const lang = useLang();
+  const { title, description } = useT().meta[page];
+  const url = `${SITE_URL}/${lang}/${page}`;
+  const image = `${SITE_URL}/images/og-image.png`;
   return (
     <Head>
-      <meta charSet="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <meta name="author" content="Julia Savransky-Perl | Web Witch" />
-      <meta name="publisher" content="Web Witch" />
-      {gscVerification && (
-        <meta name="google-site-verification" content={gscVerification} />
+      <title>{title}</title>
+      <meta name='description' content={description} />
+      <link rel='canonical' href={url} />
+      <link rel='alternate' hrefLang='he' href={`${SITE_URL}/he/${page}`} />
+      <link rel='alternate' hrefLang='en' href={`${SITE_URL}/en/${page}`} />
+      <link rel='alternate' hrefLang='x-default' href={`${SITE_URL}/he/${page}`} />
+      <meta property='og:type' content='website' />
+      <meta property='og:site_name' content='Web Witch' />
+      <meta property='og:title' content={title} />
+      <meta property='og:description' content={description} />
+      <meta property='og:url' content={url} />
+      <meta property='og:locale' content={lang === 'he' ? 'he_IL' : 'en_US'} />
+      <meta property='og:image' content={image} />
+      <meta name='twitter:card' content='summary_large_image' />
+      {process.env.NEXT_PUBLIC_GSC_VERIFICATION && (
+        <meta name='google-site-verification' content={process.env.NEXT_PUBLIC_GSC_VERIFICATION} />
       )}
-
-      <link rel="icon" href="/favicon.ico" />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
     </Head>
   );
-};
-
-export default Seo;
+}

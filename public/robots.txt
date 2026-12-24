@@ -25,4 +25,4 @@ Allow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://webwitch.click/sitemap.xml
+Sitemap: https://www.webwitch.click/sitemap.xml

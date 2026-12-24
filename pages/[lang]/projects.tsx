@@ -1,139 +1,32 @@
-import React from 'react';
-import {
-  ProjectsContainer,
-  ProjectsHeaderContainer,
-  ProjectsHeader,
-  SmallTitleContainer,
-  SmallTitle,
-  CardWrapper,
-} from '@/styles/projectsPageComponents';
-import {  MotionMainWrapper} from '../../styles/layoutComponents';
-import { useSmoothReady } from '@/hooks/useSmoothReady';
-import SplitText from '@/utils/splitText';
-import DecoTagSmart from '@/styles/decoTagSmart';
-import projectsList from '../../utils/projectList.json';
-import Card from '../../components/card';
-import { useSplitTextAnimation } from '../../hooks/useSplitTextAnimation';
-import { GetServerSideProps } from 'next';
-import { getDictionary, Lang } from '../../hooks/getDictionary';
-import { useTranslation } from '../../hooks/useTranslation';
-import TextWrapper from '../../components/TextWrapper';
-import { useCustomTheme } from '../../hooks/useTheme';
-import {DecoTagWrapper} from '../../styles/layoutComponents';
-import PageSeo from '@/components/PageSeo';
+import Image from 'next/image';
+import Seo from '@/components/Seo';
+import { projects } from '@/data/projects';
+import { langPaths, langProps, useLang, useT } from '@/lib/i18n';
+import styles from '@/styles/projects.module.css';
 
-const pageMeta = {
-  he: {
-    title: 'פורטפוליו — אתרים לעסקים יצירתיים ורוחניים | Web Witch',
-    description:
-      'עבודות של Web Witch: אתרים לנומרולוגית, חנות רוחנית, מתפרה פריזאית, סדנאות, ועוד. כל אתר מותאם אישית לוויב של הלקוחה.',
-  },
-  en: {
-    title: 'Portfolio — Websites for Creative & Spiritual Businesses | Web Witch',
-    description:
-      "Web Witch portfolio: websites for a numerologist, spiritual shop, Parisian atelier, workshops, and more. Every site custom-built to match the client's vibe.",
-  },
-};
+export const getStaticPaths = langPaths;
+export const getStaticProps = langProps;
 
-type ProjectsProps = {
-  lang: Lang;
-  initialDict: Record<string, string>;
-};
-
-function Projects({ lang, initialDict }: ProjectsProps) {
-  const { t } = useTranslation('projects', initialDict);
-  const projects = projectsList;
-  const { animateIndex, animateFont } = useSplitTextAnimation([t.title], lang);
-  const theme = useCustomTheme();
-    const { isFullyReady } = useSmoothReady({ delay: 300 });
-  
-
+export default function Projects() {
+  const lang = useLang();
+  const { projects: t, common } = useT();
   return (
-    <>
-      <PageSeo lang={lang} path="/projects" {...pageMeta[lang]} />
-        <MotionMainWrapper
-          isReady={isFullyReady}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isFullyReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-        >
-
-      <ProjectsContainer >
-        <ProjectsHeaderContainer >
-          <ProjectsHeader >
-            <DecoTagWrapper
-              text={'<h2>'}
-              isPrimaryTag={false}
-              style={{
-                position: 'absolute',
-                top: '0',
-                left: '0',
-              }}
-              />
-            <TextWrapper lang={lang}>
-              <SplitText
-                lang={lang}
-                initialDict={initialDict}
-                theme={theme}
-                text={t.title}
-                baseIndex={0}
-                animateIndex={isFullyReady ? animateIndex ?? null : null}
-                animateFont={isFullyReady ? animateFont ?? null : null}
-                style={{
-                  fontSize: `${theme.size.fontH2}`, 
-                }}
-                />
-            </TextWrapper>
-            <DecoTagWrapper
-              text={'</h2>'}
-              isPrimaryTag={true}
-              style={{
-                position: 'absolute',
-                right: '0',
-                bottom: '0',
-              }}
-              />
-          </ProjectsHeader>
-          <SmallTitleContainer>
-            <DecoTagSmart text={'<p>'} isPrimaryTag={false} />
-            <SmallTitle>{t.subtitle}</SmallTitle>
-            <DecoTagSmart text={'</p>'} isPrimaryTag={false} />
-          </SmallTitleContainer>
-        </ProjectsHeaderContainer>
-
-        <CardWrapper>
-          {projects.map((project) => {
-            return (
-              <div key={project.pageLink}>
-                <Card
-                  projectName={project.projectName?.[lang]}
-                  summary={project.summary?.[lang]}
-                  pageLink={project.pageLink}
-                  img={project.img}
-                  lang={lang}
-                />
-              </div>
-            );
-          })}
-        </CardWrapper>
-      </ProjectsContainer>
-      </MotionMainWrapper>
-    </>
+    <div className='page'>
+      <Seo page='projects' />
+      <h1>{t.title}</h1>
+      <p className='lead'>{t.lead}</p>
+      <ul className={styles.grid}>
+        {projects.map((project, i) => (
+          <li key={project.url}>
+            <a href={project.url} target='_blank' rel='noopener noreferrer'>
+              <Image src={project.img} alt='' width={1518} height={721} sizes='(min-width: 800px) 36rem, 92vw' priority={i < 2} />
+              <h2>{project.name[lang]}</h2>
+              <span className='srOnly'>{common.newTab}</span>
+            </a>
+            <p>{project.summary[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
-
-export default Projects;
-
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  const langParam = context.params?.lang;
-  const lang: Lang =
-    langParam === 'he' || langParam === 'en' ? langParam : 'he';
-  const initialDict = await getDictionary('projects', lang);
-
-  return {
-    props: {
-      lang,
-      initialDict,
-    },
-  };
-};

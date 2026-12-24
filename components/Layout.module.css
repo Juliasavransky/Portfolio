@@ -1,0 +1,83 @@
+.skip {
+  position: absolute;
+  inset-block-start: -6rem;
+  inset-inline-start: 1rem;
+  z-index: 30;
+  padding: 0.75rem 1rem;
+  background: var(--yellow);
+  color: var(--bg);
+}
+.skip:focus {
+  inset-block-start: 1rem;
+}
+.header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5rem;
+  padding: 0.75rem var(--gutter);
+}
+.brand {
+  text-decoration: none;
+}
+/* The logo file is drawn for a left-to-right line, so it never mirrors. */
+.logo {
+  width: clamp(9.5rem, 15vw, 13rem);
+  height: auto;
+}
+.toggle {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  background: none;
+  border: 1px solid var(--grey);
+  border-radius: var(--radius);
+}
+.nav {
+  flex-basis: 100%;
+  display: none;
+  padding-block-start: 0.75rem;
+}
+.nav[data-open='true'] {
+  display: grid;
+}
+.nav a {
+  padding: 0.75rem 0;
+  text-decoration: none;
+  text-underline-offset: 0.5rem;
+  text-decoration-thickness: 3px;
+}
+.nav a:hover,
+.nav a[aria-current] {
+  text-decoration: underline var(--yellow) 3px;
+}
+.main {
+  flex: 1;
+  outline: none;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem var(--gutter);
+  font-size: 1rem;
+}
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+@media (min-width: 800px) {
+  .toggle {
+    display: none;
+  }
+  .nav,
+  .nav[data-open='true'] {
+    flex-basis: auto;
+    display: flex;
+    gap: 2rem;
+    padding: 0;
+  }
+}

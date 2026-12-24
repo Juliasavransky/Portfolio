@@ -1,0 +1,112 @@
+import Link from 'next/link';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import styles from './Hero.module.css';
+import { useLang, useT } from '@/lib/i18n';
+
+/**
+ * The opening effect: a round lens over the page shows the code behind it.
+ * The same content is laid out twice. The second copy is the "code" look, cut to the lens circle,
+ * so the two always line up. It is decoration: hidden from assistive tech and from clicks.
+ */
+export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const { home } = useT();
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let target: { x: number; y: number } | null = null;
+    let at: { x: number; y: number } | null = null;
+    let frame = 0;
+
+    const title = el.querySelector('h1');
+    const tick = (time: number) => {
+      const w = el.clientWidth;
+      const top = title?.offsetTop ?? 0;
+      const h = title?.offsetHeight ?? el.clientHeight;
+      // With no mouse the lens wanders slowly over the headline.
+      const goal = target ?? {
+        x: w * (0.5 + 0.3 * Math.cos(time / 3800)),
+        y: top + h * (0.5 + 0.25 * Math.sin(time / 2600)),
+      };
+      const ease = target ? 0.16 : 0.03;
+      at = at ? { x: at.x + (goal.x - at.x) * ease, y: at.y + (goal.y - at.y) * ease } : goal;
+      el.style.setProperty('--x', `${at.x}px`);
+      el.style.setProperty('--y', `${at.y}px`);
+      frame = requestAnimationFrame(tick);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      target = { x: e.clientX - box.left, y: e.clientY - box.top };
+    };
+    const onLeave = () => {
+      target = null;
+    };
+
+    const view = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting && !still) frame = requestAnimationFrame(tick);
+    });
+    view.observe(el);
+    if (!still) {
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerleave', onLeave);
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      view.disconnect();
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+
+  return (
+    <section ref={root} className={styles.hero} data-open={open}>
+      <Content>
+        <button type='button' className={styles.peek} aria-pressed={open} onClick={() => setOpen(!open)}>
+          {open ? home.hideCode : home.seeCode}
+        </button>
+      </Content>
+      <div className={styles.code} aria-hidden='true' inert>
+        <Content decor>
+          <span className={styles.peek}>{open ? home.hideCode : home.seeCode}</span>
+        </Content>
+      </div>
+      <span className={styles.ring} aria-hidden='true' />
+    </section>
+  );
+}
+
+function Content({ children, decor }: { children: ReactNode; decor?: boolean }) {
+  // The copy must not add a second heading or link to the page.
+  const Title = decor ? 'div' : 'h1';
+  const lang = useLang();
+  const { home } = useT();
+  return (
+    <div className={styles.content}>
+      <Title className={styles.title} data-tag='<h1>' data-end='</h1>'>
+        {home.title.map((line) => (
+          <span key={line}>{line} </span>
+        ))}
+      </Title>
+      <div className={styles.foot}>
+        <p className={styles.lead} data-tag='<p>' data-end='</p>'>
+          {home.lead}
+        </p>
+        <div className={styles.actions} data-tag='<a>' data-end='</a>'>
+          {decor ? (
+            <span className={styles.cta}>{home.cta}</span>
+          ) : (
+            <Link href={`/${lang}/projects`} className={styles.cta}>
+              {home.cta}
+            </Link>
+          )}
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
