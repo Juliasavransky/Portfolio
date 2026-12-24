@@ -34,6 +34,11 @@ export default function Process({ drafts }: DraftProps) {
       <Seo page='process' />
       <h1>{t.title}</h1>
       <p className='lead'>{t.lead}</p>
+      <ul className={styles.facts}>
+        {t.facts.map((fact) => (
+          <li key={fact}>{fact}</li>
+        ))}
+      </ul>
       {drafts && (
         <ul className={styles.missing}>
           {t.missing.map((item) => (

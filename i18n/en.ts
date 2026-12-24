@@ -161,8 +161,8 @@ const en: Dictionary = {
       },
       {
         q: "How long does it take?",
-        a: "Waiting for Julia: the time from the first call to a live site.",
-        missing: true
+        a: "Usually up to a month. It depends on many things, and we'll talk about them in the discovery call.",
+        missing: false
       },
       {
         q: "Can I update the site myself?",
@@ -206,13 +206,12 @@ const en: Dictionary = {
   process: {
     title: "How a website is born",
     lead: "No website starts with code. Each step says what I do, and what I need from you.",
+    facts: ["Usually up to a month, depending on the project", "Two rounds of changes"],
     me: "Me",
     you: "You",
     // Shows only as a draft. The steps themselves also wait for Julia's approval.
     missing: [
       "The steps and their descriptions are waiting for Julia's approval.",
-      "Missing: how long each step takes.",
-      "Missing: how many rounds of changes there are.",
       "Missing: when payments are made, with no amounts.",
     ],
     steps: [
@@ -319,7 +318,8 @@ const en: Dictionary = {
         title: "Something doesn't work for you?",
         items: [
           { text: "Tell me which page it was and what you tried to do.", missing: false },
-          { text: "Waiting for Julia: name, phone and email for accessibility requests.", missing: true }
+          { text: "Julia Savransky-Perl takes care of these requests.", missing: false },
+          { text: "Waiting for Julia: approval of the phone and email to show here.", missing: true }
         ]
       }
     ],
@@ -333,8 +333,8 @@ const en: Dictionary = {
       {
         title: "Who is responsible for the information?",
         items: [
-          { text: "Julia Savransky-Perl, Web Witch. You can reach me through the form or on WhatsApp.", missing: false },
-          { text: "Waiting for Julia: an email for privacy requests, and the business details.", missing: true },
+          { text: "Julia Savransky-Perl, WebWitch Creative Design. You can reach me through the form or on WhatsApp.", missing: false },
+          { text: "Waiting for Julia: approval of the phone and email to show here.", missing: true },
         ]
       },
       {
@@ -410,8 +410,7 @@ const en: Dictionary = {
       {
         title: "Whose site is this?",
         items: [
-          { text: "It belongs to Julia Savransky-Perl, Web Witch.", missing: false },
-          { text: "Waiting for Julia: the official business details.", missing: true },
+          { text: "It belongs to Julia Savransky-Perl, WebWitch Creative Design.", missing: false },
         ]
       },
       {

@@ -7,12 +7,13 @@ const graph = {
   '@type': 'ProfessionalService',
   '@id': `${SITE_URL}/#service`,
   name: 'Web Witch',
+  legalName: 'WebWitch Creative Design',
   url: SITE_URL,
   description: 'Boutique web studio for creative and spiritual businesses in Israel.',
   founder: { '@type': 'Person', name: 'Julia Savransky-Perl', jobTitle: 'Web Designer & Developer' },
   areaServed: { '@type': 'Country', name: 'Israel' },
   knowsLanguage: ['he', 'en'],
-  ...(SOCIAL.length > 0 && { sameAs: SOCIAL.map(({ url }) => url) }),
+  sameAs: SOCIAL.map(({ url }) => url),
 };
 
 export default function Seo({ page }: { page: PageName }) {

@@ -1,3 +1,15 @@
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-end: 2rem;
+}
+.facts li {
+  padding: 0.5rem 1rem;
+  background: var(--purple);
+  border-inline-start: 4px solid var(--yellow);
+  font-weight: 700;
+}
 .missing {
   max-width: 40em;
   margin-block-end: 2rem;
