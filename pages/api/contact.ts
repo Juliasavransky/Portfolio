@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
 import { parseContact } from '@/lib/contact';
+import { EMAIL } from '@/lib/site';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<{ message: string }>) {
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
@@ -17,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
     });
     await transporter.sendMail({
       from: process.env.EMAIL_USERNAME,
-      to: 'savranskyj@gmail.com',
+      to: EMAIL,
       replyTo: contact.email,
       subject: contact.subject.replace(/[\r\n]+/g, ' '),
       text: `${contact.name}\n${contact.email}\n\n${contact.message}`,

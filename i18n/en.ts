@@ -319,7 +319,7 @@ const en: Dictionary = {
         items: [
           { text: "Tell me which page it was and what you tried to do.", missing: false },
           { text: "Julia Savransky-Perl takes care of these requests.", missing: false },
-          { text: "Waiting for Julia: approval of the phone and email to show here.", missing: true }
+          { text: "The phone number and email are at the bottom of the page.", missing: false }
         ]
       }
     ],
@@ -334,7 +334,7 @@ const en: Dictionary = {
         title: "Who is responsible for the information?",
         items: [
           { text: "Julia Savransky-Perl, WebWitch Creative Design. You can reach me through the form or on WhatsApp.", missing: false },
-          { text: "Waiting for Julia: approval of the phone and email to show here.", missing: true },
+          { text: "The phone number and email are at the bottom of the page.", missing: false },
         ]
       },
       {
@@ -382,7 +382,8 @@ const en: Dictionary = {
       {
         title: "How long is it kept?",
         items: [
-          { text: "Waiting for Julia: how long messages from the form stay in the inbox.", missing: true },
+          { text: "Up to two years, or until you ask me to delete them. Whichever comes first.", missing: false },
+          { text: "If the law requires me to keep something for a different time, I follow the law.", missing: false },
         ]
       },
       {

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Seo from './Seo';
 import { useLang, useT } from '@/lib/i18n';
+import { EMAIL, PHONE } from '@/lib/site';
 
 type Props = { page: 'accessibility' | 'privacy' | 'terms'; drafts: boolean };
 
@@ -35,6 +36,15 @@ export default function InfoPage({ page, drafts }: Props) {
         <Link href={`/${lang}/contact`} className='button'>
           {t.contact}
         </Link>
+      </p>
+      <p className='after'>
+        <a href={PHONE.url} dir='ltr'>
+          {PHONE.label}
+        </a>
+        <br />
+        <a href={`mailto:${EMAIL}`} dir='ltr'>
+          {EMAIL}
+        </a>
       </p>
       <p>{t.updated}</p>
     </div>
