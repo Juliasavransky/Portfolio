@@ -1,0 +1,29 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-block-start: 4rem;
+}
+.section:focus {
+  outline: none;
+}
+.section h2 {
+  margin: 0;
+}
+.box {
+  container-type: inline-size;
+}
+/* Google's page is always white. Measured 2026-12-24: 1241px high at 340px wide, 721px at 620px. */
+.frame {
+  display: block;
+  width: 100%;
+  height: 1310px;
+  background: #fff;
+  border: 0;
+  border-radius: var(--radius);
+}
+@container (min-width: 600px) {
+  .frame {
+    height: 780px;
+  }
+}

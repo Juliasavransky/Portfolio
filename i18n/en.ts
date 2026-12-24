@@ -299,7 +299,11 @@ const en: Dictionary = {
   },
   booking: {
     note: "20 minutes, just to meet.",
-    cta: "Shall we book a first call?"
+    cta: "Shall we book a first call?",
+    title: "When suits you for a chat?",
+    frame: "Google Calendar for booking a first call",
+    fallback: "The calendar didn't load?",
+    open: "You can open it in a new window"
   },
   accessibility: {
     title: "Accessibility statement",
@@ -331,6 +335,7 @@ const en: Dictionary = {
         title: "What isn't perfect yet?",
         items: [
           { text: "Reading aloud depends on the voices installed on your device.", missing: false },
+          { text: "The booking calendar is Google's, and I can't control how accessible it is. WhatsApp works too.", missing: false },
           { text: "Client sites linked from here were not checked as part of this site.", missing: false },
           { text: "Missing: a check with screen readers, and which ones.", missing: true }
         ]
@@ -382,7 +387,8 @@ const en: Dictionary = {
         booking: true,
         title: "What if you book a call?",
         items: [
-          { text: "The button opens a Google Calendar booking page.", missing: false },
+          { text: "The calendar on the contact page is Google Calendar, loaded straight from Google.", missing: false },
+          { text: "When it loads, Google receives your IP address and browser type, and may store cookies.", missing: false },
           { text: "Your name, email and anything you write there are kept in my Google calendar.", missing: false },
           { text: "I need them only for the call.", missing: false },
         ]

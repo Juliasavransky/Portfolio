@@ -28,7 +28,7 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Projects: `data/projects.ts`. Each has a category. Julia chose the filter's categories.
 - Client logos: `data/clients.ts`, on the home page. Use the client's own file, never a redrawn logo.
 - Process page: `pages/[lang]/process.tsx`. The steps wait for Julia's approval. `components/ProcessPicture.tsx` draws them.
-- Booking a first call: `BOOKING_URL` in `lib/site.ts`. Empty hides the button (`components/BookingLink.tsx`) and its privacy section. Never write that slots are taken or running out.
+- Booking a first call: `BOOKING_URL` in `lib/site.ts`. Empty hides the button (`components/BookingLink.tsx`), the calendar on the contact page (`components/BookingCalendar.tsx`, `BOOKING_EMBED_URL`) and the privacy section. Never write that slots are taken or running out.
 - Accessibility statement, privacy policy, terms: texts in `i18n/`, shown by `components/InfoPage.tsx`. `missing: true` lines are drafts. Update the privacy policy whenever the site collects or sends something new.
 - Accessibility menu: `lib/a11y.ts` (settings on `<html>`, rules in `styles/global.css`), `lib/readAloud.ts`. The menu does not replace accessible pages: target is WCAG 2.2 AA.
 - Floating buttons: `components/FloatingTool.tsx` (drag, shrink), `lib/toolbox.ts` (saved choices). The accessibility menu can also move them, for visitors who cannot drag.

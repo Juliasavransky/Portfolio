@@ -298,7 +298,11 @@ const he = {
   },
   booking: {
     note: "20 דקות, רק כדי להכיר.",
-    cta: "לקבוע שיחת אפיון?"
+    cta: "לקבוע שיחת אפיון?",
+    title: "מתי נוח לך לדבר?",
+    frame: "יומן Google לקביעת שיחת אפיון",
+    fallback: "היומן לא נטען?",
+    open: "אפשר לפתוח אותו בחלון חדש"
   },
   accessibility: {
     title: "הצהרת נגישות",
@@ -331,6 +335,7 @@ const he = {
         title: "מה עוד לא מושלם?",
         items: [
           { text: "ההקראה תלויה בקולות שמותקנים במכשיר שלך.", missing: false },
+          { text: "יומן הפגישות הוא של Google, ואין לי שליטה על הנגישות שלו. אפשר לקבוע גם בוואטסאפ.", missing: false },
           { text: "אתרים של לקוחות שמקושרים מכאן לא נבדקו כחלק מהאתר הזה.", missing: false },
           { text: "חסר: בדיקה עם קוראי מסך, ואיזה מהם נבדקו.", missing: true }
         ]
@@ -382,7 +387,8 @@ const he = {
         booking: true,
         title: "ומה אם קבעת שיחה ביומן?",
         items: [
-          { text: "הכפתור פותח דף קביעת פגישות של Google Calendar.", missing: false },
+          { text: "היומן בעמוד יצירת הקשר הוא של Google Calendar, ונטען ישר מ-Google.", missing: false },
+          { text: "כשהוא נטען, Google מקבלת כתובת IP וסוג דפדפן, ויכולה לשמור עוגיות.", missing: false },
           { text: "השם, המייל ומה שכתבת שם נשמרים ביומן שלי ב-Google.", missing: false },
           { text: "אני צריכה אותם רק בשביל השיחה.", missing: false },
         ]
