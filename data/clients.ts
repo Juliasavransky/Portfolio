@@ -17,6 +17,18 @@ export const clients: Client[] = [
     height: 320,
   },
   {
+    name: { en: 'City of Bat Yam', he: 'עיריית בת ים' },
+    logo: '/images/clients/bat-yam.webp',
+    width: 210,
+    height: 320,
+  },
+  {
+    name: { en: 'Something good is happening in Bat Yam', he: 'משהו טוב קורה בבת ים' },
+    logo: '/images/clients/bat-yam-slogan.webp',
+    width: 257,
+    height: 174,
+  },
+  {
     name: { en: 'Havaya Gems', he: "הוויה ג'מס" },
     logo: '/images/clients/havaya-gems.webp',
     width: 397,
@@ -33,5 +45,11 @@ export const clients: Client[] = [
     logo: '/images/clients/kahilut.svg',
     width: 220,
     height: 260,
+  },
+  {
+    name: { en: 'T.I.M., Time Is Money', he: 'טים, זמן זה כסף' },
+    logo: '/images/clients/tim.svg',
+    width: 83,
+    height: 71,
   },
 ];
