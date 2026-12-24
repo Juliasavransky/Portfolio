@@ -31,6 +31,7 @@ const en: Dictionary = {
     contact: "Contact"
   },
   common: {
+    draft: "Draft",
     whatsapp: "Message me on WhatsApp",
     newTab: "(opens in a new tab)",
     notFound: "Page not found",
@@ -45,6 +46,64 @@ const en: Dictionary = {
     cta: "Want to see what I built?",
     seeCode: "Peek at the code",
     hideCode: "Back to the site"
+  },
+  testimonials: {
+    title: "Kind words, no spells involved",
+    placeholders: [
+      "The first testimonial goes here, in the client's own words.",
+      "The second one goes here. Best of all: what changed since the site went live.",
+      "The third one goes here. Two or three lines are enough."
+    ],
+    placeholderName: "Client name",
+    placeholderBusiness: "Business name"
+  },
+  faq: {
+    title: "I get asked a lot",
+    more: "Still wondering about something?",
+    moreLink: "Want to write to me?",
+    // "missing" answers wait for facts from Julia and show only as drafts.
+    items: [
+      {
+        q: "Is it a template?",
+        a: "No. Every site is built for one business, from the design to the code.",
+        missing: false
+      },
+      {
+        q: "What if I can't explain what I want?",
+        a: "That's fine. Tell me about your business and your clients. Leave the translating to me.",
+        missing: false
+      },
+      {
+        q: "What is an automation, anyway?",
+        a: "Something that happens by itself. For example, a client fills in a form and gets an email from you right away.",
+        missing: false
+      },
+      {
+        q: "How do we start?",
+        a: "You write to me here or on WhatsApp. Then we have a discovery call and work out what your business needs.",
+        missing: false
+      },
+      {
+        q: "How much does it cost?",
+        a: "Waiting for Julia: how the price is set, with no amount.",
+        missing: true
+      },
+      {
+        q: "How long does it take?",
+        a: "Waiting for Julia: the time from the first call to a live site.",
+        missing: true
+      },
+      {
+        q: "Can I update the site myself?",
+        a: "Waiting for Julia: what a client can change alone, and how.",
+        missing: true
+      },
+      {
+        q: "What happens after launch?",
+        a: "Waiting for Julia: what support comes after launch.",
+        missing: true
+      }
+    ]
   },
   about: {
     title: "The Mind Behind",

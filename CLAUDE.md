@@ -23,6 +23,7 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Styling: CSS Modules. Colors in `styles/global.css` are Julia's five brand colors only. Use logical properties so RTL works.
 - Logo: `components/Logo.tsx` (long logo, `public/images/logo-long.svg`). The short logo is only for places too small for the long one, such as the favicon.
 - Opening effect: `components/Hero.tsx`, a lens that shows the code behind the page. Every motion respects `prefers-reduced-motion`.
+- Testimonials: `data/testimonials.ts`, real client words only. While it is empty, only previews show placeholders. FAQ answers with `missing: true` wait for facts from Julia and are also hidden in production (`lib/drafts.ts`).
 - Canonical URLs use `www`, because the bare domain redirects there.
 - Add new pages to `public/sitemap.xml`.
 - Contact mail: `EMAIL_USERNAME`, `EMAIL_PASSWORD`. Google: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GSC_VERIFICATION`.
