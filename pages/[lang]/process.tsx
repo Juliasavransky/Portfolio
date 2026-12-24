@@ -19,9 +19,10 @@ export default function Process({ drafts }: DraftProps) {
   useEffect(() => {
     const steps = [...(list.current?.children ?? [])];
     const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries.find((entry) => entry.isIntersecting);
-        if (current) setStage(steps.indexOf(current.target));
+      () => {
+        // Measured, not taken from the event, because a jump down the page skips steps.
+        const passed = steps.filter((step) => step.getBoundingClientRect().top <= window.innerHeight / 2);
+        setStage(Math.max(0, passed.length - 1));
       },
       { rootMargin: '-50% 0px -50% 0px' },
     );
