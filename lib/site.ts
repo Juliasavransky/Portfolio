@@ -6,7 +6,7 @@ export const PHONE = { label: '054-477-2571', url: 'tel:+972544772571' };
 export const EMAIL = 'savranskyj@gmail.com';
 
 /** Julia's Google Calendar booking page. While it is empty, the site shows nothing about booking. */
-export const BOOKING_URL: string = '';
+export const BOOKING_URL: string = 'https://calendar.app.google/BDgcx5WXcuFc96b2A';
 
 export const SOCIAL = [
   { name: 'Facebook', url: 'https://www.facebook.com/julia.savransky' },
