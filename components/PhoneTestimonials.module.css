@@ -1,0 +1,134 @@
+.section {
+  --phone: min(21rem, 74vw);
+  --side: 1;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  background: var(--yellow);
+  color: var(--bg);
+}
+html[dir='rtl'] .section {
+  --side: -1;
+}
+.title {
+  max-width: 9em;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  touch-action: pan-y;
+}
+.phone {
+  --shift: 0;
+  grid-area: 1 / 1;
+  position: relative;
+  width: var(--phone);
+  padding: 0.6rem;
+  background: var(--bg);
+  border: 2px solid var(--purple);
+  border-radius: 2.75rem;
+  color: var(--white);
+  translate: calc(var(--shift) * var(--side) * var(--phone) * 1.12);
+  transition:
+    translate 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    rotate 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 300ms;
+}
+.phone[data-at='front'] {
+  z-index: 2;
+}
+.phone[data-at='next'] {
+  --shift: 1;
+  rotate: calc(var(--side) * 7deg);
+}
+.phone[data-at='previous'] {
+  --shift: -1;
+  rotate: calc(var(--side) * -7deg);
+}
+.phone[data-at='next'],
+.phone[data-at='previous'] {
+  z-index: 1;
+  scale: 0.86;
+  cursor: pointer;
+}
+.phone[data-at='away'] {
+  scale: 0.7;
+  opacity: 0;
+  pointer-events: none;
+}
+/* The dark tones match WhatsApp's own, so the screenshot blends into the screen. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 9 / 17;
+  overflow: hidden;
+  background: #0a1014;
+  border-radius: 2.15rem;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.photo {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--purple);
+  border-radius: 50%;
+}
+.chat {
+  flex: 1;
+  min-height: 0;
+}
+.shot {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(#000 calc(100% - 0.5rem), transparent);
+}
+.input {
+  padding: 0.5rem 1rem 1.25rem;
+}
+.input span {
+  display: block;
+  height: 2.25rem;
+  background: #20272b;
+  border-radius: 2rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.controls button {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--bg);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--yellow);
+  font-family: var(--font-title), sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.controls button:hover {
+  background: var(--purple);
+}
+.controls button:focus-visible {
+  outline-color: var(--bg);
+}

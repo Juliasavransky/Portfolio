@@ -2,15 +2,10 @@ import styles from './Testimonials.module.css';
 import { testimonials } from '@/data/testimonials';
 import { useLang, useT } from '@/lib/i18n';
 
-export default function Testimonials({ drafts }: { drafts: boolean }) {
+/** Testimonials as text. It stands alone, so it can move to any page. */
+export default function Testimonials() {
   const lang = useLang();
-  const { testimonials: t, common } = useT();
-  const isDraft = testimonials.length === 0;
-  if (isDraft && !drafts) return null;
-
-  const items = isDraft
-    ? t.placeholders.map((quote) => ({ quote, name: t.placeholderName, business: t.placeholderBusiness }))
-    : testimonials.map((item) => ({ quote: item.quote[lang], name: item.name[lang], business: item.business[lang] }));
+  const { testimonials: t } = useT();
 
   return (
     <section className={styles.section} aria-labelledby='testimonials'>
@@ -18,17 +13,16 @@ export default function Testimonials({ drafts }: { drafts: boolean }) {
         {t.title}
       </h2>
       <ul className={styles.list}>
-        {items.map((item) => (
-          <li key={item.quote}>
-            <figure className={styles.item}>
-              {isDraft && <span className={styles.draft}>{common.draft}</span>}
+        {testimonials.map((item) => (
+          <li key={item.id}>
+            <figure>
               <blockquote className={styles.quote}>
-                <p>{item.quote}</p>
+                <p>{item.quote[lang]}</p>
               </blockquote>
-              <figcaption>
-                <strong>{item.name}</strong>
-                <br />
-                {item.business}
+              <figcaption className={styles.by}>
+                <strong>{item.name[lang]}</strong>
+                {item.role && <span>{item.role[lang]}</span>}
+                {t.translated && <span>{t.translated}</span>}
               </figcaption>
             </figure>
           </li>

@@ -49,13 +49,10 @@ const en: Dictionary = {
   },
   testimonials: {
     title: "Kind words, no spells involved",
-    placeholders: [
-      "The first testimonial goes here, in the client's own words.",
-      "The second one goes here. Best of all: what changed since the site went live.",
-      "The third one goes here. Two or three lines are enough."
-    ],
-    placeholderName: "Client name",
-    placeholderBusiness: "Business name"
+    phoneTitle: "What my WhatsApp looks like",
+    previous: "Previous testimonial",
+    next: "Next testimonial",
+    translated: "Translated from Hebrew"
   },
   faq: {
     title: "I get asked a lot",
