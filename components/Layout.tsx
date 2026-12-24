@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import styles from './Layout.module.css';
 import { PAGES, useLang, useT } from '@/lib/i18n';
-import { GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from '@/lib/site';
+import { SOCIAL, WHATSAPP_URL } from '@/lib/site';
 
 export default function Layout({ children }: { children: ReactNode }) {
   const lang = useLang();
@@ -68,8 +68,11 @@ export default function Layout({ children }: { children: ReactNode }) {
         <span dir='ltr'>© Julia Savransky-Perl</span>
         <span dir='ltr' className={styles.links}>
           <a href={WHATSAPP_URL}>WhatsApp</a>
-          <a href={LINKEDIN_URL}>LinkedIn</a>
-          <a href={GITHUB_URL}>GitHub</a>
+          {SOCIAL.map(({ name, url }) => (
+            <a key={name} href={url}>
+              {name}
+            </a>
+          ))}
         </span>
       </footer>
     </>

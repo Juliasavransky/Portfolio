@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { type PageName, useLang, useT } from '@/lib/i18n';
-import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from '@/lib/site';
+import { SITE_URL, SOCIAL } from '@/lib/site';
 
 const graph = {
   '@context': 'https://schema.org',
@@ -12,7 +12,7 @@ const graph = {
   founder: { '@type': 'Person', name: 'Julia Savransky-Perl', jobTitle: 'Web Designer & Developer' },
   areaServed: { '@type': 'Country', name: 'Israel' },
   knowsLanguage: ['he', 'en'],
-  sameAs: [GITHUB_URL, LINKEDIN_URL],
+  ...(SOCIAL.length > 0 && { sameAs: SOCIAL.map(({ url }) => url) }),
 };
 
 export default function Seo({ page }: { page: PageName }) {
