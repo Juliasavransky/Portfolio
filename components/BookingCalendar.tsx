@@ -3,7 +3,7 @@ import { useLang, useT } from '@/lib/i18n';
 import { BOOKING_EMBED_URL, BOOKING_URL } from '@/lib/site';
 
 /**
- * Julia's Google Calendar booking page inside the site, at #booking.
+ * Julia's Google Calendar booking page inside the site.
  * The frame can't grow with its content, so the heights in the CSS were measured on Julia's page.
  */
 export default function BookingCalendar() {
@@ -12,7 +12,7 @@ export default function BookingCalendar() {
   if (!BOOKING_URL || !BOOKING_EMBED_URL) return null;
 
   return (
-    <section id='booking' tabIndex={-1} className={styles.section} aria-labelledby='booking-title'>
+    <section className={styles.section} aria-labelledby='booking-title'>
       <h2 id='booking-title'>{t.title}</h2>
       <p>{t.note}</p>
       <div className={styles.box}>

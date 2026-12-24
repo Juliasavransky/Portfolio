@@ -2,10 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-block-start: 4rem;
-}
-.section:focus {
-  outline: none;
+  max-width: 40rem;
 }
 .section h2 {
   margin: 0;
@@ -13,17 +10,21 @@
 .box {
   container-type: inline-size;
 }
-/* Google's page is always white. Measured 2026-12-24: 1241px high at 340px wide, 721px at 620px. */
+/*
+ * Google's page is always white. The heights end below the calendar itself, and Google's own
+ * footer scrolls inside. Measured 2026-12-24: the calendar ends at
+ * 550px when 640px wide and at 943px when 358px wide, plus a few times a day.
+ */
 .frame {
   display: block;
   width: 100%;
-  height: 1310px;
+  height: 1000px;
   background: #fff;
   border: 0;
   border-radius: var(--radius);
 }
 @container (min-width: 600px) {
   .frame {
-    height: 780px;
+    height: 575px;
   }
 }

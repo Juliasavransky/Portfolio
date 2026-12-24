@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import BookingLink from '@/components/BookingLink';
+import BookingCalendar from '@/components/BookingCalendar';
 import ProcessPicture from '@/components/ProcessPicture';
 import Seo from '@/components/Seo';
 import { type DraftProps, draftProps } from '@/lib/drafts';
@@ -79,7 +79,7 @@ export default function Process({ drafts }: DraftProps) {
       <p className='lead'>{t.payments}</p>
       <p className={styles.end}>{t.end}</p>
       {BOOKING_URL ? (
-        <BookingLink />
+        <BookingCalendar />
       ) : (
         <Link href={`/${lang}/contact`} className='button'>
           {t.cta}

@@ -298,7 +298,7 @@ const en: Dictionary = {
     errorSubtitle: "Could you message me on WhatsApp instead?"
   },
   booking: {
-    note: "20 minutes, just to meet.",
+    note: "15 minutes, just to meet.",
     cta: "Shall we book a first call?",
     title: "When suits you for a chat?",
     frame: "Google Calendar for booking a first call",
@@ -387,7 +387,7 @@ const en: Dictionary = {
         booking: true,
         title: "What if you book a call?",
         items: [
-          { text: "The calendar on the contact page is Google Calendar, loaded straight from Google.", missing: false },
+          { text: "The calendar on the \"How it works\" page is Google Calendar, loaded straight from Google.", missing: false },
           { text: "When it loads, Google receives your IP address and browser type, and may store cookies.", missing: false },
           { text: "Your name, email and anything you write there are kept in my Google calendar.", missing: false },
           { text: "I need them only for the call.", missing: false },

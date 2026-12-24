@@ -297,7 +297,7 @@ const he = {
     errorSubtitle: "אפשר לכתוב לי בוואטסאפ במקום?"
   },
   booking: {
-    note: "20 דקות, רק כדי להכיר.",
+    note: "15 דקות, רק כדי להכיר.",
     cta: "לקבוע שיחת אפיון?",
     title: "מתי נוח לך לדבר?",
     frame: "יומן Google לקביעת שיחת אפיון",
@@ -387,7 +387,7 @@ const he = {
         booking: true,
         title: "ומה אם קבעת שיחה ביומן?",
         items: [
-          { text: "היומן בעמוד יצירת הקשר הוא של Google Calendar, ונטען ישר מ-Google.", missing: false },
+          { text: "היומן בעמוד \"איך זה עובד\" הוא של Google Calendar, ונטען ישר מ-Google.", missing: false },
           { text: "כשהוא נטען, Google מקבלת כתובת IP וסוג דפדפן, ויכולה לשמור עוגיות.", missing: false },
           { text: "השם, המייל ומה שכתבת שם נשמרים ביומן שלי ב-Google.", missing: false },
           { text: "אני צריכה אותם רק בשביל השיחה.", missing: false },
