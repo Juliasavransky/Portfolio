@@ -1,0 +1,60 @@
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  margin-block-start: clamp(1.5rem, 4vw, 3rem);
+}
+/* Talking comes first: a short call is the easiest way to begin. */
+.talk {
+  display: grid;
+  align-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--yellow);
+  color: var(--bg);
+}
+.talk h2 {
+  margin: 0;
+  font-size: clamp(min(2.25rem, 10vw), 4.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.talk :global(.button) {
+  background: var(--bg);
+  color: var(--yellow);
+}
+.talk a:focus-visible {
+  outline-color: var(--bg);
+}
+.direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+.direct a {
+  padding-block: 0.5rem;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35rem;
+}
+@media (hover: hover) {
+  .talk :global(.button):hover {
+    background: var(--purple);
+    color: var(--white);
+  }
+  .direct a:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+@media (min-width: 900px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+  .talk {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}

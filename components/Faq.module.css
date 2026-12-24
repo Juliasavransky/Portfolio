@@ -31,8 +31,8 @@
   height: 0;
   overflow: clip;
   transition:
-    height 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    content-visibility 350ms allow-discrete;
+    height 280ms var(--ease-out),
+    content-visibility 280ms allow-discrete;
 }
 .item[open]::details-content {
   height: auto;
@@ -77,7 +77,7 @@
 }
 .mark::before,
 .mark::after {
-  transition: translate 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: translate 280ms var(--ease-out);
 }
 .mark::before {
   content: '<';

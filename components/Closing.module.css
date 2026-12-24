@@ -1,0 +1,43 @@
+/* The question sits in the logo's brackets, which move apart like those of the FAQ. */
+.closing {
+  padding: clamp(4rem, 10vw, 8rem) var(--gutter);
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(min(2rem, 9vw), 8.5vw, 8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.closing a {
+  display: inline-block;
+  text-decoration: none;
+}
+.closing a::before,
+.closing a::after {
+  display: inline-block;
+  color: var(--yellow);
+  transition: transform 280ms var(--ease-out);
+}
+.closing a::before {
+  content: '<' / '';
+}
+.closing a::after {
+  content: '>' / '';
+}
+@media (hover: hover) {
+  .closing a:hover {
+    color: var(--yellow);
+  }
+  .closing a:hover::before {
+    transform: translateX(-0.2em);
+  }
+  .closing a:hover::after {
+    transform: translateX(0.2em);
+  }
+  html[dir='rtl'] .closing a:hover::before {
+    transform: translateX(0.2em);
+  }
+  html[dir='rtl'] .closing a:hover::after {
+    transform: translateX(-0.2em);
+  }
+}

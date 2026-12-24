@@ -40,9 +40,9 @@ html[dir='rtl'] .section {
   color: #fff;
   translate: calc(var(--shift) * var(--side) * var(--phone) * 1.12);
   transition:
-    translate 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    rotate 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    scale 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 500ms var(--ease-out),
+    rotate 500ms var(--ease-out),
+    scale 500ms var(--ease-out),
     opacity 300ms;
 }
 .phone[data-at='front'] {
@@ -71,7 +71,7 @@ html[dir='rtl'] .section {
 .screen {
   display: flex;
   flex-direction: column;
-  aspect-ratio: 9 / 17;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background: #0a1014;
   border-radius: 2.15rem;
@@ -95,6 +95,10 @@ html[dir='rtl'] .section {
 .chat {
   flex: 1;
   min-height: 0;
+  /* As in WhatsApp, a short chat sits at the bottom. */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 .shot {
   width: 100%;
@@ -128,8 +132,10 @@ html[dir='rtl'] .section {
   font-weight: 800;
   line-height: 1;
 }
-.controls button:hover {
-  background: var(--purple);
+@media (hover: hover) {
+  .controls button:hover {
+    background: var(--purple);
+  }
 }
 .controls button:focus-visible {
   outline-color: var(--bg);

@@ -1,0 +1,57 @@
+.link {
+  display: block;
+  text-decoration: none;
+}
+.frame {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1518 / 721;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 400ms var(--ease-out);
+}
+.card .name {
+  position: relative;
+  margin-block: 1rem 0.25rem;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.card p {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+/* The logo's brackets close around the name. The first one stands in the margin, so nothing jumps. */
+.name::before,
+.name::after {
+  color: var(--yellow);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.name::before {
+  content: '<' / '';
+  position: absolute;
+  inset-inline-end: calc(100% + 0.15em);
+}
+.name::after {
+  content: '>' / '';
+  margin-inline-start: 0.15em;
+}
+@media (hover: hover) {
+  .link:hover .name {
+    color: var(--yellow);
+  }
+  .link:hover .name::before,
+  .link:hover .name::after {
+    opacity: 1;
+  }
+  .link:hover img {
+    transform: scale(1.03);
+  }
+}

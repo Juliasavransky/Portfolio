@@ -1,0 +1,8 @@
+.booking {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.booking p {
+  font-size: 1.25rem;
+}

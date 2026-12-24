@@ -12,8 +12,10 @@
   border-radius: var(--radius);
   font-weight: 700;
 }
-.filter button:hover {
-  background: var(--purple);
+@media (hover: hover) {
+  .filter button:hover {
+    background: var(--purple);
+  }
 }
 .filter button[aria-pressed='true'] {
   background: var(--yellow);
@@ -22,33 +24,27 @@
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
+    transform: translateY(0.75rem);
   }
-}
-.grid li {
-  animation: appear 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .grid {
   display: grid;
-  gap: 3rem 2rem;
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
+  animation: appear 280ms var(--ease-out);
 }
-.grid a {
-  text-decoration: none;
-}
-.grid img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1518 / 721;
-  object-fit: cover;
-}
-.grid h2 {
-  margin-block: 0.75rem 0.25rem;
-}
-.grid a:hover h2 {
-  color: var(--yellow);
-}
+/* One large project, then pairs of wide and narrow that switch sides. */
 @media (min-width: 800px) {
   .grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .grid > li {
+    grid-column: span 5;
+  }
+  .grid > :is(:nth-child(4n + 2), :nth-child(4n + 5)) {
+    grid-column: span 7;
+  }
+  .grid > :first-child,
+  .grid > :last-child:nth-child(even) {
+    grid-column: 1 / -1;
   }
 }

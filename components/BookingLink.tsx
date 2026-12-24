@@ -1,3 +1,4 @@
+import styles from './BookingLink.module.css';
 import { useT } from '@/lib/i18n';
 import { BOOKING_URL } from '@/lib/site';
 
@@ -7,7 +8,8 @@ export default function BookingLink() {
   if (!BOOKING_URL) return null;
 
   return (
-    <div className='booking'>
+    <div className={styles.booking}>
+      <h2>{t.title}</h2>
       <p>{t.note}</p>
       <a href={BOOKING_URL} target='_blank' rel='noopener noreferrer' className='button'>
         {t.cta}

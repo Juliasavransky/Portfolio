@@ -121,6 +121,10 @@ const en: Dictionary = {
     seeCode: "Peek at the code",
     hideCode: "Back to the site"
   },
+  work: {
+    title: "Already live",
+    all: "Want to see them all?"
+  },
   clients: {
     title: "Already under the spell"
   },
@@ -291,6 +295,8 @@ const en: Dictionary = {
     subject: "What's on your mind?",
     message: "What's your dream, question or idea?",
     notice: "Your details reach my inbox, Julia at Web Witch, only so I can answer you. They pass through Vercel and Gmail. The law doesn't require you to give them, but without them I can't get back to you. You can ask me to show, correct or delete them.",
+    required: "Something is missing here",
+    badEmail: "This address looks incomplete. Could you check it again?",
     send: "Shall we make magic?",
     sending: "Sending...",
     sent: "Your message is on its way. I'll be in touch soon 💌",

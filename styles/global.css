@@ -8,7 +8,15 @@
 
   --radius: 3px;
   --gutter: clamp(1rem, 4vw, 3rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: dark;
+}
+
+/* Wide enough for the floating buttons, so they never cover the page. */
+@media (min-width: 900px) {
+  :root {
+    --gutter: max(5.5rem, (100vw - 96rem) / 2);
+  }
 }
 
 *,
@@ -81,9 +89,7 @@ ol {
   min-height: 100svh;
 }
 .page {
-  max-width: 78rem;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) 5rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) clamp(4rem, 8vw, 7rem);
 }
 .page h1 {
   margin-block-end: 1.5rem;
@@ -91,6 +97,7 @@ ol {
   font-size: clamp(min(2.5rem, 11vw), 7vw, 5.5rem);
   font-weight: 800;
   line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .page h2 {
@@ -102,10 +109,7 @@ ol {
   max-width: 34em;
   margin-block-end: 2rem;
   font-size: 1.25rem;
-}
-.lead strong {
-  color: var(--yellow);
-  font-weight: inherit;
+  text-wrap: pretty;
 }
 .button {
   display: inline-flex;
@@ -119,11 +123,19 @@ ol {
   font-weight: 700;
   text-decoration: none;
 }
-.booking {
-  display: grid;
-  justify-items: start;
-  gap: 1rem;
-  margin-block: 1.5rem 2.5rem;
+:is(.button, .pressable) {
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+:is(.button, .pressable):active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .button:hover {
+    background: var(--white);
+  }
 }
 .button:disabled {
   opacity: 0.6;

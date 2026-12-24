@@ -76,10 +76,10 @@ export default function PhoneTestimonials() {
       </ul>
       {count > 1 && (
         <div className={styles.controls}>
-          <button type='button' aria-label={t.previous} onClick={() => go(-1)}>
+          <button type='button' className='pressable' aria-label={t.previous} onClick={() => go(-1)}>
             <span aria-hidden='true'>{lang === 'he' ? '>' : '<'}</span>
           </button>
-          <button type='button' aria-label={t.next} onClick={() => go(1)}>
+          <button type='button' className='pressable' aria-label={t.next} onClick={() => go(1)}>
             <span aria-hidden='true'>{lang === 'he' ? '<' : '>'}</span>
           </button>
         </div>

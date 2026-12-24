@@ -61,12 +61,16 @@ export default function Process({ drafts }: DraftProps) {
               <div className={styles.small}>
                 <ProcessPicture stage={i} />
               </div>
-              {step.note && <p>{step.note}</p>}
+              {step.note && <p className={styles.note}>{step.note}</p>}
               <dl>
-                <dt>{t.me}</dt>
-                <dd>{step.me}</dd>
-                <dt>{t.you}</dt>
-                <dd>{step.you}</dd>
+                <div>
+                  <dt>{t.me}</dt>
+                  <dd>{step.me}</dd>
+                </div>
+                <div>
+                  <dt>{t.you}</dt>
+                  <dd>{step.you}</dd>
+                </div>
               </dl>
             </li>
           ))}
@@ -75,16 +79,24 @@ export default function Process({ drafts }: DraftProps) {
           <ProcessPicture stage={stage} />
         </div>
       </div>
-      <h2>{t.paymentsTitle}</h2>
-      <p className='lead'>{t.payments}</p>
-      <p className={styles.end}>{t.end}</p>
-      {BOOKING_URL ? (
-        <BookingCalendar />
-      ) : (
-        <Link href={`/${lang}/contact`} className='button'>
-          {t.cta}
-        </Link>
-      )}
+      <div className={styles.finish}>
+        <div>
+          <h2>{t.paymentsTitle}</h2>
+          <p className='lead'>{t.payments}</p>
+        </div>
+        <div>
+          {BOOKING_URL ? (
+            <BookingCalendar intro={t.end} />
+          ) : (
+            <>
+              <p className='lead'>{t.end}</p>
+              <Link href={`/${lang}/contact`} className='button'>
+                {t.cta}
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

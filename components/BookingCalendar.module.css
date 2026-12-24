@@ -4,11 +4,36 @@
   gap: 1rem;
   max-width: 40rem;
 }
-.section h2 {
+.section > :is(h2, p) {
   margin: 0;
 }
+/* The same browser window as in the pictures of the steps, so Google's white page has a place. */
 .box {
   container-type: inline-size;
+  overflow: hidden;
+  background: var(--bg);
+  border: 4px solid var(--yellow);
+  border-radius: 6px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  direction: ltr;
+  height: 2.5rem;
+  padding-inline: 0.9rem;
+  border-block-end: 4px solid var(--yellow);
+}
+.bar span {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--yellow);
+  border-radius: 1rem;
+}
+.bar span:last-child {
+  flex: 1;
+  height: 1.1rem;
+  margin-inline-start: 0.6rem;
 }
 /*
  * Google's page is always white. The heights end below the calendar itself, and Google's own
@@ -21,7 +46,6 @@
   height: 1000px;
   background: #fff;
   border: 0;
-  border-radius: var(--radius);
 }
 @container (min-width: 600px) {
   .frame {

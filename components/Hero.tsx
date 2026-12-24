@@ -73,7 +73,7 @@ export default function Hero() {
   return (
     <section ref={root} className={styles.hero} data-open={open}>
       <Content>
-        <button type='button' className={styles.peek} aria-pressed={open} onClick={() => setOpen(!open)}>
+        <button type='button' className={`${styles.peek} pressable`} aria-pressed={open} onClick={() => setOpen(!open)}>
           {open ? home.hideCode : home.seeCode}
         </button>
       </Content>
@@ -107,7 +107,7 @@ function Content({ children, decor }: { children: ReactNode; decor?: boolean }) 
           {decor ? (
             <span className={styles.cta}>{home.cta}</span>
           ) : (
-            <Link href={`/${lang}/projects`} className={styles.cta}>
+            <Link href={`/${lang}/projects`} className={`${styles.cta} pressable`}>
               {home.cta}
             </Link>
           )}
