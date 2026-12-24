@@ -297,6 +297,10 @@ const en: Dictionary = {
     errorTitle: "Oops, your message wasn't sent 🤯",
     errorSubtitle: "Could you message me on WhatsApp instead?"
   },
+  booking: {
+    note: "20 minutes, just to meet.",
+    cta: "Shall we book a first call?"
+  },
   accessibility: {
     title: "Accessibility statement",
     lead: "A good site is comfortable for everyone. Here is what I did, and what isn't perfect yet.",
@@ -371,6 +375,16 @@ const en: Dictionary = {
           { text: "The site runs on Vercel's servers. As on any site, the server receives an IP address and browser type.", missing: false },
           { text: "The servers of Google and Vercel may be outside Israel.", missing: false },
           { text: "I don't sell your information or pass it to advertisers.", missing: false },
+        ]
+      },
+      {
+        // Shows once the site has a booking link.
+        booking: true,
+        title: "What if you book a call?",
+        items: [
+          { text: "The button opens a Google Calendar booking page.", missing: false },
+          { text: "Your name, email and anything you write there are kept in my Google calendar.", missing: false },
+          { text: "I need them only for the call.", missing: false },
         ]
       },
       {

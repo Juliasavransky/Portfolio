@@ -296,6 +296,10 @@ const he = {
     errorTitle: "אופס, ההודעה לא נשלחה 🤯",
     errorSubtitle: "אפשר לכתוב לי בוואטסאפ במקום?"
   },
+  booking: {
+    note: "20 דקות, רק כדי להכיר.",
+    cta: "לקבוע שיחת אפיון?"
+  },
   accessibility: {
     title: "הצהרת נגישות",
     lead: "אתר טוב הוא אתר שנוח לכולן. הנה מה שעשיתי, ומה עוד לא מושלם.",
@@ -371,6 +375,16 @@ const he = {
           { text: "האתר יושב בשרתים של Vercel. כמו בכל אתר, השרת מקבל כתובת IP וסוג דפדפן.", missing: false },
           { text: "השרתים של Google ושל Vercel יכולים להיות מחוץ לישראל.", missing: false },
           { text: "אני לא מוכרת את המידע שלך ולא מעבירה אותו למפרסמים.", missing: false },
+        ]
+      },
+      {
+        // Shows once the site has a booking link.
+        booking: true,
+        title: "ומה אם קבעת שיחה ביומן?",
+        items: [
+          { text: "הכפתור פותח דף קביעת פגישות של Google Calendar.", missing: false },
+          { text: "השם, המייל ומה שכתבת שם נשמרים ביומן שלי ב-Google.", missing: false },
+          { text: "אני צריכה אותם רק בשביל השיחה.", missing: false },
         ]
       },
       {

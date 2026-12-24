@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import BookingLink from '@/components/BookingLink';
 import ProcessPicture from '@/components/ProcessPicture';
 import Seo from '@/components/Seo';
 import { type DraftProps, draftProps } from '@/lib/drafts';
 import { langPaths, useLang, useT } from '@/lib/i18n';
+import { BOOKING_URL } from '@/lib/site';
 import styles from '@/styles/process.module.css';
 
 export const getStaticPaths = langPaths;
@@ -76,9 +78,13 @@ export default function Process({ drafts }: DraftProps) {
       <h2>{t.paymentsTitle}</h2>
       <p className='lead'>{t.payments}</p>
       <p className={styles.end}>{t.end}</p>
-      <Link href={`/${lang}/contact`} className='button'>
-        {t.cta}
-      </Link>
+      {BOOKING_URL ? (
+        <BookingLink />
+      ) : (
+        <Link href={`/${lang}/contact`} className='button'>
+          {t.cta}
+        </Link>
+      )}
     </div>
   );
 }

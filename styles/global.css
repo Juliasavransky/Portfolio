@@ -119,6 +119,12 @@ ol {
   font-weight: 700;
   text-decoration: none;
 }
+.booking {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-block: 1.5rem 2.5rem;
+}
 .button:disabled {
   opacity: 0.6;
 }
