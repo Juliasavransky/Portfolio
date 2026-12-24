@@ -102,7 +102,7 @@ export const projects: Project[] = [
   {
     category: "app",
     url: "https://juliasavransky.github.io/Pokemon-cards-memory-game/",
-    img: "/images/pokemon2.jpg",
+    img: "/images/pokemonGame.jpg",
     name: {
       en: "Pokémon Challenge",
       he: "משחק זיכרון פוקימון"
