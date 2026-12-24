@@ -11,7 +11,7 @@ export const projects: Project[] = [
   {
     category: "site",
     url: "https://www.parentwithkeren.com/",
-    img: "/images/keren.jpg",
+    img: "/images/kerenSite.jpg",
     name: {
       en: "Keren Slabodnik Kaner: Parent Coaching",
       he: "קרן סלבודניק קנר: הורות מעצימה"
@@ -23,7 +23,7 @@ export const projects: Project[] = [
   },
   {
     category: "app",
-    url: "https://flipbook-bat-yam.vercel.app/",
+    url: "https://flipbook-bat-yam-nzaz.vercel.app/",
     img: "/images/batYamBooklet.jpg",
     name: {
       en: "City of Bat Yam: Family Rights Booklet",

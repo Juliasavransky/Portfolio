@@ -7,12 +7,13 @@
   font-size: 1.5rem;
 }
 .list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 /* White in every colour setting, because the logos were drawn for white. */
 .list li {
+  flex: 1 1 9rem;
   display: grid;
   place-items: center;
   height: 9rem;

@@ -17,6 +17,12 @@ export const clients: Client[] = [
     height: 320,
   },
   {
+    name: { en: 'Havaya Gems', he: "הוויה ג'מס" },
+    logo: '/images/clients/havaya-gems.webp',
+    width: 397,
+    height: 395,
+  },
+  {
     name: { en: 'Grace Couture', he: 'גרייס קוטייור' },
     logo: '/images/clients/grace-couture.webp',
     width: 424,
