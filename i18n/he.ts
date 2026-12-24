@@ -120,6 +120,9 @@ const he = {
     seeCode: "הצצה לקוד",
     hideCode: "בחזרה לאתר"
   },
+  clients: {
+    title: "כבר קיבלו קסם דיגיטלי"
+  },
   testimonials: {
     title: "מילים טובות, בלי כישוף",
     phoneTitle: "ככה זה נראה בוואטסאפ שלי",
@@ -272,8 +275,7 @@ const he = {
     filter: "סינון לפי סוג",
     categories: {
       all: "הכול",
-      brand: "אתרי תדמית",
-      landing: "דפי נחיתה",
+      site: "אתרי תדמית ועמודי נחיתה",
       shop: "חנויות",
       app: "אפליקציות ומשחקים",
     },

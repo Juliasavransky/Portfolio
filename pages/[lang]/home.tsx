@@ -1,3 +1,4 @@
+import Clients from '@/components/Clients';
 import Faq from '@/components/Faq';
 import Hero from '@/components/Hero';
 import PhoneTestimonials from '@/components/PhoneTestimonials';
@@ -13,6 +14,7 @@ export default function Home({ drafts }: DraftProps) {
     <>
       <Seo page='home' />
       <Hero />
+      <Clients />
       <PhoneTestimonials />
       <Faq drafts={drafts} />
     </>

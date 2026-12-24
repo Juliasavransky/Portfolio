@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import Seo from '@/components/Seo';
-import { type Category, projects, shownCategories } from '@/data/projects';
+import { CATEGORIES, type Category, projects } from '@/data/projects';
 import { langPaths, langProps, useLang, useT } from '@/lib/i18n';
 import styles from '@/styles/projects.module.css';
 
@@ -20,7 +20,7 @@ export default function Projects() {
       <h1>{t.title}</h1>
       <p className='lead'>{t.lead}</p>
       <div className={styles.filter} role='group' aria-label={t.filter}>
-        {(['all', ...shownCategories] as const).map((category) => (
+        {(['all', ...CATEGORIES] as const).map((category) => (
           <button key={category} type='button' aria-pressed={filter === category} onClick={() => setFilter(category)}>
             {t.categories[category]}
           </button>

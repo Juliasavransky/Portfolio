@@ -2,14 +2,40 @@ import type { Lang } from '@/lib/i18n';
 
 type Localized = Record<Lang, string>;
 /** In the order of the filter. Names are in i18n (projects.categories). */
-export const CATEGORIES = ['brand', 'landing', 'shop', 'app'] as const;
+export const CATEGORIES = ['site', 'shop', 'app'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export type Project = { category: Category; url: string; img: string; name: Localized; summary: Localized };
 
 // Carried over from the old site. Julia is updating this list.
 export const projects: Project[] = [
   {
-    category: "landing",
+    category: "site",
+    url: "https://www.parentwithkeren.com/",
+    img: "/images/keren.jpg",
+    name: {
+      en: "Keren Slabodnik Kaner: Parent Coaching",
+      he: "קרן סלבודניק קנר: הורות מעצימה"
+    },
+    summary: {
+      en: "Coaching, workshops and tips for parents of little ones. A calm site for days that aren't. 🌱",
+      he: "ליווי, סדנאות וטיפים להורים בגיל הרך. אתר רגוע, לימים שפחות. 🌱"
+    }
+  },
+  {
+    category: "app",
+    url: "https://flipbook-bat-yam.vercel.app/",
+    img: "/images/batYamBooklet.jpg",
+    name: {
+      en: "City of Bat Yam: Family Rights Booklet",
+      he: "עיריית בת ים: חוברת זכויות למשפחה"
+    },
+    summary: {
+      en: "Rights for families of children with special needs. A digital book whose pages really turn. 📖",
+      he: "זכויות למשפחות של ילדים עם צרכים מיוחדים. ספר דיגיטלי שבאמת מדפדפים בו. 📖"
+    }
+  },
+  {
+    category: "site",
     url: "https://mati-mor-event.vercel.app/",
     img: "/images/matiMorEvent.jpg",
     name: {
@@ -35,7 +61,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "brand",
+    category: "site",
     url: "https://grace-couture.vercel.app/",
     img: "/images/graceCouture.jpg",
     name: {
@@ -48,7 +74,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "landing",
+    category: "site",
     url: "https://mate-workshop.vercel.app/",
     img: "/images/matiMorWorkshop.jpg",
     name: {
@@ -61,7 +87,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "landing",
+    category: "site",
     url: "https://inclusive-voices.vercel.app/",
     img: "/images/inclusiveVoices.jpg",
     name: {
@@ -152,9 +178,3 @@ export const projects: Project[] = [
     }
   }
 ];
-
-/** A category shows in the filter once it has this many projects. Smaller ones appear only under "all". */
-const ENOUGH = 2;
-export const shownCategories = CATEGORIES.filter(
-  (category) => projects.filter((project) => project.category === category).length >= ENOUGH,
-);

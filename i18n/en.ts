@@ -121,6 +121,9 @@ const en: Dictionary = {
     seeCode: "Peek at the code",
     hideCode: "Back to the site"
   },
+  clients: {
+    title: "Already under the spell"
+  },
   testimonials: {
     title: "Kind words, no spells involved",
     phoneTitle: "What my WhatsApp looks like",
@@ -273,8 +276,7 @@ const en: Dictionary = {
     filter: "Filter by type",
     categories: {
       all: "All",
-      brand: "Business sites",
-      landing: "Landing pages",
+      site: "Business sites and landing pages",
       shop: "Shops",
       app: "Apps and games",
     },

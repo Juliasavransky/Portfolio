@@ -1,0 +1,28 @@
+.section {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+.title {
+  font-size: 1.5rem;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 1rem;
+}
+/* White in every colour setting, because the logos were drawn for white. */
+.list li {
+  display: grid;
+  place-items: center;
+  height: 9rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--grey);
+  border-radius: var(--radius);
+}
+.list img {
+  width: 100%;
+  height: 7rem;
+  object-fit: contain;
+}
