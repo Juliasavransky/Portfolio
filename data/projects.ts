@@ -1,11 +1,15 @@
 import type { Lang } from '@/lib/i18n';
 
 type Localized = Record<Lang, string>;
-export type Project = { url: string; img: string; name: Localized; summary: Localized };
+/** In the order of the filter. Names are in i18n (projects.categories). */
+export const CATEGORIES = ['brand', 'landing', 'shop', 'app'] as const;
+export type Category = (typeof CATEGORIES)[number];
+export type Project = { category: Category; url: string; img: string; name: Localized; summary: Localized };
 
 // Carried over from the old site. Julia is updating this list.
 export const projects: Project[] = [
   {
+    category: "landing",
     url: "https://mati-mor-event.vercel.app/",
     img: "/images/matiMorEvent.jpg",
     name: {
@@ -18,6 +22,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "shop",
     url: "https://havaya-gems.com",
     img: "/images/havayaGems.jpg",
     name: {
@@ -30,6 +35,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "brand",
     url: "https://grace-couture.vercel.app/",
     img: "/images/graceCouture.jpg",
     name: {
@@ -42,6 +48,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "landing",
     url: "https://mate-workshop.vercel.app/",
     img: "/images/matiMorWorkshop.jpg",
     name: {
@@ -54,6 +61,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "landing",
     url: "https://inclusive-voices.vercel.app/",
     img: "/images/inclusiveVoices.jpg",
     name: {
@@ -66,6 +74,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "app",
     url: "https://juliasavransky.github.io/Pokemon-cards-memory-game/",
     img: "/images/pokemon2.jpg",
     name: {
@@ -78,6 +87,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "app",
     url: "https://github.com/Juliasavransky/Tim",
     img: "/images/tim2.jpg",
     name: {
@@ -90,6 +100,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "app",
     url: "https://juliasavransky.github.io/Simon-Says---Memory-game/",
     img: "/images/simon2.jpg",
     name: {
@@ -102,6 +113,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "app",
     url: "https://juliasavransky.github.io/star-wars-films/",
     img: "/images/star-wars.jpg",
     name: {
@@ -114,6 +126,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "app",
     url: "https://juliasavransky.github.io/weatherApp/",
     img: "/images/wether2.jpg",
     name: {
@@ -126,6 +139,7 @@ export const projects: Project[] = [
     }
   },
   {
+    category: "app",
     url: "https://juliasavransky.github.io/FNP/#/",
     img: "/images/pass-on.jpg",
     name: {
@@ -138,3 +152,9 @@ export const projects: Project[] = [
     }
   }
 ];
+
+/** A category shows in the filter once it has this many projects. Smaller ones appear only under "all". */
+const ENOUGH = 2;
+export const shownCategories = CATEGORIES.filter(
+  (category) => projects.filter((project) => project.category === category).length >= ENOUGH,
+);

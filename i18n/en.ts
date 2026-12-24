@@ -160,6 +160,11 @@ const en: Dictionary = {
         missing: true
       },
       {
+        q: "When do I pay?",
+        a: "In two or three payments, whichever suits you. The first before we start, and the last before we go live. Chose three? The middle one comes after the first round of changes.",
+        missing: false
+      },
+      {
         q: "How long does it take?",
         a: "Usually up to a month. It depends on many things, and we'll talk about them in the discovery call.",
         missing: false
@@ -206,13 +211,12 @@ const en: Dictionary = {
   process: {
     title: "How a website is born",
     lead: "No website starts with code. Each step says what I do, and what I need from you.",
-    facts: ["Usually up to a month, depending on the project", "Two rounds of changes"],
+    facts: ["Usually up to a month, depending on the project", "Two rounds of changes", "Two or three payments, your choice"],
     me: "Me",
     you: "You",
     // Shows only as a draft. The steps themselves also wait for Julia's approval.
     missing: [
       "The steps and their descriptions are waiting for Julia's approval.",
-      "Missing: when payments are made, with no amounts.",
     ],
     steps: [
       {
@@ -258,12 +262,23 @@ const en: Dictionary = {
         you: "You try to update something yourself, and ask whatever you need."
       },
     ],
+    paymentsTitle: "When do I pay?",
+    payments: "In two or three payments, whichever suits you. The first before we start, and the last before we go live. Chose three? The middle one comes after the first round of changes.",
     end: "There are buoys in this sea of technology. The first one is only a conversation.",
     cta: "Want to start with a discovery call?"
   },
   projects: {
     title: "Projects with a Pulse",
     lead: "Want to see how an idea becomes a screen?",
+    filter: "Filter by type",
+    categories: {
+      all: "All",
+      brand: "Business sites",
+      landing: "Landing pages",
+      shop: "Shops",
+      app: "Apps and games",
+    },
+    count: "{n} projects shown",
     visit: "Visit site"
   },
   contact: {

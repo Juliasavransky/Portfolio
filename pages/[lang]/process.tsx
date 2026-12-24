@@ -72,6 +72,8 @@ export default function Process({ drafts }: DraftProps) {
           <ProcessPicture stage={stage} />
         </div>
       </div>
+      <h2>{t.paymentsTitle}</h2>
+      <p className='lead'>{t.payments}</p>
       <p className={styles.end}>{t.end}</p>
       <Link href={`/${lang}/contact`} className='button'>
         {t.cta}

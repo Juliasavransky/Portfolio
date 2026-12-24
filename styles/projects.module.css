@@ -1,3 +1,33 @@
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-end: 2.5rem;
+}
+.filter button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.25rem;
+  background: none;
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.filter button:hover {
+  background: var(--purple);
+}
+.filter button[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--bg);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+.grid li {
+  animation: appear 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 .grid {
   display: grid;
   gap: 3rem 2rem;
