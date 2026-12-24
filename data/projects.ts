@@ -9,12 +9,12 @@ export const projects: Project[] = [
     url: "https://mati-mor-event.vercel.app/",
     img: "/images/matiMorEvent.jpg",
     name: {
-      en: "Mati Mor – Life Journey Event",
-      he: "מתי מור – מסע חיי"
+      en: "Mati Mor: Life Journey Event",
+      he: "מתי מור: מסע חיי"
     },
     summary: {
-      en: "✨ A one-page site built to sell out an intimate numerology event emotional, clean, and conversion-first.",
-      he: "✨ דף נחיתה שמכר ערב נומרולוגיה אינטימי — רגשי, נקי, ובנוי להמיר."
+      en: "A one-page site built to sell out an intimate numerology event. Emotional, clean, and conversion-first. ✨",
+      he: "דף נחיתה שמכר ערב נומרולוגיה אינטימי: רגשי, נקי, ובנוי להמיר. ✨"
     }
   },
   {
@@ -25,8 +25,8 @@ export const projects: Project[] = [
       he: "הוויה ג'מס"
     },
     summary: {
-      en: "🔮  A spiritual shop that needed to feel as sacred online as it does in person. We built exactly that.",
-      he: "🔮 חנות רוחנית שהייתה צריכה להרגיש קדושה גם ברשת. בנינו בדיוק את זה."
+      en: "A spiritual shop that needed to feel as sacred online as it does in person. We built exactly that. 🔮",
+      he: "חנות רוחנית שהייתה צריכה להרגיש קדושה גם ברשת. בנינו בדיוק את זה. 🔮"
     }
   },
   {
@@ -37,20 +37,20 @@ export const projects: Project[] = [
       he: "גרייס קוטייור"
     },
     summary: {
-      en: "🪡 Parisian atelier energy on a screen. Design-forward and built to impress before a single word is read.",
-      he: "🪡 אנרגיית מתפרה פריזאית על מסך. עיצוב שמרשים לפני שקוראים מילה."
+      en: "Parisian atelier energy on a screen. Design-forward and built to impress before a single word is read. 🪡",
+      he: "אנרגיית מתפרה פריזאית על מסך. עיצוב שמרשים לפני שקוראים מילה. 🪡"
     }
   },
   {
     url: "https://mate-workshop.vercel.app/",
     img: "/images/matiMorWorkshop.jpg",
     name: {
-      en: "Mati Mor – Numerology Workshops",
-      he: "מתי מור – סדנאות נומרולוגיה"
+      en: "Mati Mor: Numerology Workshops",
+      he: "מתי מור: סדנאות נומרולוגיה"
     },
     summary: {
-      en: "🔢 A workshop page that does the selling before Mati picks up the phone.",
-      he: "🔢 דף שמוכר את הסדנאות לפני שמתי בכלל הרימה טלפון."
+      en: "A workshop page that does the selling before Mati picks up the phone. 🔢",
+      he: "דף שמוכר את הסדנאות לפני שמתי בכלל הרימה טלפון. 🔢"
     }
   },
   {
@@ -61,8 +61,8 @@ export const projects: Project[] = [
       he: "קולות כוללניים"
     },
     summary: {
-      en: "🌿 A cause that needed to be felt, not just explained. Built to move teachers to action.",
-      he: "🌿 מסר שהיה צריך להרגש, לא רק להיקרא. בנוי לגרום למורים לפעול."
+      en: "A cause that needed to be felt, not just explained. Built to move teachers to action. 🌿",
+      he: "מסר שהיה צריך להרגש, לא רק להיקרא. בנוי לגרום למורים לפעול. 🌿"
     }
   },
   {
@@ -73,8 +73,8 @@ export const projects: Project[] = [
       he: "משחק זיכרון פוקימון"
     },
     summary: {
-      en: "🔥  560 characters, infinite rounds, zero boredom. A memory game that actually hooks you.",
-      he: "🔥560 דמויות, שלבים אינסופיים, אפס שעמום. משחק זיכרון שבאמת ממכר."
+      en: "560 characters, infinite rounds, zero boredom. A memory game that actually hooks you. 🔥",
+      he: "560 דמויות, שלבים אינסופיים, אפס שעמום. משחק זיכרון שבאמת ממכר. 🔥"
     }
   },
   {
@@ -85,8 +85,8 @@ export const projects: Project[] = [
       he: "זמן זה כסף"
     },
     summary: {
-      en: "✨ A skill-swap community where your time is the currency. No money. Just talent and goodwill.",
-      he: "✨ קהילה שבה הזמן שלך הוא המטבע. בלי כסף. רק כישרון ורצון טוב."
+      en: "A skill-swap community where your time is the currency. No money. Just talent and goodwill. ✨",
+      he: "קהילה שבה הזמן שלך הוא המטבע. בלי כסף. רק כישרון ורצון טוב. ✨"
     }
   },
   {
@@ -97,8 +97,8 @@ export const projects: Project[] = [
       he: "סימון אומר"
     },
     summary: {
-      en: "⚡  Classic concept, can't-stop-playing execution.",
-      he: "⚡  קונספט קלאסי, ביצוע שאי אפשר להפסיק."
+      en: "Classic concept, can't-stop-playing execution. ⚡",
+      he: "קונספט קלאסי, ביצוע שאי אפשר להפסיק. ⚡"
     }
   },
   {
@@ -109,8 +109,8 @@ export const projects: Project[] = [
       he: "מלחמת הכוכבים"
     },
     summary: {
-      en: "🌌Pick your film, get the recap. Clean, simple, and weirdly satisfying.",
-      he: "🌌  בחרי את הסרט, קבלי את הסיכום. נקי, פשוט, ומרוצה בצורה מוזרה."
+      en: "Pick your film, get the recap. Clean and weirdly satisfying. 🌌",
+      he: "בחרי את הסרט, קבלי את הסיכום. נקי וממכר באופן מוזר. 🌌"
     }
   },
   {
@@ -121,20 +121,20 @@ export const projects: Project[] = [
       he: "אפליקציית מזג אוויר"
     },
     summary: {
-      en: "☀️ 5-day forecast, any city on Earth. Clean UI, real data, zero clutter.",
-      he: "☀️ תחזית 5 ימים, כל עיר בעולם. ממשק נקי, נתונים אמיתיים, בלי רעש."
+      en: "5-day forecast, any city on Earth. Clean UI, real data, zero clutter. ☀️",
+      he: "תחזית 5 ימים, כל עיר בעולם. ממשק נקי, נתונים אמיתיים, בלי רעש. ☀️"
     }
   },
   {
     url: "https://juliasavransky.github.io/FNP/#/",
     img: "/images/pass-on.jpg",
     name: {
-      en: "Pass On–Parent to Parent",
+      en: "Pass On: Parent to Parent",
       he: "תעביר את זה הלאה"
     },
     summary: {
-      en: "👶♻️ A second-hand app that feels like a community, not a marketplace.",
-      he: "👶♻️ אפליקציית יד שנייה שמרגישה כמו קהילה, לא כמו שוק."
+      en: "A second-hand app that feels like a community, not a marketplace. 👶♻️",
+      he: "אפליקציית יד שנייה שמרגישה כמו קהילה, לא כמו שוק. 👶♻️"
     }
   }
 ];
