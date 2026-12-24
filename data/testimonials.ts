@@ -30,6 +30,19 @@ export const testimonials: Testimonial[] = [
     },
   },
   {
+    id: 'orly',
+    name: { he: 'אור-לי', en: 'Or-Li' },
+    role: { he: 'עובדת סוציאלית, מנהלת שותפה בקהילו"ט', en: 'Social worker, co-manager at Kahilut' },
+    photo: '/images/testimonials/orly-photo.webp',
+    image: { src: '/images/testimonials/orly.webp', width: 810, height: 446 },
+    message:
+      'יוליה יקרה! המון תודה על האתר המושלם שבנית לקהילוט! תהליך העבודה היה קשוב ומקצועי כל כך- והתוצאה, פשוט מושלמת! איזה כיף שיצא לנו לעבוד איתך.',
+    quote: {
+      he: 'תהליך העבודה היה קשוב ומקצועי כל כך- והתוצאה, פשוט מושלמת!',
+      en: 'The process was so attentive and professional, and the result is simply perfect!',
+    },
+  },
+  {
     id: 'gemma',
     name: { he: "ג'מה", en: 'Gemma' },
     role: null,
