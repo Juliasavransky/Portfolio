@@ -8,23 +8,26 @@ type Props = { page: 'accessibility' | 'privacy' | 'terms'; drafts: boolean };
 export default function InfoPage({ page, drafts }: Props) {
   const lang = useLang();
   const { [page]: t, common } = useT();
+  // A section whose lines are all drafts disappears with them.
+  const sections = t.sections
+    .map(({ title, items }) => ({ title, items: items.filter((item) => drafts || !item.missing) }))
+    .filter(({ items }) => items.length > 0);
+
   return (
     <div className='page'>
       <Seo page={page} />
       <h1>{t.title}</h1>
       <p className='lead'>{t.lead}</p>
-      {t.sections.map((section) => (
+      {sections.map((section) => (
         <section key={section.title}>
           <h2>{section.title}</h2>
           <ul className='list'>
-            {section.items
-              .filter((item) => drafts || !item.missing)
-              .map((item) => (
-                <li key={item.text}>
-                  {item.missing && <strong>{common.draft}: </strong>}
-                  {item.text}
-                </li>
-              ))}
+            {section.items.map((item) => (
+              <li key={item.text}>
+                {item.missing && <strong>{common.draft}: </strong>}
+                {item.text}
+              </li>
+            ))}
           </ul>
         </section>
       ))}
