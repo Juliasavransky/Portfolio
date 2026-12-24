@@ -1,0 +1,57 @@
+.footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 2.5rem 2rem;
+  /* The last strip is empty at its sides: the floating buttons rest there. */
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0;
+  background: var(--purple);
+  border-block-start: 6px solid var(--yellow);
+}
+.brand {
+  grid-column: 1 / -1;
+}
+.logo {
+  width: clamp(12rem, 34vw, 26rem);
+  max-width: 100%;
+  height: auto;
+}
+.brand p {
+  margin-block-start: 1rem;
+  font-size: 1.25rem;
+}
+.footer h2 {
+  margin-block-end: 0.5rem;
+  color: var(--yellow);
+  font-size: 1.125rem;
+}
+.footer li :is(a, button) {
+  display: inline-block;
+  padding: 0.35rem 0;
+  background: none;
+  border: 0;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35rem;
+}
+.footer li :is(a, button):hover {
+  text-decoration-color: var(--yellow);
+}
+.rights {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-height: 9.5rem;
+  padding-inline: 4.5rem;
+  font-size: 1rem;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .footer {
+    grid-template-columns: 2.2fr 1fr 1fr 1.4fr;
+  }
+  .brand {
+    grid-column: auto;
+  }
+}

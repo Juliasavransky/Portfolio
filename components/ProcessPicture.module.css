@@ -1,0 +1,23 @@
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.part {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 350ms,
+    transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.part[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+.box {
+  fill-opacity: 0;
+  transition: fill-opacity 500ms;
+}
+.box[data-drawn='true'] {
+  fill-opacity: 1;
+}

@@ -6,7 +6,7 @@
 .title {
   max-width: 11em;
   font-family: var(--font-title), sans-serif;
-  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-size: clamp(min(2.5rem, 11vw), 7vw, 6rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;

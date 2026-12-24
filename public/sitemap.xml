@@ -13,6 +13,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/about"/>
   </url>
   <url>
+    <loc>https://www.webwitch.click/he/process</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/process"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/process"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/process"/>
+  </url>
+  <url>
     <loc>https://www.webwitch.click/he/projects</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/projects"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/projects"/>
@@ -23,6 +29,24 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/contact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/contact"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/he/accessibility</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/accessibility"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/accessibility"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/accessibility"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/he/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/he/terms</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/terms"/>
   </url>
   <url>
     <loc>https://www.webwitch.click/en/home</loc>
@@ -37,6 +61,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/about"/>
   </url>
   <url>
+    <loc>https://www.webwitch.click/en/process</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/process"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/process"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/process"/>
+  </url>
+  <url>
     <loc>https://www.webwitch.click/en/projects</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/projects"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/projects"/>
@@ -47,5 +77,23 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/contact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/contact"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/en/accessibility</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/accessibility"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/accessibility"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/accessibility"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/terms"/>
   </url>
 </urlset>

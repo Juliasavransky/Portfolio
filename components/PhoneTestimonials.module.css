@@ -2,6 +2,7 @@
   --phone: min(21rem, 74vw);
   --side: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2.5rem, 5vw, 4rem);
   overflow: hidden;
   padding: clamp(4rem, 9vw, 8rem) var(--gutter);
@@ -14,7 +15,7 @@ html[dir='rtl'] .section {
 .title {
   max-width: 9em;
   font-family: var(--font-title), sans-serif;
-  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-size: clamp(min(2.5rem, 11vw), 7vw, 6rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -32,10 +33,11 @@ html[dir='rtl'] .section {
   position: relative;
   width: var(--phone);
   padding: 0.6rem;
-  background: var(--bg);
+  /* A phone stays dark in every color setting. */
+  background: #1d1d1d;
   border: 2px solid var(--purple);
   border-radius: 2.75rem;
-  color: var(--white);
+  color: #fff;
   translate: calc(var(--shift) * var(--side) * var(--phone) * 1.12);
   transition:
     translate 600ms cubic-bezier(0.2, 0.8, 0.2, 1),

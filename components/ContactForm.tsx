@@ -1,12 +1,14 @@
+import Link from 'next/link';
 import { type FormEvent, useState } from 'react';
 import styles from './ContactForm.module.css';
-import { useT } from '@/lib/i18n';
+import { useLang, useT } from '@/lib/i18n';
 import { WHATSAPP_URL } from '@/lib/site';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export default function ContactForm() {
-  const { contact: t, common } = useT();
+  const lang = useLang();
+  const { contact: t, common, footer } = useT();
   const [status, setStatus] = useState<Status>('idle');
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -46,6 +48,9 @@ export default function ContactForm() {
         <textarea name='message' required maxLength={5000} rows={5} />
       </label>
       <input name='website' className={styles.trap} tabIndex={-1} autoComplete='off' aria-hidden='true' />
+      <p className={styles.notice}>
+        {t.notice} <Link href={`/${lang}/privacy`}>{footer.privacy}</Link>
+      </p>
       <button type='submit' className='button' disabled={status === 'sending'}>
         {status === 'sending' ? t.sending : t.send}
       </button>

@@ -1,0 +1,76 @@
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import ProcessPicture from '@/components/ProcessPicture';
+import Seo from '@/components/Seo';
+import { type DraftProps, draftProps } from '@/lib/drafts';
+import { langPaths, useLang, useT } from '@/lib/i18n';
+import styles from '@/styles/process.module.css';
+
+export const getStaticPaths = langPaths;
+export const getStaticProps = draftProps;
+
+export default function Process({ drafts }: DraftProps) {
+  const lang = useLang();
+  const { process: t, common } = useT();
+  const [stage, setStage] = useState(0);
+  const list = useRef<HTMLOListElement>(null);
+
+  // The step that crosses the middle of the screen decides what the wide-screen picture shows.
+  useEffect(() => {
+    const steps = [...(list.current?.children ?? [])];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setStage(steps.indexOf(current.target));
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    steps.forEach((step) => observer.observe(step));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className='page'>
+      <Seo page='process' />
+      <h1>{t.title}</h1>
+      <p className='lead'>{t.lead}</p>
+      {drafts && (
+        <ul className={styles.missing}>
+          {t.missing.map((item) => (
+            <li key={item}>
+              <strong>{common.draft}:</strong> {item}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className={styles.columns}>
+        <ol ref={list} className={styles.steps}>
+          {t.steps.map((step, i) => (
+            <li key={step.title} data-current={i === stage}>
+              <h2>
+                <span className={styles.number}>{i + 1}</span> {step.title}
+              </h2>
+              <div className={styles.small}>
+                <ProcessPicture stage={i} />
+              </div>
+              {step.note && <p>{step.note}</p>}
+              <dl>
+                <dt>{t.me}</dt>
+                <dd>{step.me}</dd>
+                <dt>{t.you}</dt>
+                <dd>{step.you}</dd>
+              </dl>
+            </li>
+          ))}
+        </ol>
+        <div className={styles.big}>
+          <ProcessPicture stage={stage} />
+        </div>
+      </div>
+      <p className={styles.end}>{t.end}</p>
+      <Link href={`/${lang}/contact`} className='button'>
+        {t.cta}
+      </Link>
+    </div>
+  );
+}

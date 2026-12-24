@@ -1,0 +1,38 @@
+/* Ends before the floating buttons, so the two never cover each other. */
+.bar {
+  position: fixed;
+  z-index: 30;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline: clamp(0.75rem, 2vw, 1.5rem) 5.25rem;
+  max-width: 27rem;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  border: 3px solid var(--yellow);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+/* Makes room for the reading controls, which use the same corner. */
+:global(body:has([data-player])) .bar {
+  inset-block-end: 6rem;
+}
+/* Both answers look the same on purpose: saying no is as easy as saying yes. */
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-start: 0.75rem;
+}
+.answers button {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem;
+  background: none;
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+}
+.answers button:hover {
+  background: var(--yellow);
+  color: var(--bg);
+}

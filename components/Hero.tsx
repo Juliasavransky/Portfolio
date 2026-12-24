@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import styles from './Hero.module.css';
+import { hasOption } from '@/lib/a11y';
 import { useLang, useT } from '@/lib/i18n';
+
+/** Motion that starts by itself ends within five seconds (WCAG 2.2.2). */
+const WANDER_MS = 5000;
 
 /**
  * The opening effect: a round lens over the page shows the code behind it.
@@ -16,17 +20,22 @@ export default function Hero() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let target: { x: number; y: number } | null = null;
     let at: { x: number; y: number } | null = null;
     let frame = 0;
+    let wanderEnd = 0;
 
     const title = el.querySelector('h1');
     const tick = (time: number) => {
+      frame = requestAnimationFrame(tick);
+      if (reduced.matches || hasOption('still')) return;
+      wanderEnd ||= time + WANDER_MS;
+      if (!target && time > wanderEnd) return;
       const w = el.clientWidth;
       const top = title?.offsetTop ?? 0;
       const h = title?.offsetHeight ?? el.clientHeight;
-      // With no mouse the lens wanders slowly over the headline.
+      // With no mouse the lens wanders over the headline, then rests.
       const goal = target ?? {
         x: w * (0.5 + 0.3 * Math.cos(time / 3800)),
         y: top + h * (0.5 + 0.25 * Math.sin(time / 2600)),
@@ -35,7 +44,6 @@ export default function Hero() {
       at = at ? { x: at.x + (goal.x - at.x) * ease, y: at.y + (goal.y - at.y) * ease } : goal;
       el.style.setProperty('--x', `${at.x}px`);
       el.style.setProperty('--y', `${at.y}px`);
-      frame = requestAnimationFrame(tick);
     };
 
     const onMove = (e: PointerEvent) => {
@@ -48,13 +56,12 @@ export default function Hero() {
 
     const view = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
-      if (entry.isIntersecting && !still) frame = requestAnimationFrame(tick);
+      wanderEnd = 0;
+      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
     });
     view.observe(el);
-    if (!still) {
-      el.addEventListener('pointermove', onMove);
-      el.addEventListener('pointerleave', onLeave);
-    }
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
     return () => {
       cancelAnimationFrame(frame);
       view.disconnect();

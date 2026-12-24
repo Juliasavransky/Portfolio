@@ -19,6 +19,9 @@
   color: inherit;
   font: inherit;
 }
+.notice {
+  font-size: 1rem;
+}
 .form .trap {
   display: none;
 }

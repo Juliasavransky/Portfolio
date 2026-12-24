@@ -4,8 +4,9 @@ import en from '@/i18n/en';
 import he from '@/i18n/he';
 
 export type Lang = 'he' | 'en';
-export type PageName = 'home' | 'about' | 'projects' | 'contact';
-export const PAGES: PageName[] = ['home', 'about', 'projects', 'contact'];
+/** The pages of the main menu. */
+export const PAGES = ['home', 'about', 'process', 'projects', 'contact'] as const;
+export type PageName = (typeof PAGES)[number] | 'accessibility' | 'privacy' | 'terms';
 
 const dictionaries = { he, en };
 

@@ -14,9 +14,25 @@ const en: Dictionary = {
       title: "Portfolio: Websites for Creative & Spiritual Businesses | Web Witch",
       description: "Web Witch portfolio: websites for a numerologist, spiritual shop, Parisian atelier, workshops, and more. Every site custom-built to match the client's vibe."
     },
+    process: {
+      title: "How We Work: From First Call to Live Website | Web Witch",
+      description: "Every step of building a site with Web Witch: planning, design, development, checks and launch. And your part in each one."
+    },
     contact: {
       title: "Contact: Shall We Build Something Together? | Web Witch",
       description: "Want a website that actually feels like you? Tell me about it and we'll build it together."
+    },
+    accessibility: {
+      title: "Accessibility Statement | Web Witch",
+      description: "What I did to make this site comfortable for everyone, and how to reach me if something doesn't work."
+    },
+    privacy: {
+      title: "Privacy Policy | Web Witch",
+      description: "What information this site collects, why, where it goes and what you can ask for."
+    },
+    terms: {
+      title: "Terms of Use | Web Witch",
+      description: "The short rules of this site: what is allowed, what belongs to whom and which law applies."
     }
   },
   nav: {
@@ -27,6 +43,7 @@ const en: Dictionary = {
     otherLang: "עברית",
     home: "Home",
     about: "About",
+    process: "How it works",
     projects: "Projects",
     contact: "Contact"
   },
@@ -36,6 +53,63 @@ const en: Dictionary = {
     newTab: "(opens in a new tab)",
     notFound: "Page not found",
     backHome: "Back to home"
+  },
+  tools: {
+    label: "Quick tools",
+    share: "Share this page",
+    copied: "Link copied",
+    top: "Back to top",
+    menu: "Accessibility menu",
+    close: "Close",
+    read: "Shall I read the page to you?",
+    readNote: "You can also select some text, and only that is read.",
+    noVoice: "There is no English voice here. Maybe another browser, or your phone?",
+    shrink: "Shrink the button",
+    enlarge: "Back to full size",
+    buttons: "Are the buttons in your way?",
+    buttonsNote: "You can drag each button, or shrink it with the X. On a phone, press and hold.",
+    otherSide: "Move them to the other side?",
+    restoreButtons: "Put the buttons back?",
+    pause: "Pause",
+    resume: "Resume",
+    stop: "Stop",
+    textSize: "Text size",
+    smaller: "Smaller text",
+    larger: "Larger text",
+    sizes: ["Normal", "112%", "125%", "150%", "175%"],
+    options: {
+      font: "Readable font",
+      spacing: "Wide spacing",
+      contrast: "High contrast",
+      light: "Light background",
+      grey: "Greyscale",
+      links: "Highlight links",
+      headings: "Highlight headings",
+      focus: "Highlight keyboard position",
+      center: "Centre the text",
+      end: "Align right",
+      still: "Stop animations",
+      cursor: "Large cursor",
+      guide: "Reading ruler"
+    },
+    reset: "Reset all",
+    statement: "Accessibility statement"
+  },
+  footer: {
+    line: "Websites in every color of magic",
+    site: "Where to now?",
+    talk: "Feel like talking?",
+    info: "Out in the open",
+    accessibility: "Accessibility statement",
+    privacy: "Privacy policy",
+    terms: "Terms of use",
+    consent: "Change my answer about measuring"
+  },
+  consent: {
+    label: "Permission to count visits",
+    text: "May I count your visit with Google Analytics? It helps me improve the site. No is a fine answer too.",
+    yes: "Yes, sure",
+    no: "No, thanks"
   },
   home: {
     title: [
@@ -115,8 +189,12 @@ const en: Dictionary = {
         strong: "One that feels like you, and like no one else."
       },
       {
-        text: "Every site grows out of your own vibe, not a template.",
-        strong: "From dream to code. From vibe to experience."
+        text: "Every site starts from an empty page, not a template.",
+        strong: "Custom made, down to the last pixel."
+      },
+      {
+        text: "One more small thing about me.",
+        strong: "I take it very seriously that things don't have to be taken seriously."
       },
       {
         text: "Looking for someone who gets you from the first sentence? I'm here.",
@@ -125,6 +203,65 @@ const en: Dictionary = {
     ],
     tools: "Tools I Code With"
   },
+  process: {
+    title: "How a website is born",
+    lead: "No website starts with code. Each step says what I do, and what I need from you.",
+    me: "Me",
+    you: "You",
+    // Shows only as a draft. The steps themselves also wait for Julia's approval.
+    missing: [
+      "The steps and their descriptions are waiting for Julia's approval.",
+      "Missing: how long each step takes.",
+      "Missing: how many rounds of changes there are.",
+      "Missing: when payments are made, with no amounts.",
+    ],
+    steps: [
+      {
+        title: "Discovery call",
+        note: "",
+        me: "I ask a lot and listen even more.",
+        you: "You tell me about your business, your clients and what is missing today."
+      },
+      {
+        title: "The plan",
+        note: "This is the plan of the site, before a single line is drawn.",
+        me: "I send you a questionnaire and work out which pages the site will have.",
+        you: "You answer it and send your logo, pictures and first texts."
+      },
+      {
+        title: "UX/UI design",
+        note: "UX is how easy the site is to use. UI is how it looks.",
+        me: "I design only the home page first, and show it to you.",
+        you: "You say what feels like you, and what really doesn't. We go on only when you approve."
+      },
+      {
+        title: "Development",
+        note: "This is where the design turns into code.",
+        me: "I build a site that is comfortable on phones and computers, with a keyboard or a screen reader too.",
+        you: "You fill in the texts and pictures that are still missing."
+      },
+      {
+        title: "Checks",
+        note: "",
+        me: "I check every button and get the site ready for Google search.",
+        you: "You go over everything and mark what to fix."
+      },
+      {
+        title: "Going live",
+        note: "",
+        me: "I connect your address and launch the site.",
+        you: "You give the last OK, then tell everyone 🎉"
+      },
+      {
+        title: "And then?",
+        note: "",
+        me: "I check that everything works, hand over the access and show you around. A week later I come back to ask how it's going.",
+        you: "You try to update something yourself, and ask whatever you need."
+      },
+    ],
+    end: "There are buoys in this sea of technology. The first one is only a conversation.",
+    cta: "Want to start with a discovery call?"
+  },
   projects: {
     title: "Projects with a Pulse",
     lead: "Want to see how an idea becomes a screen?",
@@ -132,16 +269,193 @@ const en: Dictionary = {
   },
   contact: {
     title: "Got an idea?!",
-    lead: "Tell me about it here, or hop over to WhatsApp. We'll build it together.",
+    lead: "Digital, but human: you write, and I'm the one who answers. WhatsApp works too.",
     name: "How should I call you?",
     email: "Where can I email you back?",
     subject: "What's on your mind?",
     message: "What's your dream, question or idea?",
+    notice: "Your details reach my inbox, Julia at Web Witch, only so I can answer you. They pass through Vercel and Gmail. The law doesn't require you to give them, but without them I can't get back to you. You can ask me to show, correct or delete them.",
     send: "Shall we make magic?",
     sending: "Sending...",
     sent: "Your message is on its way. I'll be in touch soon 💌",
     errorTitle: "Oops, your message wasn't sent 🤯",
     errorSubtitle: "Could you message me on WhatsApp instead?"
+  },
+  accessibility: {
+    title: "Accessibility statement",
+    lead: "A good site is comfortable for everyone. Here is what I did, and what isn't perfect yet.",
+    sections: [
+      {
+        title: "Which standard?",
+        items: [
+          { text: "The goal is Israeli Standard 5568, level AA.", missing: false },
+          { text: "I also aimed for newer rules, WCAG 2.2 level AA.", missing: false }
+        ]
+      },
+      {
+        title: "What does the site have?",
+        items: [
+          { text: "The whole site works from the keyboard.", missing: false },
+          { text: "Images that carry information have a text description.", missing: false },
+          { text: "Headings, forms and buttons are marked for screen readers.", missing: false },
+          { text: "The site respects the \"reduce motion\" setting on your device.", missing: false },
+          { text: "The accessibility menu offers reading aloud, larger text, spacing, contrast, a reading ruler and more.", missing: false },
+          { text: "The floating buttons can be moved or shrunk.", missing: false }
+        ]
+      },
+      {
+        title: "How do I open the accessibility menu?",
+        items: [{ text: "Press the round button with the figure, at the bottom of the screen.", missing: false }]
+      },
+      {
+        title: "What isn't perfect yet?",
+        items: [
+          { text: "Reading aloud depends on the voices installed on your device.", missing: false },
+          { text: "Client sites linked from here were not checked as part of this site.", missing: false },
+          { text: "Missing: a check with screen readers, and which ones.", missing: true }
+        ]
+      },
+      {
+        title: "Something doesn't work for you?",
+        items: [
+          { text: "Tell me which page it was and what you tried to do.", missing: false },
+          { text: "Waiting for Julia: name, phone and email for accessibility requests.", missing: true }
+        ]
+      }
+    ],
+    contact: "Want to write to me?",
+    updated: "Updated 24 December 2026"
+  },
+  privacy: {
+    title: "Privacy policy",
+    lead: "What I know about you, why, and what you can ask of me. No small print.",
+    sections: [
+      {
+        title: "Who is responsible for the information?",
+        items: [
+          { text: "Julia Savransky-Perl, Web Witch. You can reach me through the form or on WhatsApp.", missing: false },
+          { text: "Waiting for Julia: an email for privacy requests, and the business details.", missing: true },
+        ]
+      },
+      {
+        title: "What do you give me in the form?",
+        items: [
+          { text: "Your name, email, subject and the message you wrote.", missing: false },
+          { text: "I need them only to answer you.", missing: false },
+          { text: "The law doesn't require you to give them. Without them I just can't get back to you.", missing: false },
+          { text: "Filling in the form won't bring you any ads from me.", missing: false },
+        ]
+      },
+      {
+        title: "Where does the message go?",
+        items: [
+          { text: "To my Gmail inbox, run by Google.", missing: false },
+          { text: "The site itself doesn't keep it in a database.", missing: false },
+          { text: "The site runs on Vercel's servers. As on any site, the server receives an IP address and browser type.", missing: false },
+          { text: "The servers of Google and Vercel may be outside Israel.", missing: false },
+          { text: "I don't sell your information or pass it to advertisers.", missing: false },
+        ]
+      },
+      {
+        title: "And WhatsApp?",
+        items: [
+          { text: "The button opens WhatsApp. From there, WhatsApp's own rules apply.", missing: false },
+        ]
+      },
+      {
+        title: "What about cookies?",
+        items: [
+          { text: "A cookie is a small file that the browser keeps.", missing: false },
+          { text: "Only if you agreed, Google Analytics counts visits with cookies.", missing: false },
+          { text: "It sees, for example, which pages you visited, on what device and from what area.", missing: false },
+          { text: "You said no? It doesn't load at all.", missing: false },
+          { text: "Changed your mind? When visits are measured, a link at the bottom of every page lets you choose again.", missing: false },
+        ]
+      },
+      {
+        title: "What stays on your device?",
+        items: [
+          { text: "Your choices: accessibility, where the buttons sit, and your answer about measuring.", missing: false },
+          { text: "They stay in your browser and aren't sent to me.", missing: false },
+        ]
+      },
+      {
+        title: "How long is it kept?",
+        items: [
+          { text: "Waiting for Julia: how long messages from the form stay in the inbox.", missing: true },
+        ]
+      },
+      {
+        title: "What can you ask for?",
+        items: [
+          { text: "To see what I have about you.", missing: false },
+          { text: "To correct something wrong.", missing: false },
+          { text: "To delete it.", missing: false },
+        ]
+      },
+      {
+        title: "Legal review",
+        items: [
+          { text: "Missing: a lawyer to go over this page before the site goes live.", missing: true },
+        ]
+      },
+    ],
+    contact: "Want to ask something?",
+    updated: "Updated 24 December 2026"
+  },
+  terms: {
+    title: "Terms of use",
+    lead: "A few short rules, so we both know where we stand.",
+    sections: [
+      {
+        title: "Whose site is this?",
+        items: [
+          { text: "It belongs to Julia Savransky-Perl, Web Witch.", missing: false },
+          { text: "Waiting for Julia: the official business details.", missing: true },
+        ]
+      },
+      {
+        title: "What is allowed?",
+        items: [
+          { text: "Browse, read, share a link and write to me.", missing: false },
+          { text: "The design, texts, logo and code are mine. Want to use something? Ask me first.", missing: false },
+          { text: "Clients' testimonials, logos and pictures belong to them.", missing: false },
+        ]
+      },
+      {
+        title: "Can I buy something here?",
+        items: [
+          { text: "No. The site tells you about my service and doesn't sell anything.", missing: false },
+          { text: "Working together starts only after a separate agreement between us.", missing: false },
+        ]
+      },
+      {
+        title: "Links to other sites",
+        items: [
+          { text: "Some links lead to sites I don't run. Their owners are responsible for what is there.", missing: false },
+        ]
+      },
+      {
+        title: "What if something here is wrong?",
+        items: [
+          { text: "I try to keep everything correct and current, but mistakes happen. Found one? Tell me.", missing: false },
+        ]
+      },
+      {
+        title: "Which law applies?",
+        items: [
+          { text: "Israeli law.", missing: false },
+        ]
+      },
+      {
+        title: "Legal review",
+        items: [
+          { text: "Missing: a lawyer to go over this page before the site goes live.", missing: true },
+        ]
+      },
+    ],
+    contact: "Want to ask something?",
+    updated: "Updated 24 December 2026"
   }
 };
 

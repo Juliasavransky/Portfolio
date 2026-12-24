@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import ConsentBar from './ConsentBar';
+import FloatingTools from './FloatingTools';
+import Footer from './Footer';
 import Logo from './Logo';
 import styles from './Layout.module.css';
 import { PAGES, useLang, useT } from '@/lib/i18n';
-import { SOCIAL, WHATSAPP_URL } from '@/lib/site';
 
 export default function Layout({ children }: { children: ReactNode }) {
   const lang = useLang();
@@ -32,6 +34,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <a href='#main' className={styles.skip}>
         {nav.skip}
       </a>
+      <ConsentBar />
       <header className={styles.header}>
         <Link href={`/${lang}/home`} className={styles.brand}>
           <Logo className={styles.logo} />
@@ -64,17 +67,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main id='main' tabIndex={-1} className={styles.main}>
         {children}
       </main>
-      <footer className={styles.footer}>
-        <span dir='ltr'>© Julia Savransky-Perl</span>
-        <span dir='ltr' className={styles.links}>
-          <a href={WHATSAPP_URL}>WhatsApp</a>
-          {SOCIAL.map(({ name, url }) => (
-            <a key={name} href={url}>
-              {name}
-            </a>
-          ))}
-        </span>
-      </footer>
+      <Footer />
+      <FloatingTools />
     </>
   );
 }

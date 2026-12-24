@@ -25,6 +25,11 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Opening effect: `components/Hero.tsx`, a lens that shows the code behind the page. Every motion respects `prefers-reduced-motion`.
 - Testimonials: `data/testimonials.ts`, real client words only, shortened but never reworded. Home shows the WhatsApp screenshots in phones (`PhoneTestimonials`), About shows them as text (`Testimonials`, which can move). This repository is public: add a client only after they agree to publication.
 - FAQ answers with `missing: true` wait for facts from Julia and are also hidden in production (`lib/drafts.ts`).
+- Process page: `pages/[lang]/process.tsx`. The steps wait for Julia's approval. `components/ProcessPicture.tsx` draws them.
+- Accessibility statement, privacy policy, terms: texts in `i18n/`, shown by `components/InfoPage.tsx`. `missing: true` lines are drafts. Update the privacy policy whenever the site collects or sends something new.
+- Accessibility menu: `lib/a11y.ts` (settings on `<html>`, rules in `styles/global.css`), `lib/readAloud.ts`. The menu does not replace accessible pages: target is WCAG 2.2 AA.
+- Floating buttons: `components/FloatingTool.tsx` (drag, shrink), `lib/toolbox.ts` (saved choices). The accessibility menu can also move them, for visitors who cannot drag.
+- Google Analytics loads only after the visitor agrees (`lib/consent.ts`, `components/ConsentBar.tsx`).
 - Canonical URLs use `www`, because the bare domain redirects there.
 - Add new pages to `public/sitemap.xml`.
 - Contact mail: `EMAIL_USERNAME`, `EMAIL_PASSWORD`. Google: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GSC_VERIFICATION`.
