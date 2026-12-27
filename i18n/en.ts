@@ -215,7 +215,9 @@ const en: Dictionary = {
         strong: ""
       }
     ],
-    tools: "Tools I Code With"
+    tools: "Tools I Code With",
+    tidy: "Shall we tidy up?",
+    mess: "Shall we make a mess?"
   },
   process: {
     title: "How a website is born",
@@ -287,7 +289,10 @@ const en: Dictionary = {
       app: "Apps and games",
     },
     count: "{n} projects shown",
-    visit: "Visit site"
+    visit: "Want to take a peek?",
+    previous: "Previous project",
+    next: "Next project",
+    pick: "Move between projects"
   },
   contact: {
     title: "Got an idea?!",

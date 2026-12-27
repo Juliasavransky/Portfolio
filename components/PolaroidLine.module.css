@@ -1,0 +1,179 @@
+/*
+ * Everything is measured in gaps, the distance between two photos on the string.
+ * --d is how many gaps a photo is from the middle. The script changes it, and the page is complete without the script.
+ */
+.line {
+  --gap: 64vw;
+  --push: 0.08;
+  --side: 1;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  column-gap: var(--gap);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-block: calc(var(--gap) * 0.16) calc(var(--gap) * 0.2 + 2.5rem);
+  overflow-x: clip;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.line:active {
+  cursor: grabbing;
+}
+html[dir='rtl'] .line {
+  --side: -1;
+}
+@media (min-width: 800px) {
+  .line {
+    --gap: min(32vw, 44rem);
+    --push: 0.17;
+  }
+}
+/* The string is the same curve that the photos hang on: up by 0.05 gaps times the distance squared. */
+.line::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--gap) * (0.16 - 0.8));
+  inset-inline-start: 50%;
+  width: calc(var(--gap) * 8);
+  height: calc(var(--gap) * 0.8);
+  margin-inline-start: calc(var(--gap) * -4);
+  background: var(--white);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -0.8 8 0.8' preserveAspectRatio='none'%3E%3Cpath d='M-4-.8Q0 .8 4-.8' fill='none' stroke='%23000' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    0 0 / 100% 100%;
+  pointer-events: none;
+}
+.photo {
+  /* The large photo pushes its neighbours aside. */
+  --x: calc(var(--d) + var(--push) * clamp(-1, var(--d), 1));
+  --near: max(0, 1 - max(var(--d), -1 * var(--d)));
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: calc(var(--near) * 2);
+  width: calc(var(--gap) * 0.8);
+  transform-origin: top;
+  transform: translate(calc(var(--x) * var(--side) * var(--gap)), calc(var(--x) * var(--x) * var(--gap) * -0.05))
+    rotate(calc(var(--tilt) + var(--swing, 0deg))) scale(calc(1 + 0.4 * var(--near)));
+}
+/* The clothespin. */
+.photo::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -0.7rem;
+  inset-inline-start: calc(50% - 0.35rem);
+  width: 0.7rem;
+  height: 1.9rem;
+  background: linear-gradient(var(--clip-dark) 0 0) center 60% / 100% 2px no-repeat var(--clip);
+  --clip: #ffcc00;
+  --clip-dark: #1d1d1d;
+  border-radius: 2px;
+  pointer-events: none;
+}
+/* Photo paper is white in every display setting. */
+.photo a {
+  display: block;
+  padding: 5% 5% 0;
+  background: #fff;
+  border: 1px solid #7b7b7d;
+  color: #1d1d1d;
+  text-align: center;
+  text-decoration: none;
+  cursor: inherit;
+}
+.photo[data-front='true'] a {
+  cursor: pointer;
+}
+.photo a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  /* A wide polaroid, so the whole screen of the site shows. */
+  aspect-ratio: 1518 / 721;
+  object-fit: cover;
+}
+.photo h2 {
+  display: grid;
+  place-items: center;
+  min-height: 2.6em;
+  margin: 0;
+  font-family: var(--font-hand), var(--font-title), sans-serif;
+  font-size: clamp(1.25rem, calc(var(--gap) * 0.062), 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.about {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+/* Room for the longest text, so the buttons stay in place. */
+.about > div {
+  min-height: 9.5rem;
+  max-width: 34rem;
+  text-wrap: balance;
+}
+.about .name {
+  margin-block-end: 0.5rem;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}
+.controls button {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  background: none;
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  color: var(--yellow);
+  font-family: var(--font-title), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.controls button[aria-disabled='true'] {
+  border-color: var(--grey);
+  color: var(--grey);
+}
+@media (hover: hover) {
+  .controls button:not([aria-disabled='true']):hover {
+    background: var(--yellow);
+    color: var(--bg);
+  }
+}
+.controls input {
+  flex: 0 1 min(16rem, 40%);
+  min-width: 3rem;
+  height: 2.75rem;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+.count {
+  flex: 0 0 100%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 800px) {
+  .about > div {
+    min-height: 7rem;
+  }
+  .count {
+    flex: none;
+    min-width: 3.5em;
+  }
+}

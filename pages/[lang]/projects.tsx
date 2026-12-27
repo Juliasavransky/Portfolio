@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Closing from '@/components/Closing';
-import ProjectCard from '@/components/ProjectCard';
+import PolaroidLine from '@/components/PolaroidLine';
 import Seo from '@/components/Seo';
 import { CATEGORIES, type Category, projects } from '@/data/projects';
 import { langPaths, langProps, useT } from '@/lib/i18n';
@@ -30,12 +30,8 @@ export default function Projects() {
         <p className='srOnly' role='status'>
           {t.count.replace('{n}', String(shown.length))}
         </p>
-        {/* The key replays the entrance when the filter changes. */}
-        <ul key={filter} className={styles.grid}>
-          {shown.map((project, i) => (
-            <ProjectCard key={project.url} project={project} sizes='(min-width: 800px) 60vw, 92vw' priority={i === 0} />
-          ))}
-        </ul>
+        {/* The key hangs a new string when the filter changes. */}
+        <PolaroidLine key={filter} projects={shown} />
       </div>
       <Closing />
     </>

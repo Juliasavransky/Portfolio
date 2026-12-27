@@ -1,0 +1,92 @@
+.section {
+  background: var(--purple);
+  color: var(--white);
+}
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  overflow: clip;
+  padding: clamp(2.5rem, 5vw, 4rem) 1.25rem;
+}
+.stage h2 {
+  margin: 0;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(min(2.5rem, 11vw), 7vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.stage h2 span {
+  display: inline-block;
+}
+.stage ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 60rem;
+}
+.stage li {
+  padding: 0.5rem 1.1rem;
+  background: #fff;
+  border: 1px solid #1d1d1d;
+  border-radius: 10rem;
+  color: #1d1d1d;
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.stage li:nth-child(3n + 1) {
+  background: #ffcc00;
+}
+.stage li:nth-child(3n) {
+  background: #1d1d1d;
+  border-color: #fff;
+  color: #fff;
+}
+.tidy {
+  display: none;
+}
+/* With motion, the rows stand above the title and there is room for a pile under it. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y~='still']) .stage {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding-block-end: 17rem;
+  }
+  html:not([data-a11y~='still']) .stage li {
+    position: relative;
+    z-index: 1;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+    /* The way back to the rows. */
+    transition: transform 500ms var(--ease-in-out);
+  }
+  html:not([data-a11y~='still']) .stage li[style*='transform'] {
+    transition: none;
+  }
+  html:not([data-a11y~='still']) .stage li:active {
+    cursor: grabbing;
+  }
+  html:not([data-a11y~='still']) .tidy {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    background: var(--bg);
+    border: 0;
+    color: var(--yellow);
+    font-weight: 700;
+  }
+  @media (hover: hover) {
+    html:not([data-a11y~='still']) .tidy:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+}

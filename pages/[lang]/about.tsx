@@ -3,14 +3,12 @@ import { type CSSProperties, Fragment } from 'react';
 import Closing from '@/components/Closing';
 import Seo from '@/components/Seo';
 import Testimonials from '@/components/Testimonials';
+import Toolbox from '@/components/Toolbox';
 import { langPaths, langProps, useT } from '@/lib/i18n';
 import styles from '@/styles/about.module.css';
 
 export const getStaticPaths = langPaths;
 export const getStaticProps = langProps;
-
-const TOOLS =
-  'HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, Redux, SCSS, Material UI, WordPress, Gutenberg, Headless, Figma, Zeplin, Git, UX, UI';
 
 /** The part that is shown in large type, across the page. */
 const STATEMENT = 2;
@@ -48,11 +46,8 @@ export default function About() {
             </p>
           ))}
         </div>
-        <div className={styles.tools}>
-          <h2>{about.tools}</h2>
-          <p dir='ltr'>{TOOLS}</p>
-        </div>
       </div>
+      <Toolbox />
       <Testimonials />
       <Closing />
     </>
