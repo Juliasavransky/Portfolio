@@ -3,7 +3,6 @@ import { type CSSProperties, type MouseEvent, type PointerEvent, useEffect, useR
 import styles from './Clients.module.css';
 import { type Client, clients } from '@/data/clients';
 import { useOptions } from '@/lib/a11y';
-import { sweep } from '@/lib/broomSweep';
 import { floatBubbles } from '@/lib/bubbles';
 import { useLang, useT } from '@/lib/i18n';
 
@@ -20,47 +19,24 @@ const measure = ({ width, height }: Client, size: number) => {
 };
 
 /**
- * The clients' logos, small and grey in bubbles. A broom sweeps past once, brings their colours
- * and sends them floating around the box.
- * Hover, focus or a first tap pops a bubble and shows the logo. A click after that opens the client's site.
+ * The clients' logos, small and grey in bubbles that float around the box.
+ * Hover, focus or a first tap pops a bubble and shows the logo in its colours. A click after that opens the client's site.
  */
 export default function Clients() {
   const lang = useLang();
   const { clients: t, common } = useT();
   const still = useOptions().includes('still');
-  const [swept, setSwept] = useState(false);
   const [paused, setPaused] = useState(false);
   const [popped, setPopped] = useState<number | null>(null);
   const section = useRef<HTMLElement>(null);
-  const list = useRef<HTMLUListElement>(null);
-  const broom = useRef<HTMLSpanElement>(null);
   /** Whether the bubble was already open when the press began. */
   const ready = useRef(true);
-  const flown = useRef(false);
 
   useEffect(() => {
-    const watcher = new IntersectionObserver(
-      ([{ isIntersecting }]) => {
-        if (!isIntersecting) return;
-        watcher.disconnect();
-        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.a11y?.includes('still');
-        if (!calm) sweep(broom.current!, list.current!);
-        setSwept(true);
-      },
-      // Not a share of the list, which can be taller than the screen when the text is large.
-      { rootMargin: '0px 0px -40% 0px' },
-    );
-    watcher.observe(list.current!);
-    return () => watcher.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!swept || still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = section.current!;
-    const wait = !flown.current;
-    flown.current = true;
-    return floatBubbles(box, [...box.querySelectorAll('li')], [...box.querySelectorAll<HTMLElement>('[data-solid]')], wait);
-  }, [swept, still]);
+    return floatBubbles(box, [...box.querySelectorAll('li')], [...box.querySelectorAll<HTMLElement>('[data-solid]')]);
+  }, [still]);
 
   useEffect(() => {
     if (popped === null) return;
@@ -110,7 +86,7 @@ export default function Clients() {
   });
 
   return (
-    <section ref={section} className={styles.section} aria-labelledby='clients' data-swept={swept || undefined} data-paused={paused || undefined}>
+    <section ref={section} className={styles.section} aria-labelledby='clients' data-paused={paused || undefined}>
       <div data-solid>
         <h2 id='clients' className={styles.title}>
           {t.title}
@@ -118,7 +94,7 @@ export default function Clients() {
         <p className={styles.hint}>{t.hint}</p>
       </div>
       <div className={styles.air}>
-        <ul ref={list} className={styles.list}>
+        <ul className={styles.list}>
           {clients.map((client, i) => {
             const { name, logo, url, width, height } = client;
             const bubble = (
@@ -151,7 +127,6 @@ export default function Clients() {
             );
           })}
         </ul>
-        <span ref={broom} className={styles.broom} aria-hidden='true' />
       </div>
       {!still && (
         <button type='button' data-solid className={styles.pause} onClick={() => setPaused(!paused)}>

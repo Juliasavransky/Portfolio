@@ -9,8 +9,6 @@ type Bubble = {
   angle: number;
   speed: number;
   cruise: number;
-  /** The moment, in ms from the start, in which it takes off. */
-  from: number;
 };
 type Rect = { left: number; top: number; right: number; bottom: number };
 
@@ -26,16 +24,15 @@ const between = (min: number, max: number) => min + Math.random() * (max - min);
 /**
  * Lets the bubbles drift all over the box. They bounce off its edges, off each other and off the solid elements.
  * A bubble with `data-popped` stays where it is, and `data-paused` on the box stops them all.
- * With `wait`, each one takes off when the broom reaches it (`--at`). Returns a function that puts them back.
+ * Returns a function that puts them back.
  */
-export function floatBubbles(box: HTMLElement, items: HTMLElement[], solids: HTMLElement[], wait: boolean) {
+export function floatBubbles(box: HTMLElement, items: HTMLElement[], solids: HTMLElement[]) {
   let width = 0;
   let height = 0;
   let walls: Rect[] = [];
   let mouse: { x: number; y: number } | null = null;
   let frame = 0;
   let last = 0;
-  let clock = 0;
 
   const bubbles: Bubble[] = items.map((item) => {
     const cruise = between(CRUISE[0], CRUISE[1]);
@@ -46,9 +43,8 @@ export function floatBubbles(box: HTMLElement, items: HTMLElement[], solids: HTM
       y: NaN,
       r: 0,
       angle: between(0, Math.PI * 2),
-      speed: cruise * HIT,
+      speed: cruise,
       cruise,
-      from: wait ? parseFloat(item.style.getPropertyValue('--at')) || 0 : 0,
     };
   });
 
@@ -85,7 +81,7 @@ export function floatBubbles(box: HTMLElement, items: HTMLElement[], solids: HTM
     }
   };
 
-  const fixed = (bubble: Bubble) => clock < bubble.from || bubble.item.hasAttribute('data-popped');
+  const fixed = (bubble: Bubble) => bubble.item.hasAttribute('data-popped');
 
   /** Throws the bubble away from what it met, never at exactly the same angle. */
   const hit = (bubble: Bubble, nx: number, ny: number) => {
@@ -155,7 +151,6 @@ export function floatBubbles(box: HTMLElement, items: HTMLElement[], solids: HTM
     const seconds = Math.min(0.05, (time - last) / 1000);
     last = time;
     if (box.hasAttribute('data-paused')) return;
-    clock += seconds * 1000;
     // While a logo is open, the others almost stop behind it.
     const pace = bubbles.some(({ item }) => item.hasAttribute('data-popped')) ? 0.2 : 1;
     const outer = mouse && box.getBoundingClientRect();

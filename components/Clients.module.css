@@ -120,42 +120,17 @@
   object-fit: contain;
   /* Some of the files have a white background. */
   mix-blend-mode: multiply;
-  filter: grayscale(1) opacity(0.55);
+  filter: grayscale(1);
   transition:
     scale 250ms var(--ease-out),
     translate 250ms var(--ease-out),
-    filter 500ms ease var(--at, 0s);
-}
-.section[data-swept] .float img {
-  filter: none;
+    filter 250ms ease;
 }
 [data-popped] .float img {
   scale: var(--grow);
   translate: var(--shift-x, 0) var(--shift-y, 0);
   filter: none;
-  transition-delay: 0s;
 }
-/* A yellow spark when the broom arrives. */
-.section[data-swept] .bubble::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 4px solid #ffcc00;
-  border-radius: 50%;
-  opacity: 0;
-  animation: spark 700ms var(--ease-out) var(--at, 0s);
-}
-@keyframes spark {
-  from {
-    scale: 0.8;
-    opacity: 1;
-  }
-  to {
-    scale: 1.3;
-    opacity: 0;
-  }
-}
-
 .name {
   position: absolute;
   top: calc(50% + var(--open) / 2 + 0.5rem);
@@ -180,18 +155,6 @@ a .name {
   transition-duration: 200ms;
 }
 
-.broom {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 3.6rem;
-  height: 9rem;
-  /* The point that moves along the path is the middle of the brush. */
-  margin: -7rem 0 0 -1.4rem;
-  background: url('/images/broom.svg') center / contain no-repeat;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 2;
-}
 .pause {
   min-height: 2.75rem;
   padding: 0.25rem 1rem;
