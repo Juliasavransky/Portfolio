@@ -26,6 +26,7 @@
 /* Three panels in the brand colors. */
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: clamp(1.25rem, 2.5vw, 2.5rem);
   background: var(--purple);
@@ -43,9 +44,11 @@
 }
 .words {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 .words h3 {
+  overflow-wrap: anywhere;
   font-family: var(--font-title), sans-serif;
   font-size: clamp(1.75rem, 3.4vw, 3.25rem);
   line-height: 1.1;
