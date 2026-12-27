@@ -1,0 +1,70 @@
+.page {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  flex: 1;
+}
+.page h1 {
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+}
+
+.code {
+  display: flex;
+  justify-content: center;
+  justify-self: center;
+  /* Room above the numbers, for the hut to stand up in */
+  padding-block: 0.66em 0.1em;
+  direction: ltr;
+  color: var(--white);
+  font-family: var(--font-title), sans-serif;
+  /* A picture made of numbers: it fits the screen, also with the larger text sizes */
+  font-size: min(34vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.middle {
+  position: relative;
+  width: 0.98em;
+  text-align: center;
+}
+.zero {
+  display: block;
+  transform-origin: 50% 85%;
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--ease-out);
+}
+.hut {
+  position: absolute;
+  /* The ground of the drawing is on the baseline of the numbers */
+  inset: auto auto -0.03em 50%;
+  width: 1.3em;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.94);
+  transform-origin: 50% 87%;
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--ease-out);
+  pointer-events: none;
+}
+.code[data-awake] .zero {
+  opacity: 0;
+  transform: scaleY(0.7);
+}
+.code[data-awake] .hut {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 1fr auto;
+  }
+  .code {
+    order: 1;
+    font-size: min(17vw, 17rem);
+  }
+}

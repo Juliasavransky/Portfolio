@@ -52,7 +52,9 @@ const en: Dictionary = {
     whatsapp: "Message me on WhatsApp",
     whatsappText: "Hi Julia, I came from your website and I have an idea.",
     newTab: "(opens in a new tab)",
-    notFound: "Page not found",
+    notFound: "This page got lost in the woods",
+    notFoundHint: "The witch's hut knows the way home. Want to wake it up? Just touch the numbers.",
+    notFoundLink: "404, back to home",
     backHome: "Back to home"
   },
   tools: {

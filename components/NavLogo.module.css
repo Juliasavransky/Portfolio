@@ -1,0 +1,86 @@
+/* The room of the long logo is always kept, so nothing moves when the door opens.
+   Lengths inside the drawing are in its own units: it is 1799 wide. */
+.brand {
+  --time: 380ms;
+  position: relative;
+  display: block;
+  pointer-events: none;
+}
+.brand[data-open] {
+  --time: 560ms;
+}
+/* Only the part that shows can be pointed at. */
+.hit {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 33%;
+  pointer-events: auto;
+}
+.brand[data-open] .hit {
+  width: 100%;
+}
+.logo {
+  display: block;
+  width: clamp(9.5rem, 15vw, 13rem);
+  height: auto;
+  overflow: visible;
+  fill: var(--white);
+}
+
+.all,
+.left,
+.right,
+.letters {
+  transition:
+    transform var(--time) var(--ease-in-out),
+    clip-path var(--time) var(--ease-in-out),
+    opacity 120ms ease;
+}
+/* Closed: smaller brackets next to the broom, as in the short logo, at the start of the line. */
+.all {
+  transform: translateX(-803px);
+}
+html[dir='rtl'] .all {
+  transform: translateX(425px);
+}
+.left {
+  transform: translate(803px, 83px) scale(0.707);
+}
+.right {
+  transform: translate(101.5px, 83px) scale(0.707);
+}
+.letters {
+  clip-path: inset(0 478px 0 893px);
+  opacity: 0;
+}
+.brand[data-open] :is(.all, .left, .right) {
+  transform: none;
+}
+.brand[data-open] .letters {
+  clip-path: inset(0);
+  opacity: 1;
+}
+
+/* The broom hangs from its hat, and the bristles wag. */
+.broom {
+  fill: var(--yellow);
+  transform-origin: 1110px 110px;
+}
+.brand[data-open] .broom {
+  animation: wag 1300ms 260ms ease-in-out;
+}
+@keyframes wag {
+  12%,
+  40%,
+  68% {
+    transform: rotate(8deg);
+  }
+  26%,
+  54% {
+    transform: rotate(-8deg);
+  }
+  84% {
+    transform: rotate(-4deg);
+  }
+}

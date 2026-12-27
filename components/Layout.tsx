@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import ConsentBar from './ConsentBar';
 import FloatingTools from './FloatingTools';
 import Footer from './Footer';
-import Logo from './Logo';
+import NavLogo from './NavLogo';
 import styles from './Layout.module.css';
 import { PAGES, useLang, useT } from '@/lib/i18n';
 
@@ -36,9 +36,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       </a>
       <ConsentBar />
       <header className={styles.header}>
-        <Link href={`/${lang}/home`} className={styles.brand}>
-          <Logo className={styles.logo} />
-        </Link>
+        <NavLogo />
         <button
           ref={button}
           type='button'
