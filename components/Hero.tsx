@@ -25,12 +25,15 @@ export default function Hero() {
     let at: { x: number; y: number } | null = null;
     let frame = 0;
     let wanderEnd = 0;
+    let last = 0;
 
     const title = el.querySelector('h1');
     const tick = (time: number) => {
       frame = requestAnimationFrame(tick);
       if (reduced.matches || hasOption('still')) return;
       wanderEnd ||= time + WANDER_MS;
+      const frames = Math.min(4, (time - last) / (1000 / 60));
+      last = time;
       if (!target && time > wanderEnd) return;
       const w = el.clientWidth;
       const top = title?.offsetTop ?? 0;
@@ -40,7 +43,8 @@ export default function Hero() {
         x: w * (0.5 + 0.3 * Math.cos(time / 3800)),
         y: top + h * (0.5 + 0.25 * Math.sin(time / 2600)),
       };
-      const ease = target ? 0.16 : 0.03;
+      // The same speed on every screen, also at 120 frames a second.
+      const ease = 1 - (target ? 0.84 : 0.97) ** frames;
       at = at ? { x: at.x + (goal.x - at.x) * ease, y: at.y + (goal.y - at.y) * ease } : goal;
       el.style.setProperty('--x', `${at.x}px`);
       el.style.setProperty('--y', `${at.y}px`);
@@ -73,7 +77,7 @@ export default function Hero() {
   return (
     <section ref={root} className={styles.hero} data-open={open}>
       <Content>
-        <button type='button' className={`${styles.peek} pressable`} aria-pressed={open} onClick={() => setOpen(!open)}>
+        <button type='button' className={styles.peek} aria-pressed={open} onClick={() => setOpen(!open)}>
           {open ? home.hideCode : home.seeCode}
         </button>
       </Content>

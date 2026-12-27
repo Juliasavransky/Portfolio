@@ -25,6 +25,10 @@
 .list a {
   display: block;
   border-radius: var(--radius);
+  transition: scale 160ms var(--ease-out);
+}
+.list a:active {
+  scale: 0.96;
 }
 .list a:focus-visible {
   outline: 3px solid #4b116f;

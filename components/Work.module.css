@@ -33,6 +33,10 @@
   border-radius: var(--radius);
   color: var(--white);
   text-decoration: none;
+  transition: scale 160ms var(--ease-out);
+}
+.panel:active {
+  scale: 0.985;
 }
 .stack li:nth-child(2) .panel {
   background: var(--yellow);
@@ -86,7 +90,7 @@ html[dir='rtl'] .words h3::before {
   aspect-ratio: 1518 / 721;
   object-fit: cover;
   object-position: top;
-  transition: transform 700ms var(--ease-out);
+  transition: transform 400ms var(--ease-out);
 }
 .all {
   display: inline-block;

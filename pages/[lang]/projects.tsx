@@ -22,7 +22,7 @@ export default function Projects() {
         <p className='lead'>{t.lead}</p>
         <div className={styles.filter} role='group' aria-label={t.filter}>
           {(['all', ...CATEGORIES] as const).map((category) => (
-            <button key={category} type='button' className='pressable' aria-pressed={filter === category} onClick={() => setFilter(category)}>
+            <button key={category} type='button' aria-pressed={filter === category} onClick={() => setFilter(category)}>
               {t.categories[category]}
             </button>
           ))}

@@ -14,7 +14,7 @@
   min-height: calc(100svh - 5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  transition: --r 900ms cubic-bezier(0.7, 0, 0.2, 1);
+  transition: --r 500ms var(--ease-in-out);
 }
 /* The lens opens when the page loads. */
 @starting-style {
@@ -23,6 +23,8 @@
   }
 }
 .hero[data-open='true'] {
+  /* Showing the code is the moment. Going back is quick. */
+  transition-duration: 800ms;
   --r: 150vmax;
 }
 

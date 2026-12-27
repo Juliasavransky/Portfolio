@@ -1,8 +1,12 @@
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { type PointerEvent, useRef, useState } from 'react';
 import styles from './PhoneTestimonials.module.css';
 import { testimonials } from '@/data/testimonials';
 import { useLang, useT } from '@/lib/i18n';
+
+/** A swipe counts when it is long enough, or quick enough. */
+const SWIPE = 60;
+const FLICK = 0.3;
 
 /**
  * WhatsApp screenshots in phones. One phone stands in front with a neighbour on each side,
@@ -12,12 +16,35 @@ export default function PhoneTestimonials() {
   const lang = useLang();
   const { testimonials: t } = useT();
   const [active, setActive] = useState(0);
-  const touchX = useRef(0);
+  const stage = useRef<HTMLUListElement>(null);
+  const touch = useRef<{ id: number; x: number; time: number } | null>(null);
   const count = testimonials.length;
 
   const go = (step: number) => setActive((now) => (now + step + count) % count);
   // Towards the reading direction is "next", in Hebrew as in English.
   const forward = lang === 'he' ? 1 : -1;
+
+  const onDown = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    touch.current = { id: e.pointerId, x: e.clientX, time: e.timeStamp };
+  };
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerId !== touch.current?.id || !stage.current) return;
+    stage.current.dataset.dragging = 'true';
+    stage.current.style.setProperty('--drag', `${(e.clientX - touch.current.x) * 0.8}px`);
+  };
+  const onEnd = (e: PointerEvent) => {
+    if (e.pointerId !== touch.current?.id) return;
+    const { x, time } = touch.current;
+    touch.current = null;
+    delete stage.current?.dataset.dragging;
+    stage.current?.style.removeProperty('--drag');
+    // The browser cancels the touch when it turns into a scroll of the page.
+    if (e.type === 'pointercancel') return;
+    const moved = e.clientX - x;
+    const speed = Math.abs(moved) / (e.timeStamp - time);
+    if (Math.abs(moved) > SWIPE || (Math.abs(moved) > 10 && speed > FLICK)) go(Math.sign(moved) * forward);
+  };
 
   const place = (index: number) => {
     const offset = (index - active + count) % count;
@@ -33,14 +60,12 @@ export default function PhoneTestimonials() {
       </h2>
       <ul
         className={styles.stage}
+        ref={stage}
         aria-live='polite'
-        onTouchStart={(e) => {
-          touchX.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          const moved = e.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(moved) > 40) go(Math.sign(moved) * forward);
-        }}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onEnd}
+        onPointerCancel={onEnd}
       >
         {testimonials.map((item, index) => {
           const at = place(index);
@@ -76,10 +101,10 @@ export default function PhoneTestimonials() {
       </ul>
       {count > 1 && (
         <div className={styles.controls}>
-          <button type='button' className='pressable' aria-label={t.previous} onClick={() => go(-1)}>
+          <button type='button' aria-label={t.previous} onClick={() => go(-1)}>
             <span aria-hidden='true'>{lang === 'he' ? '>' : '<'}</span>
           </button>
-          <button type='button' className='pressable' aria-label={t.next} onClick={() => go(1)}>
+          <button type='button' aria-label={t.next} onClick={() => go(1)}>
             <span aria-hidden='true'>{lang === 'he' ? '<' : '>'}</span>
           </button>
         </div>

@@ -12,6 +12,15 @@
   border: 3px solid var(--yellow);
   border-radius: var(--radius);
   font-size: 1rem;
+  transition:
+    opacity 280ms ease,
+    transform 280ms var(--ease-out);
+}
+@starting-style {
+  .bar {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
 }
 /* Makes room for the reading controls, which use the same corner. */
 :global(body:has([data-player])) .bar {
@@ -32,7 +41,9 @@
   border: 2px solid var(--yellow);
   border-radius: var(--radius);
 }
-.answers button:hover {
-  background: var(--yellow);
-  color: var(--bg);
+@media (hover: hover) {
+  .answers button:hover {
+    background: var(--yellow);
+    color: var(--bg);
+  }
 }

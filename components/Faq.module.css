@@ -28,14 +28,18 @@
   border-block-start: 2px solid var(--yellow);
 }
 .item::details-content {
+  opacity: 0;
   height: 0;
   overflow: clip;
   transition:
-    height 280ms var(--ease-out),
-    content-visibility 280ms allow-discrete;
+    height 180ms var(--ease-out),
+    opacity 120ms ease,
+    content-visibility 180ms allow-discrete;
 }
 .item[open]::details-content {
   height: auto;
+  opacity: 1;
+  transition-duration: 280ms;
 }
 .question {
   display: flex;
@@ -57,7 +61,6 @@
 .question::-webkit-details-marker {
   display: none;
 }
-.question:hover,
 .item[open] .question {
   color: var(--yellow);
 }
@@ -85,11 +88,16 @@
 .mark::after {
   content: '>';
 }
-.question:hover .mark::before {
-  translate: -0.2rem;
-}
-.question:hover .mark::after {
-  translate: 0.2rem;
+@media (hover: hover) {
+  .question:hover {
+    color: var(--yellow);
+  }
+  .question:hover .mark::before {
+    translate: -0.2rem;
+  }
+  .question:hover .mark::after {
+    translate: 0.2rem;
+  }
 }
 .item[open] .mark::before {
   translate: -0.75rem;

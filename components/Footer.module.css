@@ -35,8 +35,10 @@
   text-decoration-thickness: 3px;
   text-underline-offset: 0.35rem;
 }
-.footer li :is(a, button):hover {
-  text-decoration-color: var(--yellow);
+@media (hover: hover) {
+  .footer li :is(a, button):hover {
+    text-decoration-color: var(--yellow);
+  }
 }
 .rights {
   grid-column: 1 / -1;

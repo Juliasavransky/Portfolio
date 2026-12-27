@@ -30,7 +30,7 @@
   @supports (animation-timeline: view()) {
     @keyframes lens {
       from {
-        transform: scale(0.15);
+        transform: scale(0.4);
       }
     }
     .closing {
@@ -46,6 +46,10 @@
 .closing a {
   display: inline-block;
   text-decoration: none;
+  transition: scale 160ms var(--ease-out);
+}
+.closing a:active {
+  scale: 0.98;
 }
 .closing a::before,
 .closing a::after {

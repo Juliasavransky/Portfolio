@@ -47,6 +47,20 @@
   max-width: 40em;
   font-size: 1rem;
 }
+/* A message comes in softly, so the form does not seem to jump. */
+.error,
+.form [role='status'] > * {
+  transition:
+    opacity 200ms ease,
+    transform 200ms var(--ease-out);
+}
+@starting-style {
+  .error,
+  .form [role='status'] > * {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
 .form .trap {
   display: none;
 }

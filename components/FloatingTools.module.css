@@ -28,6 +28,14 @@
   font-size: 1rem;
   white-space: nowrap;
 }
+.copied {
+  transition: opacity 160ms ease;
+}
+@starting-style {
+  .copied {
+    opacity: 0;
+  }
+}
 .copied:empty {
   display: none;
 }
@@ -68,6 +76,9 @@
 .slot[data-small='true'] .tool {
   transform: scale(0.65);
   opacity: 0.5;
+}
+.slot[data-small='true'] .tool:active {
+  transform: scale(0.61);
 }
 /* The accessibility menu has to stay easy to find. */
 .slot[data-small='true'][data-tool='menu'] .tool {
@@ -127,19 +138,24 @@
   border-radius: 50%;
   color: var(--bg);
   transition:
-    background 200ms,
-    color 200ms,
-    opacity 200ms,
-    transform 200ms;
+    background 160ms ease,
+    color 160ms ease,
+    opacity 200ms ease,
+    transform 200ms var(--ease-out);
+}
+.tool:active {
+  transform: scale(0.94);
 }
 .tool svg {
   width: 26px;
   height: 26px;
 }
-.tool:hover {
-  background: var(--bg);
-  border-color: var(--yellow);
-  color: var(--yellow);
+@media (hover: hover) {
+  .tool:hover {
+    background: var(--bg);
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
 }
 .tool:focus-visible {
   outline: 3px solid var(--white);
@@ -187,6 +203,26 @@
   border-inline-start: 4px solid var(--yellow);
   color: var(--white);
   overscroll-behavior: contain;
+  /* Slides out of the edge it belongs to, and leaves faster than it came. */
+  --away: 100%;
+  transform: translateX(var(--away));
+  transition:
+    transform 180ms var(--ease-out),
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+html[dir='rtl'] .menu {
+  --away: -100%;
+}
+.menu[open] {
+  transform: none;
+  transition-duration: 280ms;
+  transition-timing-function: var(--ease-drawer);
+}
+@starting-style {
+  .menu[open] {
+    transform: translateX(var(--away));
+  }
 }
 /* Clear on purpose: the page behind shows each change as it is made. */
 .menu::backdrop {
@@ -221,9 +257,11 @@
   border-radius: var(--radius);
   color: var(--white);
 }
-.menu button:hover,
-.player button:hover {
-  border-color: var(--yellow);
+@media (hover: hover) {
+  .menu button:hover,
+  .player button:hover {
+    border-color: var(--yellow);
+  }
 }
 .menu .read {
   min-height: 3.5rem;

@@ -43,15 +43,32 @@
 .nav[data-open='true'] {
   display: grid;
 }
+@media (max-width: 799px) {
+  .nav {
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+  @starting-style {
+    .nav[data-open='true'] {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+}
 .nav a {
   padding: 0.75rem 0;
   text-decoration: none;
   text-underline-offset: 0.5rem;
   text-decoration-thickness: 3px;
 }
-.nav a:hover,
 .nav a[aria-current] {
   text-decoration: underline var(--yellow) 3px;
+}
+@media (hover: hover) {
+  .nav a:hover {
+    text-decoration: underline var(--yellow) 3px;
+  }
 }
 .main {
   flex: 1;

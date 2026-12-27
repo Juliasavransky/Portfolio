@@ -38,12 +38,16 @@ html[dir='rtl'] .section {
   border: 2px solid var(--purple);
   border-radius: 2.75rem;
   color: #fff;
-  translate: calc(var(--shift) * var(--side) * var(--phone) * 1.12);
+  translate: calc(var(--shift) * var(--side) * var(--phone) * 1.12 + var(--drag, 0px));
   transition:
     translate 500ms var(--ease-out),
     rotate 500ms var(--ease-out),
     scale 500ms var(--ease-out),
     opacity 300ms;
+}
+/* While a finger holds it, the row follows the finger. */
+.stage[data-dragging='true'] .phone {
+  transition: none;
 }
 .phone[data-at='front'] {
   z-index: 2;
