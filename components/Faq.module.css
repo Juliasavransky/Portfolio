@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
-  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  padding: clamp(5rem, 11vw, 10rem) var(--gutter);
   background: var(--purple);
 }
 .title {

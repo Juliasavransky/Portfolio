@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { type CSSProperties, Fragment } from 'react';
 import Closing from '@/components/Closing';
 import Seo from '@/components/Seo';
 import Testimonials from '@/components/Testimonials';
@@ -10,6 +11,17 @@ export const getStaticProps = langProps;
 
 const TOOLS =
   'HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, Redux, SCSS, Material UI, WordPress, Gutenberg, Headless, Figma, Zeplin, Git, UX, UI';
+
+/** The part that is shown in large type, across the page. */
+const STATEMENT = 2;
+
+/** Lights the words up one by one while the visitor scrolls. */
+const Words = ({ text }: { text: string }) =>
+  text.split(' ').map((word, i) => (
+    <Fragment key={i}>
+      <span style={{ '--i': i } as CSSProperties}>{word}</span>{' '}
+    </Fragment>
+  ));
 
 export default function About() {
   const { about } = useT();
@@ -30,9 +42,9 @@ export default function About() {
           </div>
         </div>
         <div className={styles.parts}>
-          {parts.map(({ text, strong }) => (
-            <p key={text}>
-              {text} {strong && <strong>{strong}</strong>}
+          {parts.map(({ text, strong }, i) => (
+            <p key={text} className={i === STATEMENT ? styles.statement : undefined}>
+              {text} {strong && <strong>{i === STATEMENT ? <Words text={strong} /> : strong}</strong>}
             </p>
           ))}
         </div>

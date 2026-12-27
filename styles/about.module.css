@@ -59,6 +59,40 @@
 .parts strong {
   display: block;
 }
+.parts .statement {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin-block: clamp(3rem, 8vw, 7rem);
+}
+.statement strong {
+  margin-block-start: 0.35em;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(min(2.25rem, 10vw), 6.4vw, 6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+/* Even the dimmest word keeps a contrast of 3:1. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes light {
+      from {
+        opacity: 0.55;
+      }
+      to {
+        color: var(--yellow);
+      }
+    }
+    .statement strong {
+      view-timeline: --statement;
+    }
+    .statement span {
+      animation: light linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(18% + var(--i) * 2.6%) cover calc(24% + var(--i) * 2.6%);
+    }
+  }
+}
 .tools {
   margin-block-start: clamp(3rem, 6vw, 5rem);
 }

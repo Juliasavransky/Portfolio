@@ -3,18 +3,18 @@ import styles from './ProjectCard.module.css';
 import type { Project } from '@/data/projects';
 import { useLang, useT } from '@/lib/i18n';
 
-type Props = { project: Project; as?: 'h2' | 'h3'; sizes: string; priority?: boolean; className?: string };
+type Props = { project: Project; sizes: string; priority?: boolean };
 
-export default function ProjectCard({ project, as: Name = 'h2', sizes, priority, className = '' }: Props) {
+export default function ProjectCard({ project, sizes, priority }: Props) {
   const lang = useLang();
   const { common } = useT();
   return (
-    <li className={`${styles.card} ${className}`}>
+    <li className={styles.card}>
       <a href={project.url} target='_blank' rel='noopener noreferrer' className={styles.link}>
         <span className={styles.frame}>
           <Image src={project.img} alt='' width={1518} height={721} sizes={sizes} priority={priority} />
         </span>
-        <Name className={styles.name}>{project.name[lang]}</Name>
+        <h2 className={styles.name}>{project.name[lang]}</h2>
         <span className='srOnly'>{common.newTab}</span>
       </a>
       <p>{project.summary[lang]}</p>

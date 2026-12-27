@@ -5,7 +5,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(2.5rem, 5vw, 4rem);
   overflow: hidden;
-  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  padding: clamp(5rem, 11vw, 10rem) var(--gutter);
   background: var(--yellow);
   color: var(--bg);
 }

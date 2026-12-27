@@ -1,22 +1,89 @@
 .section {
-  padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+  padding: clamp(4rem, 9vw, 9rem) var(--gutter) clamp(5rem, 11vw, 10rem);
 }
 .title {
   font-family: var(--font-title), sans-serif;
-  font-size: clamp(min(2.5rem, 11vw), 7vw, 6rem);
+  font-size: clamp(min(2.75rem, 12vw), 8vw, 7.5rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
-.list {
+.title img {
+  display: inline-block;
+  width: 1.55em;
+  height: 0.72em;
+  object-fit: cover;
+  border-radius: 1em;
+  vertical-align: -0.06em;
+}
+.stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  margin-block: clamp(2rem, 4vw, 3.5rem) 2.5rem;
+  gap: 2rem;
+  margin-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
 }
-.item:first-child img {
-  aspect-ratio: 8 / 5;
+
+/* Three panels in the brand colors. */
+.panel {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 2.5rem);
+  background: var(--purple);
+  border-radius: var(--radius);
+  color: var(--white);
+  text-decoration: none;
+}
+.stack li:nth-child(2) .panel {
+  background: var(--yellow);
+  color: var(--bg);
+}
+.stack li:nth-child(3) .panel {
+  background: var(--white);
+  color: var(--bg);
+}
+.words {
+  display: grid;
+  gap: 0.75rem;
+}
+.words h3 {
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+/* The logo's brackets, as on the project cards. */
+.words h3::before,
+.words h3::after {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.words h3::before {
+  content: '<' / '';
+  position: absolute;
+  translate: -110%;
+}
+html[dir='rtl'] .words h3::before {
+  translate: 110%;
+}
+.words h3::after {
+  content: '>' / '';
+  margin-inline-start: 0.1em;
+}
+.words p {
+  max-width: 30em;
+  text-wrap: pretty;
+}
+.frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1518 / 721;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 700ms var(--ease-out);
 }
 .all {
   display: inline-block;
@@ -31,31 +98,64 @@
   .all:hover {
     color: var(--yellow);
   }
-}
-/* Each picture opens like the lens at the top of the page. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    @keyframes open {
-      from {
-        clip-path: circle(18% at 50% 50%);
-      }
-      to {
-        clip-path: circle(75% at 50% 50%);
-      }
-    }
-    .item a > span:first-child {
-      animation: open linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 38%;
-    }
+  .panel:hover img {
+    transform: scale(1.05);
+  }
+  .panel:hover h3::before,
+  .panel:hover h3::after {
+    opacity: 1;
   }
 }
 @media (min-width: 900px) {
-  .list {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: 3rem clamp(2rem, 4vw, 3.5rem);
+  .words {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+    gap: 3rem;
   }
-  .item:first-child {
-    grid-row: span 2;
+  .frame img {
+    height: min(60svh, 38rem);
+    aspect-ratio: auto;
+  }
+}
+
+/* Each panel stays in place while the next one slides over it.
+   Only when a whole panel fits on the screen, and never for visitors who asked for less motion or larger text. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
+  html:not([data-a11y~='still'], [data-a11y~='spacing'], [data-text='2'], [data-text='3'], [data-text='4']) .stack li {
+    position: sticky;
+    top: 1.25rem;
+  }
+  html:not([data-a11y~='still'], [data-a11y~='spacing'], [data-text='2'], [data-text='3'], [data-text='4']) .stack li:nth-child(2) {
+    top: 2.25rem;
+  }
+  html:not([data-a11y~='still'], [data-a11y~='spacing'], [data-text='2'], [data-text='3'], [data-text='4']) .stack li:nth-child(3) {
+    top: 3.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) and (min-width: 900px) {
+  @supports (timeline-scope: --second) {
+    @keyframes recede {
+      to {
+        transform: scale(0.94);
+      }
+    }
+    .stack {
+      timeline-scope: --second, --third;
+    }
+    .stack li:nth-child(2) {
+      view-timeline: --second;
+    }
+    .stack li:nth-child(3) {
+      view-timeline: --third;
+    }
+    .stack li:not(:last-child) .panel {
+      transform-origin: top;
+      animation: recede linear both;
+      animation-timeline: --second;
+      animation-range: entry 30% entry 100%;
+    }
+    .stack li:nth-child(2) .panel {
+      animation-timeline: --third;
+    }
   }
 }

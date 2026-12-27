@@ -26,7 +26,8 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Testimonials: `data/testimonials.ts`, real client words only, shortened but never reworded. Home shows the WhatsApp screenshots in phones (`PhoneTestimonials`), About shows them as text (`Testimonials`, which can move). This repository is public: add a client only after they agree to publication.
 - FAQ answers with `missing: true` wait for facts from Julia and are also hidden in production (`lib/drafts.ts`).
 - Projects: `data/projects.ts`. Each has a category. Julia chose the filter's categories.
-- Home shows three projects (`components/Work.tsx`), and the booklet stays out of it until the municipality approves. Each project is drawn by `components/ProjectCard.tsx`.
+- Home shows three projects (`components/Work.tsx`), and the booklet stays out of it until the municipality approves. The panels stack while scrolling (`position: sticky`), and a covered panel scrolls back into sight on keyboard focus. The projects page draws each project with `components/ProjectCard.tsx`.
+- Scroll effects are CSS scroll-driven animations, with no library. The page must be complete without them.
 - Page edges: `--gutter` in `styles/global.css`. On wide screens it leaves room for the floating buttons, so nothing sits under them.
 - `components/Closing.tsx`: the large link to the contact page at the end of a page.
 - Client logos: `data/clients.ts`, on the home page. Use the client's own file, never a redrawn logo.
