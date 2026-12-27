@@ -30,33 +30,13 @@
   width: 0.98em;
   text-align: center;
 }
-.zero {
-  display: block;
-  transform-origin: 50% 85%;
-  transition:
-    opacity 200ms ease,
-    transform 300ms var(--ease-out);
-}
 .hut {
   position: absolute;
   /* The ground of the drawing is on the baseline of the numbers */
   inset: auto auto -0.03em 50%;
   width: 1.3em;
-  opacity: 0;
-  transform: translateX(-50%) scale(0.94);
-  transform-origin: 50% 87%;
-  transition:
-    opacity 200ms ease,
-    transform 300ms var(--ease-out);
-  pointer-events: none;
-}
-.code[data-awake] .zero {
-  opacity: 0;
-  transform: scaleY(0.7);
-}
-.code[data-awake] .hut {
-  opacity: 1;
   transform: translateX(-50%);
+  pointer-events: none;
 }
 
 @media (min-width: 900px) {

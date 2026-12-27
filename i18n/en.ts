@@ -53,7 +53,7 @@ const en: Dictionary = {
     whatsappText: "Hi Julia, I came from your website and I have an idea.",
     newTab: "(opens in a new tab)",
     notFound: "This page got lost in the woods",
-    notFoundHint: "The witch's hut knows the way home. Want to wake it up? Just touch the numbers.",
+    notFoundHint: "The witch's hut knows the way home. Want to wake it up? Just touch it.",
     notFoundLink: "404, back to home",
     backHome: "Back to home"
   },

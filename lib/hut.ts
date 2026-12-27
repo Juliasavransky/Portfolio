@@ -73,7 +73,7 @@ function pose(time: number) {
   };
 }
 
-export function drawHut(ctx: CanvasRenderingContext2D, width: number, time: number, color: HutColors) {
+export function drawHut(ctx: CanvasRenderingContext2D, width: number, time: number, color: HutColors, smoky = true) {
   const u = width / HUT_WIDTH;
   const now = pose(time);
 
@@ -195,7 +195,7 @@ export function drawHut(ctx: CanvasRenderingContext2D, width: number, time: numb
       }
       fill([at(x - half, to, z - half), at(x + half, to, z - half), at(x + half, to, z + half), at(x - half, to, z + half)], color.bg);
     };
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; smoky && i < 4; i++) {
       const age = now.smoke - 0.2 - i * 0.55;
       if (age < 0 || age > 2.2) continue;
       const [px, py] = at(x, high + 0.1, z);
