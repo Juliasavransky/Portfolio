@@ -29,3 +29,9 @@ export function ShareIcon() {
     </svg>
   );
 }
+
+export const PlaneIcon = () => (
+  <svg {...props} fill='none' stroke='currentColor' strokeWidth='2' strokeLinejoin='round'>
+    <path d='M21 3L3 10.5l7 3.5 3.5 7L21 3zM10 14L21 3' />
+  </svg>
+);

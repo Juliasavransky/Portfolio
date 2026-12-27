@@ -30,6 +30,7 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Scroll effects are CSS scroll-driven animations, with no library. The page must be complete without them.
 - Page edges: `--gutter` in `styles/global.css`. On wide screens it leaves room for the floating buttons, so nothing sits under them.
 - Goal of the site: a booked first call. The hero's main button, the header link and `Closing` lead to the contact page. WhatsApp links open with a first line written (`whatsappUrl`).
+- Contact form: `components/ContactForm.tsx`, a letter that folds into a paper plane after it is sent (`lib/paperPlane.ts`, 2D canvas, no library). What should appear on the folded paper carries `data-ink`. With reduced motion the thank-you note simply appears. Julia asked for the format of "Paper Plane" by Aashir Zayd on 21st.dev.
 - `components/Closing.tsx`: the large link to the contact page at the end of a page.
 - Client logos: `data/clients.ts`, on the home page. Use the client's own file, never a redrawn logo.
 - Process page: `pages/[lang]/process.tsx`. The steps wait for Julia's approval. `components/ProcessPicture.tsx` draws them.

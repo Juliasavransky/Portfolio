@@ -184,6 +184,7 @@ html[data-a11y~='font'] .app {
   --font-en: Arial;
   --font-title: Arial;
   --font-tag: Arial;
+  --font-hand: Arial;
 }
 html[data-a11y~='spacing'] :is(p, li, summary, figcaption, label, a, button) {
   line-height: 2;
