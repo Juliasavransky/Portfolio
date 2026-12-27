@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { type CSSProperties, Fragment } from 'react';
 import Closing from '@/components/Closing';
+import CodePortrait from '@/components/CodePortrait';
 import Seo from '@/components/Seo';
 import Testimonials from '@/components/Testimonials';
 import Toolbox from '@/components/Toolbox';
@@ -35,9 +35,7 @@ export default function About() {
               {hello.text} <strong>{hello.strong}</strong>
             </p>
           </div>
-          <div className={styles.lens}>
-            <Image src='/images/myProfile.jpg' alt={about.photoAlt} width={408} height={428} priority />
-          </div>
+          <CodePortrait />
         </div>
         <div className={styles.parts}>
           {parts.map(({ text, strong }, i) => (

@@ -128,7 +128,10 @@ const en: Dictionary = {
     all: "Want to see them all?"
   },
   clients: {
-    title: "Already under the spell"
+    title: "Already under the spell",
+    hint: "Want to pop a bubble?",
+    pause: "Pause the bubbles?",
+    resume: "Let them float again?"
   },
   testimonials: {
     title: "Kind words, no spells involved",
@@ -193,6 +196,7 @@ const en: Dictionary = {
   about: {
     title: "The Mind Behind",
     photoAlt: "Julia Savransky-Perl, web designer and developer",
+    xray: "Want to see what I am made of?",
     parts: [
       {
         text: "I'm Julia, an industrial designer turned web developer.",
