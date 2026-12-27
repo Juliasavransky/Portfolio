@@ -71,6 +71,7 @@ html[lang='en'] .title {
   gap: 1rem;
 }
 .cta,
+.second,
 .peek {
   display: inline-flex;
   align-items: center;
@@ -85,21 +86,36 @@ html[lang='en'] .title {
   background: var(--yellow);
   color: var(--bg);
 }
-.peek {
-  background: none;
+.second {
   color: var(--white);
+}
+/* The game stays quieter than the two ways forward. */
+.peek {
+  padding-inline: 0.5rem;
+  background: none;
+  border-color: transparent;
+  color: var(--white);
+  text-decoration: underline var(--yellow) 3px;
+  text-underline-offset: 0.4rem;
 }
 @media (hover: hover) {
   .cta:hover {
     background: var(--white);
   }
-  .peek:hover {
+  .second:hover {
     background: var(--purple);
+  }
+  .peek:hover {
+    color: var(--yellow);
   }
 }
 @media (max-width: 899px) {
   .title {
     margin-block: auto;
+  }
+  /* On its own line, clear of the floating buttons. */
+  .peek {
+    margin-inline-end: 50%;
   }
 }
 @media (min-width: 900px) {
@@ -133,6 +149,7 @@ html[lang='en'] .title {
   outline-offset: 0.4rem;
 }
 .code .cta,
+.code .second,
 .code .peek {
   background: none;
   border-style: dashed;

@@ -58,3 +58,8 @@
     align-self: start;
   }
 }
+.quote {
+  --tag: var(--yellow);
+  max-width: 44rem;
+  margin-block-start: clamp(4rem, 8vw, 7rem);
+}

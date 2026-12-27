@@ -29,6 +29,7 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Home shows three projects (`components/Work.tsx`), and the booklet stays out of it until the municipality approves. The panels stack while scrolling (`position: sticky`), and a covered panel scrolls back into sight on keyboard focus. The projects page draws each project with `components/ProjectCard.tsx`.
 - Scroll effects are CSS scroll-driven animations, with no library. The page must be complete without them.
 - Page edges: `--gutter` in `styles/global.css`. On wide screens it leaves room for the floating buttons, so nothing sits under them.
+- Goal of the site: a booked first call. The hero's main button, the header link and `Closing` lead to the contact page. WhatsApp links open with a first line written (`whatsappUrl`).
 - `components/Closing.tsx`: the large link to the contact page at the end of a page.
 - Client logos: `data/clients.ts`, on the home page. Use the client's own file, never a redrawn logo.
 - Process page: `pages/[lang]/process.tsx`. The steps wait for Julia's approval. `components/ProcessPicture.tsx` draws them.

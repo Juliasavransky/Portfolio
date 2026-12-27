@@ -20,7 +20,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
       from: process.env.EMAIL_USERNAME,
       to: EMAIL,
       replyTo: contact.email,
-      subject: contact.subject.replace(/[\r\n]+/g, ' '),
+      subject: `פנייה מהאתר: ${contact.name.replace(/[\r\n]+/g, ' ')}`,
       text: `${contact.name}\n${contact.email}\n\n${contact.message}`,
     });
     return res.status(200).json({ message: 'Sent' });

@@ -1,6 +1,6 @@
-export type ContactMessage = { name: string; email: string; subject: string; message: string };
+export type ContactMessage = { name: string; email: string; message: string };
 
-const LIMITS: Record<keyof ContactMessage, number> = { name: 100, email: 200, subject: 200, message: 5000 };
+const LIMITS: Record<keyof ContactMessage, number> = { name: 100, email: 200, message: 5000 };
 
 /** Returns the trimmed message, or null when a field is missing, too long or not an email. */
 export function parseContact(body: unknown): ContactMessage | null {

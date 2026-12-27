@@ -2,14 +2,14 @@ import Link from 'next/link';
 import { type FormEvent, type InputHTMLAttributes, useId, useState } from 'react';
 import styles from './ContactForm.module.css';
 import { useLang, useT } from '@/lib/i18n';
-import { WHATSAPP_URL } from '@/lib/site';
+import { BOOKING_URL, whatsappUrl } from '@/lib/site';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 export default function ContactForm() {
   const lang = useLang();
-  const { contact: t, common, footer } = useT();
+  const { contact: t, booking, common, footer } = useT();
   const [status, setStatus] = useState<Status>('idle');
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -56,7 +56,6 @@ export default function ContactForm() {
     >
       <Input label={t.name} error={errors.name} name='name' maxLength={100} autoComplete='name' />
       <Input label={t.email} error={errors.email} name='email' type='email' maxLength={200} autoComplete='email' dir='ltr' />
-      <Input label={t.subject} error={errors.subject} name='subject' maxLength={200} />
       <Input label={t.message} error={errors.message} name='message' maxLength={5000} rows={6} />
       <input name='website' className={styles.trap} tabIndex={-1} autoComplete='off' aria-hidden='true' />
       <p className={styles.notice}>
@@ -66,10 +65,20 @@ export default function ContactForm() {
         {status === 'sending' ? t.sending : t.send}
       </button>
       <div role='status'>
-        {status === 'sent' && <p>{t.sent}</p>}
+        {status === 'sent' && (
+          <p>
+            {t.sent}{' '}
+            {BOOKING_URL && (
+              <a href={BOOKING_URL} target='_blank' rel='noopener noreferrer'>
+                {booking.cta}
+                <span className='srOnly'> {common.newTab}</span>
+              </a>
+            )}
+          </p>
+        )}
         {status === 'error' && (
           <p>
-            <strong>{t.errorTitle}</strong> {t.errorSubtitle} <a href={WHATSAPP_URL}>{common.whatsapp}</a>
+            <strong>{t.errorTitle}</strong> {t.errorSubtitle} <a href={whatsappUrl(common.whatsappText)}>{common.whatsapp}</a>
           </p>
         )}
       </div>

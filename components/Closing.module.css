@@ -51,32 +51,41 @@
 .closing a:active {
   scale: 0.98;
 }
-.closing a::before,
-.closing a::after {
+.closing small {
+  display: block;
+  margin-block-start: 1.25rem;
+  color: var(--white);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.closing a span::before,
+.closing a span::after {
   display: inline-block;
   color: var(--yellow);
   transition: transform 280ms var(--ease-out);
 }
-.closing a::before {
+.closing a span::before {
   content: '<' / '';
 }
-.closing a::after {
+.closing a span::after {
   content: '>' / '';
 }
 @media (hover: hover) {
   .closing a:hover {
     color: var(--yellow);
   }
-  .closing a:hover::before {
+  .closing a:hover span::before {
     transform: translateX(-0.2em);
   }
-  .closing a:hover::after {
+  .closing a:hover span::after {
     transform: translateX(0.2em);
   }
-  html[dir='rtl'] .closing a:hover::before {
+  html[dir='rtl'] .closing a:hover span::before {
     transform: translateX(0.2em);
   }
-  html[dir='rtl'] .closing a:hover::after {
+  html[dir='rtl'] .closing a:hover span::after {
     transform: translateX(-0.2em);
   }
 }

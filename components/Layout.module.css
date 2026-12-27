@@ -82,7 +82,14 @@
   .nav[data-open='true'] {
     flex-basis: auto;
     display: flex;
+    align-items: center;
     gap: 2rem;
     padding: 0;
+  }
+  /* The way to a first call stands out from the other links. */
+  .nav a[href$='/contact']:not([hreflang]) {
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--yellow);
+    border-radius: var(--radius);
   }
 }

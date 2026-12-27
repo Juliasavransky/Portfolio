@@ -1,6 +1,7 @@
 // The bare domain redirects to www, so canonical URLs use www.
 export const SITE_URL = 'https://www.webwitch.click';
-export const WHATSAPP_URL = 'https://wa.me/972544772571';
+/** Opens a chat with the first line already written. */
+export const whatsappUrl = (text: string) => `https://wa.me/972544772571?text=${encodeURIComponent(text)}`;
 export const PHONE = { label: '054-477-2571', url: 'tel:+972544772571' };
 /** The only place to change the address: it shows on the site, and the contact form sends to it. */
 export const EMAIL = 'savranskyj@gmail.com';

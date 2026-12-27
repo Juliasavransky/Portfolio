@@ -7,7 +7,7 @@ import { AccessibilityIcon, ArrowUpIcon, ShareIcon, WhatsAppIcon } from './Icons
 import { MAX_TEXT_SIZE, OPTIONS, hasOption, resetSettings, setTextSize, toggleOption, useOptions, useTextSize } from '@/lib/a11y';
 import { useLang, useT } from '@/lib/i18n';
 import { canRead, pauseReading, resumeReading, startReading, stopReading } from '@/lib/readAloud';
-import { WHATSAPP_URL } from '@/lib/site';
+import { whatsappUrl } from '@/lib/site';
 import { resetToolbox, switchSide, useToolbox } from '@/lib/toolbox';
 
 /** The controls that follow the visitor: share, back to top, the accessibility menu and WhatsApp. */
@@ -131,7 +131,7 @@ export default function FloatingTools() {
             </button>
           </FloatingTool>
           <FloatingTool id='whatsapp' name={common.whatsapp}>
-            <a className={styles.tool} href={WHATSAPP_URL} target='_blank' rel='noopener noreferrer'>
+            <a className={styles.tool} href={whatsappUrl(common.whatsappText)} target='_blank' rel='noopener noreferrer'>
               <WhatsAppIcon />
               <span className='srOnly'>
                 {common.whatsapp} {common.newTab}

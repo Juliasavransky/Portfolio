@@ -109,11 +109,19 @@ function Content({ children, decor }: { children: ReactNode; decor?: boolean }) 
         </p>
         <div className={styles.actions} data-tag='<a>' data-end='</a>'>
           {decor ? (
-            <span className={styles.cta}>{home.cta}</span>
+            <>
+              <span className={styles.cta}>{home.cta}</span>
+              <span className={styles.second}>{home.work}</span>
+            </>
           ) : (
-            <Link href={`/${lang}/projects`} className={`${styles.cta} pressable`}>
-              {home.cta}
-            </Link>
+            <>
+              <Link href={`/${lang}/contact`} className={`${styles.cta} pressable`}>
+                {home.cta}
+              </Link>
+              <Link href={`/${lang}/projects`} className={`${styles.second} pressable`}>
+                {home.work}
+              </Link>
+            </>
           )}
           {children}
         </div>

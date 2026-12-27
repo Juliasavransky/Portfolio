@@ -1,8 +1,9 @@
 import BookingLink from '@/components/BookingLink';
 import ContactForm from '@/components/ContactForm';
 import Seo from '@/components/Seo';
+import { ProcessQuote } from '@/components/Testimonials';
 import { langPaths, langProps, useT } from '@/lib/i18n';
-import { PHONE, WHATSAPP_URL } from '@/lib/site';
+import { PHONE, whatsappUrl } from '@/lib/site';
 import styles from '@/styles/contact.module.css';
 
 export const getStaticPaths = langPaths;
@@ -19,7 +20,7 @@ export default function Contact() {
         <div className={styles.talk}>
           <BookingLink />
           <p className={styles.direct}>
-            <a href={WHATSAPP_URL} target='_blank' rel='noopener noreferrer'>
+            <a href={whatsappUrl(common.whatsappText)} target='_blank' rel='noopener noreferrer'>
               {common.whatsapp}
               <span className='srOnly'> {common.newTab}</span>
             </a>
@@ -29,6 +30,9 @@ export default function Contact() {
           </p>
         </div>
         <ContactForm />
+      </div>
+      <div className={styles.quote}>
+        <ProcessQuote />
       </div>
     </div>
   );

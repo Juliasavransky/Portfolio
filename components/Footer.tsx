@@ -3,7 +3,7 @@ import styles from './Footer.module.css';
 import Logo from './Logo';
 import { GA_ID, askAgain } from '@/lib/consent';
 import { PAGES, useLang, useT } from '@/lib/i18n';
-import { SOCIAL, WHATSAPP_URL } from '@/lib/site';
+import { SOCIAL, whatsappUrl } from '@/lib/site';
 
 const INFO = ['accessibility', 'privacy', 'terms'] as const;
 
@@ -37,7 +37,7 @@ export default function Footer() {
         <h2>{t.talk}</h2>
         <ul>
           <li>
-            <a href={WHATSAPP_URL} target='_blank' rel='noopener noreferrer'>
+            <a href={whatsappUrl(common.whatsappText)} target='_blank' rel='noopener noreferrer'>
               WhatsApp<span className='srOnly'> {common.newTab}</span>
             </a>
           </li>

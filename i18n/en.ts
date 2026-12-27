@@ -50,6 +50,7 @@ const en: Dictionary = {
   common: {
     draft: "Draft",
     whatsapp: "Message me on WhatsApp",
+    whatsappText: "Hi Julia, I came from your website and I have an idea.",
     newTab: "(opens in a new tab)",
     notFound: "Page not found",
     backHome: "Back to home"
@@ -117,7 +118,8 @@ const en: Dictionary = {
       "to code"
     ],
     lead: "A website that brings clients, without explaining yourself every time. Design, development and automations in one place. You bring the vibe, I build the rest.",
-    cta: "Want to see what I built?",
+    cta: "Shall we book a first call?",
+    work: "Want to see what I built?",
     seeCode: "Peek at the code",
     hideCode: "Back to the site"
   },
@@ -158,7 +160,7 @@ const en: Dictionary = {
       },
       {
         q: "How do we start?",
-        a: "You write to me here or on WhatsApp. Then we have a discovery call and work out what your business needs.",
+        a: "We book a short discovery call, 15 minutes. You can also write to me here or on WhatsApp. In the call we work out what your business needs.",
         missing: false
       },
       {
@@ -292,12 +294,11 @@ const en: Dictionary = {
     lead: "Digital, but human: you write, and I'm the one who answers. WhatsApp works too.",
     name: "How should I call you?",
     email: "Where can I email you back?",
-    subject: "What's on your mind?",
     message: "What's your dream, question or idea?",
     notice: "Your details reach my inbox, Julia at Web Witch, only so I can answer you. They pass through Vercel and Gmail. The law doesn't require you to give them, but without them I can't get back to you. You can ask me to show, correct or delete them.",
     required: "Something is missing here",
     badEmail: "This address looks incomplete. Could you check it again?",
-    send: "Shall we make magic?",
+    send: "Want to send it?",
     sending: "Sending...",
     sent: "Your message is on its way. I'll be in touch soon 💌",
     errorTitle: "Oops, your message wasn't sent 🤯",
@@ -305,6 +306,7 @@ const en: Dictionary = {
   },
   booking: {
     note: "15 minutes, just to meet.",
+    soft: "It starts with a 15 minute call, just to meet.",
     cta: "Shall we book a first call?",
     title: "When suits you for a chat?",
     frame: "Google Calendar for booking a first call",
@@ -372,7 +374,7 @@ const en: Dictionary = {
       {
         title: "What do you give me in the form?",
         items: [
-          { text: "Your name, email, subject and the message you wrote.", missing: false },
+          { text: "Your name, email and the message you wrote.", missing: false },
           { text: "I need them only to answer you.", missing: false },
           { text: "The law doesn't require you to give them. Without them I just can't get back to you.", missing: false },
           { text: "Filling in the form won't bring you any ads from me.", missing: false },

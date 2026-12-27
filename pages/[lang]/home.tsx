@@ -17,8 +17,8 @@ export default function Home({ drafts }: DraftProps) {
       <Seo page='home' />
       <Hero />
       <Work />
-      <Clients />
       <PhoneTestimonials />
+      <Clients />
       <Faq drafts={drafts} />
       <Closing />
     </>
