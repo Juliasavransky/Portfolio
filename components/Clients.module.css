@@ -1,5 +1,6 @@
 /* White in every colour setting, because the logos were drawn for white. */
 .section {
+  position: relative;
   display: grid;
   justify-items: center;
   padding: clamp(3rem, 6vw, 5rem) var(--gutter) 2rem;
@@ -33,14 +34,14 @@
   position: relative;
   width: var(--size);
   height: var(--size);
-  translate: 0 1rem;
+  top: 1rem;
   transition: opacity 250ms ease;
 }
 .list li:nth-child(3n + 2) {
-  translate: 0 -1.25rem;
+  top: -1.25rem;
 }
 .list li:nth-child(3n) {
-  translate: 0 0.25rem;
+  top: 0.25rem;
 }
 .list li[data-popped] {
   z-index: 1;
@@ -57,11 +58,7 @@
   border: 0;
   border-radius: 50%;
   text-decoration: none;
-  translate: var(--shift, 0) 0;
   -webkit-tap-highlight-color: transparent;
-}
-li:not([data-popped]) .hit {
-  translate: none;
 }
 .hit:focus-visible {
   outline: 3px solid #4b116f;
@@ -72,28 +69,7 @@ li:not([data-popped]) .hit {
   display: grid;
   place-items: center;
   height: 100%;
-  animation: float calc(7s + mod(var(--i), 4) * 1.3s) ease-in-out calc(var(--i) * -2.3s) infinite;
 }
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0.5rem);
-  }
-  25% {
-    transform: translate(0.5rem, -0.25rem);
-  }
-  50% {
-    transform: translate(0, -0.75rem);
-  }
-  75% {
-    transform: translate(-0.5rem, 0);
-  }
-}
-.section[data-paused] .float,
-[data-popped] .float {
-  animation-play-state: paused;
-}
-
 .bubble {
   position: absolute;
   inset: 0;
@@ -147,6 +123,7 @@ li:not([data-popped]) .hit {
   filter: grayscale(1) opacity(0.55);
   transition:
     scale 250ms var(--ease-out),
+    translate 250ms var(--ease-out),
     filter 500ms ease var(--at, 0s);
 }
 .section[data-swept] .float img {
@@ -154,6 +131,7 @@ li:not([data-popped]) .hit {
 }
 [data-popped] .float img {
   scale: var(--grow);
+  translate: var(--shift-x, 0) var(--shift-y, 0);
   filter: none;
   transition-delay: 0s;
 }
@@ -182,6 +160,7 @@ li:not([data-popped]) .hit {
   position: absolute;
   top: calc(50% + var(--open) / 2 + 0.5rem);
   width: max-content;
+  translate: var(--shift-x, 0) var(--shift-y, 0);
   min-width: 14rem;
   max-width: 17rem;
   color: #1d1d1d;

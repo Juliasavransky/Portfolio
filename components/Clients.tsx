@@ -4,6 +4,7 @@ import styles from './Clients.module.css';
 import { type Client, clients } from '@/data/clients';
 import { useOptions } from '@/lib/a11y';
 import { sweep } from '@/lib/broomSweep';
+import { floatBubbles } from '@/lib/bubbles';
 import { useLang, useT } from '@/lib/i18n';
 
 /** Bubble sizes in rem, repeated along the list. */
@@ -19,7 +20,8 @@ const measure = ({ width, height }: Client, size: number) => {
 };
 
 /**
- * The clients' logos, small and grey in floating bubbles. A broom sweeps past once and brings their colours.
+ * The clients' logos, small and grey in bubbles. A broom sweeps past once, brings their colours
+ * and sends them floating around the box.
  * Hover, focus or a first tap pops a bubble and shows the logo. A click after that opens the client's site.
  */
 export default function Clients() {
@@ -29,10 +31,12 @@ export default function Clients() {
   const [swept, setSwept] = useState(false);
   const [paused, setPaused] = useState(false);
   const [popped, setPopped] = useState<number | null>(null);
+  const section = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const broom = useRef<HTMLSpanElement>(null);
   /** Whether the bubble was already open when the press began. */
   const ready = useRef(true);
+  const flown = useRef(false);
 
   useEffect(() => {
     const watcher = new IntersectionObserver(
@@ -43,11 +47,20 @@ export default function Clients() {
         if (!calm) sweep(broom.current!, list.current!);
         setSwept(true);
       },
-      { threshold: 0.4 },
+      // Not a share of the list, which can be taller than the screen when the text is large.
+      { rootMargin: '0px 0px -40% 0px' },
     );
     watcher.observe(list.current!);
     return () => watcher.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!swept || still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = section.current!;
+    const wait = !flown.current;
+    flown.current = true;
+    return floatBubbles(box, [...box.querySelectorAll('li')], [...box.querySelectorAll<HTMLElement>('[data-solid]')], wait);
+  }, [swept, still]);
 
   useEffect(() => {
     if (popped === null) return;
@@ -62,13 +75,21 @@ export default function Clients() {
   }, [popped]);
 
   const pop = (i: number, target: HTMLElement) => {
-    // An open logo is wider than its bubble, so near the edge it moves inwards.
+    // An open logo is larger than its bubble, so near an edge, the title or the button it opens further in.
     const item = target.closest('li')!;
-    const { left, width } = item.getBoundingClientRect();
-    const half = item.querySelector<HTMLElement>(`.${styles.name}`)!.offsetWidth / 2 + 12;
-    const middle = left + width / 2;
-    const page = document.documentElement.clientWidth;
-    item.style.setProperty('--shift', `${Math.max(0, half - middle) - Math.max(0, middle + half - page)}px`);
+    const bubble = item.getBoundingClientRect();
+    const name = item.querySelector<HTMLElement>(`.${styles.name}`)!;
+    const [over, under] = [...section.current!.querySelectorAll('[data-solid]')].map((solid) => solid.getBoundingClientRect());
+    const box = section.current!.getBoundingClientRect();
+    const x = bubble.left + bubble.width / 2;
+    const y = bubble.top + bubble.height / 2;
+    const half = name.offsetWidth / 2 + 12;
+    const below = name.offsetTop + name.offsetHeight - name.parentElement!.offsetHeight / 2;
+    const above = name.offsetTop - name.parentElement!.offsetHeight / 2;
+    const inwards = (at: number, before: number, after: number, start: number, end: number) =>
+      Math.max(0, start + before - at) - Math.max(0, at + after - end);
+    item.style.setProperty('--shift-x', `${inwards(x, half, half, box.left, box.right)}px`);
+    item.style.setProperty('--shift-y', `${inwards(y, above, below, over.bottom, under?.top ?? box.bottom)}px`);
     setPopped(i);
   };
 
@@ -89,11 +110,13 @@ export default function Clients() {
   });
 
   return (
-    <section className={styles.section} aria-labelledby='clients' data-swept={swept || undefined} data-paused={paused || undefined}>
-      <h2 id='clients' className={styles.title}>
-        {t.title}
-      </h2>
-      <p className={styles.hint}>{t.hint}</p>
+    <section ref={section} className={styles.section} aria-labelledby='clients' data-swept={swept || undefined} data-paused={paused || undefined}>
+      <div data-solid>
+        <h2 id='clients' className={styles.title}>
+          {t.title}
+        </h2>
+        <p className={styles.hint}>{t.hint}</p>
+      </div>
       <div className={styles.air}>
         <ul ref={list} className={styles.list}>
           {clients.map((client, i) => {
@@ -113,7 +136,7 @@ export default function Clients() {
               </span>
             );
             return (
-              <li key={logo} data-popped={popped === i || undefined} style={{ ...measure(client, SIZES[i % SIZES.length]), '--i': i } as CSSProperties}>
+              <li key={logo} data-popped={popped === i || undefined} style={{ ...measure(client, SIZES[i % SIZES.length]) } as CSSProperties}>
                 {url ? (
                   <a href={url} target='_blank' rel='noopener noreferrer' className={styles.hit} {...handlers(i)}>
                     {bubble}
@@ -131,7 +154,7 @@ export default function Clients() {
         <span ref={broom} className={styles.broom} aria-hidden='true' />
       </div>
       {!still && (
-        <button type='button' className={styles.pause} onClick={() => setPaused(!paused)}>
+        <button type='button' data-solid className={styles.pause} onClick={() => setPaused(!paused)}>
           {paused ? t.resume : t.pause}
         </button>
       )}
