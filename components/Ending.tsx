@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './Ending.module.css';
-import type { Feeling } from '@/lib/feelings';
+import type { Choice } from './Feelings';
 import { useLang, useT } from '@/lib/i18n';
 
 /** The end of the home page's story: the last bubble is empty and belongs to the visitor. It remembers the chosen feeling. */
-export default function Ending({ choice }: { choice: Feeling | null }) {
+export default function Ending({ choice }: { choice: Choice | null }) {
   const lang = useLang();
   const { ending: t, feelings, contact, booking, home, about, faq } = useT();
-  const word = choice && choice !== 'unsure' ? feelings.words[choice] : null;
+  const word = typeof choice === 'number' ? feelings.options[choice].word : null;
   return (
     <section className={styles.section} aria-labelledby='ending'>
       <p className={styles.line}>{word ? t.chose.replace('{word}', word) : t.empty}</p>

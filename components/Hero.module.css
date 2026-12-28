@@ -1,348 +1,204 @@
-/* The five brand colours, mixed differently for every feeling. */
-.hero,
-.flood {
-  --sky: var(--bg);
-  --ink: var(--white);
-  --spark: var(--yellow);
-  --potion: var(--yellow);
-  --iron: var(--purple);
-}
-:is(.hero, .flood)[data-mood='calm'] {
-  --sky: var(--purple);
-  --potion: var(--white);
-  --iron: var(--bg);
-}
-:is(.hero, .flood)[data-mood='bold'] {
-  --sky: var(--yellow);
-  --ink: var(--bg);
-  --spark: var(--purple);
-  --potion: var(--purple);
-  --iron: var(--bg);
-}
-:is(.hero, .flood)[data-mood='touching'] {
-  --sky: var(--white);
-  --ink: var(--purple);
-  --spark: var(--bg);
-}
-:is(.hero, .flood)[data-mood='sacred'] {
-  --ink: var(--yellow);
-  --potion: var(--white);
-}
-:is(.hero, .flood)[data-mood='unsure'] {
-  --sky: var(--purple);
-  --iron: var(--yellow);
-  --potion: var(--bg);
+/* Registered, so the lens can grow smoothly. */
+@property --r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
 }
 
 .hero {
-  --pot-x: 50%;
+  --x: 50%;
+  --y: 34%;
+  --r: clamp(5.5rem, 13vw, 12rem);
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   min-height: calc(100svh - 5rem);
   display: grid;
-  align-content: start;
-  padding: clamp(0.75rem, 3vw, 2.5rem) var(--gutter) 0;
-  color: var(--ink);
-  transition: color 300ms 120ms;
+  grid-template-columns: minmax(0, 1fr);
+  transition: --r 500ms var(--ease-in-out);
 }
-.hero :focus-visible {
-  outline-color: var(--ink);
-}
-.flood {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--sky);
-}
-/* The new colour rises out of the pot. */
-.fresh {
-  animation: flood 900ms var(--ease-out);
-}
-@keyframes flood {
-  from {
-    clip-path: circle(0 at var(--pot-x) 72%);
+/* The lens opens when the page loads. */
+@starting-style {
+  .hero {
+    --r: 0px;
   }
-  to {
-    clip-path: circle(150vmax at var(--pot-x) 72%);
-  }
+}
+.hero[data-open='true'] {
+  /* Showing the code is the moment. Going back is quick. */
+  transition-duration: 800ms;
+  --r: 150vmax;
+}
+
+.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) clamp(3.5rem, 5vw, 4rem);
 }
 
 .title {
+  position: relative;
   display: grid;
   font-family: var(--font-title), sans-serif;
-  font-size: clamp(3.5rem, 25vw, 7.5rem);
+  font-size: clamp(3rem, 26vw, min(21rem, 34svh - 1.25rem));
   font-weight: 800;
-  line-height: 0.88;
+  line-height: 0.92;
   letter-spacing: -0.03em;
-  transition:
-    font-weight 500ms var(--ease-out),
-    letter-spacing 500ms var(--ease-out);
-}
-html[lang='en'] .title {
-  font-size: clamp(2.5rem, 15.5vw, 6rem);
 }
 .title span:last-child {
-  color: var(--spark);
+  justify-self: end;
+  color: var(--yellow);
 }
-.hero[data-mood='calm'] .title {
-  font-weight: 300;
-  letter-spacing: 0.01em;
+html[lang='en'] .title {
+  font-size: clamp(2rem, 14.5vw, min(15rem, 32svh - 2.5rem));
 }
-.hero[data-mood='bold'] .title {
-  font-weight: 900;
-  letter-spacing: -0.055em;
-}
-.hero[data-mood='bold'] .title span:not(:first-child) {
-  transform: skewX(8deg) scaleY(1.1);
-}
-html[lang='en'] .hero[data-mood='bold'] .title span:not(:first-child) {
-  transform: skewX(-8deg) scaleY(1.1);
-}
-.hero[data-mood='touching'] .title span:not(:first-child),
-.hero[data-mood='unsure'] .title span:nth-child(2) {
-  font-family: var(--font-hand), cursive;
-  font-size: 1.12em;
-  line-height: 0.78;
-  letter-spacing: 0;
-}
-.hero[data-mood='sacred'] .title span:not(:first-child),
-.hero[data-mood='unsure'] .title span:last-child {
-  /* Filled over the line, so the overlaps inside the letters stay hidden. */
-  color: var(--sky);
-  -webkit-text-stroke: 6px var(--yellow);
-  paint-order: stroke fill;
-  font-weight: 500;
+
+.foot {
+  display: grid;
+  gap: 2.75rem;
 }
 .lead {
-  max-width: 28em;
-  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  position: relative;
+  max-width: 34em;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   text-wrap: pretty;
 }
 .actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
-.actions a {
+.cta,
+.second,
+.peek {
   display: inline-flex;
   align-items: center;
   min-height: 3.5rem;
   padding: 0.5rem 1.5rem;
-  border: 3px solid var(--act);
+  border: 3px solid var(--yellow);
   border-radius: var(--radius);
   font-weight: 700;
   text-decoration: none;
 }
-.hero {
-  --act: var(--yellow);
-  --on-act: var(--bg);
+.cta {
+  background: var(--yellow);
+  color: var(--bg);
 }
-.hero:is([data-mood='bold'], [data-mood='touching']) {
-  --act: var(--ink);
-  --on-act: var(--sky);
+.second {
+  color: var(--white);
 }
-.actions a:first-child {
-  background: var(--act);
-  color: var(--on-act);
+/* The game stays quieter than the two ways forward. */
+.peek {
+  padding-inline: 0.5rem;
+  background: none;
+  border-color: transparent;
+  color: var(--white);
+  text-decoration: underline var(--yellow) 3px;
+  text-underline-offset: 0.4rem;
 }
 @media (hover: hover) {
-  .actions a:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--sky);
+  .cta:hover {
+    background: var(--white);
+  }
+  .second:hover {
+    background: var(--purple);
+  }
+  .peek:hover {
+    color: var(--yellow);
   }
 }
-
-.kitchen {
-  display: grid;
-  justify-items: center;
-}
-.easy {
-  font-family: var(--font-title), sans-serif;
-  font-size: clamp(min(1.375rem, 6vw), 2.5vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
-}
-.ask {
-  display: grid;
-  align-items: center;
-  min-height: 2.75rem;
-  font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
-  line-height: 1.3;
-  text-align: center;
-}
-.ask :is(a, button) {
-  min-height: 2.75rem;
-  padding: 0.5rem;
-  background: none;
-  border: 0;
-  font-weight: 700;
-  text-decoration: underline var(--spark) 3px;
-  text-underline-offset: 0.35rem;
-}
-.shelf {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  width: 100%;
-  max-width: 40rem;
-}
-.shelf button {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 0.25rem;
-  background: none;
-  border: 0;
-}
-.shelf svg {
-  width: min(13vw, 4.75rem);
-  overflow: visible;
-}
-.shelf span {
-  font-family: var(--font-hand), cursive;
-  font-size: clamp(1.375rem, 2.1vw, 2.125rem);
-  line-height: 1;
-}
-.glass {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 7;
-  stroke-linejoin: round;
-}
-.liquid {
-  fill: var(--spark);
-  transition: opacity 200ms;
-}
-/* The bottle that was poured is empty. */
-.shelf button[aria-pressed='true'] .liquid {
-  opacity: 0;
-}
-.shelf button[aria-pressed='true'] span {
-  text-decoration: underline var(--spark) 3px;
-  text-underline-offset: 0.3rem;
-}
-@media (hover: hover) {
-  .shelf button svg {
-    transition: rotate 250ms var(--ease-out);
-  }
-  .shelf button:hover svg {
-    rotate: 12deg;
-  }
-}
-
-.pot {
-  width: min(44vw, 15rem);
-  overflow: visible;
-}
-.belly,
-.rim {
-  fill: var(--iron);
-  stroke: var(--ink);
-  stroke-width: 7;
-}
-.handle {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 20;
-}
-.leg {
-  stroke: var(--ink);
-  stroke-width: 26;
-  stroke-linecap: round;
-}
-.brew,
-.foam circle {
-  fill: var(--potion);
-}
-.foam circle {
-  stroke: var(--iron);
-  stroke-width: 4;
-  transform-box: fill-box;
-  transform-origin: 50% 80%;
-  animation: foam 900ms var(--ease-out) 3 alternate;
-}
-.foam circle:nth-child(2n) {
-  animation-duration: 1200ms;
-}
-@keyframes foam {
-  from {
-    transform: scale(0.2);
-  }
-}
-.shine {
-  fill: none;
-  stroke: var(--potion);
-  stroke-width: 12;
-  stroke-linecap: round;
-}
-.mark {
-  fill: var(--potion);
-  font: 800 92px var(--font-title), sans-serif;
-  direction: ltr;
-}
-
-/* On a phone the pot stands right under the title, so the change is seen where the bottle was poured. */
 @media (max-width: 899px) {
-  .hero {
-    min-height: 0;
-  }
-  .words {
-    display: contents;
-  }
   .title {
-    order: -2;
+    margin-block: auto;
   }
-  .title :global(.topic) {
-    margin-block-end: 0.5rem;
-  }
-  .kitchen {
-    order: -1;
-    margin-block: 1.25rem 1.25rem;
-  }
-  .shelf {
-    margin-block-end: 0.75rem;
-  }
-  .lead {
-    order: 1;
-    margin-block: 1.5rem 2.5rem;
+  /* On its own line, clear of the floating buttons. */
+  .peek {
+    margin-inline-end: 50%;
   }
 }
 @media (min-width: 900px) {
-  .hero {
-    --pot-x: 27%;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-content: stretch;
-    gap: 2rem;
+  .foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 3rem;
   }
-  html[lang='en'] .hero {
-    --pot-x: 73%;
-  }
-  .words {
-    align-self: center;
-    padding-block-end: 3rem;
-  }
-  .title {
-    font-size: min(17vw, 36svh - 5rem);
-  }
-  html[lang='en'] .title {
-    font-size: min(7vw, 26svh);
-  }
-  .lead {
-    /* Grows with the title, so the tail of the ק never touches the text. */
-    margin-block: max(2.25rem, min(3.6vw, 6svh)) 1.25rem;
-  }
-  .kitchen {
-    align-self: end;
-  }
-  .shelf {
-    margin-block: 0.5rem 1.25rem;
-  }
-  .pot {
-    width: min(38vw, 66svh);
-    margin-block-end: -9%;
-  }
+}
+
+/* The page as code */
+.code {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--purple);
+  clip-path: circle(var(--r) at var(--x) var(--y));
+  pointer-events: none;
+}
+.code .title,
+.code .title span {
+  color: var(--purple);
+  -webkit-text-stroke: 5px var(--yellow);
+  paint-order: stroke fill;
+}
+.code .title :global(.topic) {
+  color: var(--white);
+  -webkit-text-stroke: 0;
+}
+.code .lead,
+.code .actions,
+.code .title {
+  outline: 1px dashed rgb(255 204 0 / 0.6);
+  outline-offset: 0.4rem;
+}
+.code .cta,
+.code .second,
+.code .peek {
+  background: none;
+  border-style: dashed;
+  color: var(--yellow);
+}
+.code [data-tag]::before,
+.code [data-tag]::after {
+  position: absolute;
+  direction: ltr;
+  font-family: var(--font-tag), cursive;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--white);
+  -webkit-text-stroke: 0;
+}
+.code [data-tag]::before {
+  content: attr(data-tag);
+  inset: -0.2em auto auto 0.3rem;
+}
+.code [data-tag]::after {
+  content: attr(data-end);
+  inset: auto 0.3rem -0.2em auto;
+}
+/* In English the first line starts where the tag would sit. */
+html[lang='en'] .code .title::before {
+  inset: -0.2em 0.3rem auto auto;
+}
+/* Around running text the tags sit outside the frame. */
+.code .foot [data-tag]::before {
+  inset: auto auto calc(100% + 0.55rem) 0;
+}
+.code .foot [data-tag]::after {
+  inset: calc(100% + 0.65rem) 0 auto auto;
+}
+
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 4px solid var(--yellow);
+  border-radius: 50%;
+  translate: calc(var(--x) - 50%) calc(var(--y) - 50%);
+  pointer-events: none;
 }
