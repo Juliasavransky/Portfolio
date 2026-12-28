@@ -54,7 +54,7 @@ export default function SecretSigns() {
 
   return (
     <section className={styles.signs} aria-labelledby='signs-title'>
-      <Hut awake={open} className={styles.hut} />
+      <Hut awake={open} playful className={styles.hut} />
       <div>
         <h2 id='signs-title' tabIndex={-1}>
           {open ? t.open : t.locked}
