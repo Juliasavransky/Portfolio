@@ -1,5 +1,7 @@
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import styles from './Doodle.module.css';
+import { goToHut, SignSlots } from './SecretSigns';
+import SignPicture from './SignPicture';
 import { hasOption } from '@/lib/a11y';
 import {
   BRUSHES,
@@ -19,6 +21,7 @@ import {
   unitOf,
 } from '@/lib/doodle';
 import { useT } from '@/lib/i18n';
+import { findSign, foundSigns, readSign, type Sign, SIGNS, SIGNS_ON } from '@/lib/signs';
 import { STICKERS, type StickerKind, stickerUrl } from '@/lib/stickers';
 
 /** x and y from the middle of the paper, in units of its shorter side, like the points of a stroke. */
@@ -31,6 +34,7 @@ const SHOWN_INKS = ['yellow', 'white', 'purple', 'black'] as const satisfies rea
 const CONJURE_MS = 2600;
 const KEY_STEP = 0.03;
 const SAVED_WIDTH = 2000;
+const FOUND_MS = 2400;
 
 const isCalm = () => hasOption('still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** A random number around zero. */
@@ -40,7 +44,7 @@ const clamp = (n: number, max: number) => Math.max(-max, Math.min(max, n));
 
 /** A page for doodling: brushes that repeat around the middle, stickers, and a view of the picture as code. */
 export default function Doodle() {
-  const { play: t } = useT();
+  const { play: t, signs } = useT();
   const [picture, setPicture] = useState<Picture>(EMPTY);
   const [past, setPast] = useState<Picture[]>([]);
   const [brush, setBrush] = useState<Brush>('ink');
@@ -51,6 +55,8 @@ export default function Doodle() {
   const [asCode, setAsCode] = useState(false);
   const [touched, setTouched] = useState(false);
   const [message, setMessage] = useState('');
+  /** A secret sign that was just drawn. */
+  const [found, setFound] = useState<Sign | null>(null);
   /** Changes with the size of the paper, so the page of code is written again. */
   const [fitted, setFitted] = useState('');
 
@@ -138,6 +144,15 @@ export default function Doodle() {
     };
   }, [asCode, paper, picture, fitted]);
 
+  useEffect(() => {
+    if (!found) return;
+    const timer = setTimeout(() => {
+      setFound(null);
+      if (foundSigns.get().length === SIGNS.length) goToHut();
+    }, FOUND_MS);
+    return () => clearTimeout(timer);
+  }, [found]);
+
   const showBroom = (point: Point | null) => {
     const el = broom.current!;
     el.hidden = !point;
@@ -172,6 +187,10 @@ export default function Doodle() {
     const strokes = [...picture.strokes, stroke];
     drawn.current = strokes;
     change({ ...picture, strokes });
+    const sign = SIGNS_ON && stroke.brush !== 'eraser' ? readSign(stroke.points) : null;
+    if (!sign || !findSign(sign)) return;
+    setFound(sign);
+    setMessage(signs.found.replace('{name}', signs.names[sign]).replace('{n}', String(foundSigns.get().length)));
   };
 
   const pointOf = (event: { clientX: number; clientY: number }): Point => {
@@ -459,6 +478,13 @@ export default function Doodle() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img ref={broom} className={styles.broom} src='/images/broom.svg' alt='' width={40} height={101} hidden />
+          {SIGNS_ON && <SignSlots className={styles.slots} />}
+          {found && (
+            <p className={styles.found} aria-hidden='true'>
+              <SignPicture sign={found} />
+              {signs.cheer}
+            </p>
+          )}
           <canvas ref={code} className={styles.code} role='img' aria-label={t.codeView} hidden={!asCode} />
         </div>
         <div className={styles.actions}>

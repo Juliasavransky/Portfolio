@@ -1,5 +1,15 @@
 import type { Dictionary } from './he';
 
+/** Shown with the coupon in the hut and on the terms page. */
+const couponTerms = [
+  "The discount is on my design and development, for one new project.",
+  "It doesn't cover domains, hosting or services from others.",
+  "You get a quote first, and the 10% comes off that.",
+  "The code is good for 60 days. Emailing it to me by then is enough.",
+  "One coupon per client, not combined with other discounts.",
+  "One code is worth one discount, for whoever sent it first.",
+];
+
 const en: Dictionary = {
   meta: {
     home: {
@@ -378,6 +388,34 @@ const en: Dictionary = {
     end: "What if this were your website?",
     cta: "Want to tell me about your idea?"
   },
+  signs: {
+    names: { bolt: "Lightning", star: "Star", spiral: "Spiral", moon: "Moon", heart: "Heart", wave: "Wave" },
+    hidden: "A secret sign. Want to draw it?",
+    cheer: "You found a secret sign!",
+    found: "Secret sign: {name}. You found {n} of 3.",
+    again: "You already have this one: {name}. You found {n} of 3.",
+    wrong: "{name}? This sign opens nothing.",
+    locked: "The hut is locked",
+    lead: "Three small signs hide on the pages of this site. Found one? You can draw it on the paper, in one line. A gift waits inside.",
+    count: "You found {n} of 3",
+    pick: "Rather choose than draw?",
+    open: "The hut is open!",
+    gift: "You found all the signs. You get 10% off working with me.",
+    waiting: "The witch is writing your code",
+    failed: "The code got stuck in the chimney. Your signs are safe.",
+    retry: "Try again?",
+    code: "Your code",
+    until: "Good until {date}",
+    test: "This is a trial version, so this code isn't worth a discount.",
+    mail: "Want to email me the code?",
+    mailSubject: "I opened the hut",
+    mailBody: "Hi Julia, I found the three signs. My code: {code}",
+    address: "You can also write straight to",
+    copy: "Copy the code?",
+    copied: "Code copied",
+    termsTitle: "Good to know",
+    terms: couponTerms
+  },
   accessibility: {
     title: "Accessibility statement",
     lead: "A good site is comfortable for everyone. Here is what I did, and what isn't perfect yet.",
@@ -488,6 +526,8 @@ const en: Dictionary = {
           { text: "Your choices: accessibility, where the buttons sit, and your answer about measuring.", missing: false },
           { text: "They stay in your browser and aren't sent to me.", missing: false },
           { text: "A drawing from the play page isn't saved on the site or sent to me.", missing: false },
+          { text: "Secret signs you found and your coupon also stay only with you.", missing: false },
+          { text: "The code isn't tied to your name. I know it's yours only if you send it to me.", missing: false },
         ]
       },
       {
@@ -513,7 +553,7 @@ const en: Dictionary = {
       },
     ],
     contact: "Want to ask something?",
-    updated: "Updated 24 December 2026"
+    updated: "Updated 28 December 2026"
   },
   terms: {
     title: "Terms of use",
@@ -541,6 +581,12 @@ const en: Dictionary = {
         ]
       },
       {
+        // Shows while the secret signs are on.
+        coupon: true,
+        title: "Found a coupon in the hut?",
+        items: couponTerms.map((text) => ({ text, missing: false }))
+      },
+      {
         title: "Links to other sites",
         items: [
           { text: "Some links lead to sites I don't run. Their owners are responsible for what is there.", missing: false },
@@ -566,7 +612,7 @@ const en: Dictionary = {
       },
     ],
     contact: "Want to ask something?",
-    updated: "Updated 24 December 2026"
+    updated: "Updated 28 December 2026"
   }
 };
 
