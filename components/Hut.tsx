@@ -10,16 +10,14 @@ type Props = {
   awake: boolean;
   onDone?: () => void;
   className?: string;
-  /** Where the story starts, in seconds. 0 is the hut with its back to us. */
-  from?: number;
 };
 
 /** The witch's hut on chicken legs (lib/hut.ts). Decoration only: whatever it leads to needs its own link. */
-export default function Hut({ awake, onDone, className, from = 0 }: Props) {
+export default function Hut({ awake, onDone, className }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const done = useRef(onDone);
   /** Where the story is, in seconds. It turns around from there when the visitor changes their mind. */
-  const time = useRef(from);
+  const time = useRef(0);
   const smoky = useRef(true);
   const still = useOptions().includes('still');
 
@@ -43,9 +41,9 @@ export default function Hut({ awake, onDone, className, from = 0 }: Props) {
     };
     const resize = new ResizeObserver(draw);
 
-    const end = awake ? HUT_SECONDS : from;
+    const end = awake ? HUT_SECONDS : 0;
     // Smoke cannot go back into a chimney
-    smoky.current = awake && time.current === from;
+    smoky.current = awake && time.current === 0;
     if (still || matchMedia('(prefers-reduced-motion: reduce)').matches) time.current = end;
     if (time.current === end) {
       if (awake) done.current?.();
@@ -68,7 +66,7 @@ export default function Hut({ awake, onDone, className, from = 0 }: Props) {
       cancelAnimationFrame(frame);
       resize.disconnect();
     };
-  }, [awake, still, from]);
+  }, [awake, still]);
 
   return <canvas ref={canvas} className={className} style={{ aspectRatio: `${HUT_WIDTH} / ${HUT_HEIGHT}` }} aria-hidden='true' />;
 }

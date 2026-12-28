@@ -122,22 +122,21 @@ const en: Dictionary = {
     ],
     lead: "A website that feels like you, without explaining yourself every time. Design, development and automations in one place. You bring the vibe, I build the rest.",
     cta: "Shall we book a first call?",
-    work: "Want to see what I built?",
-    seeCode: "Peek at the code",
-    hideCode: "Back to the site"
+    work: "Want to see what I built?"
   },
   feelings: {
     title: ["Easy to feel.", "Hard to explain."],
-    text: "You know exactly how your business feels. Then someone asks what kind of website you want.",
     ask: "So how should your website feel?",
-    // In the order of the sites in components/Work.tsx.
-    options: [
-      { word: "Calm", line: "Calm? This is how it looks for Keren." },
-      { word: "Touching", line: "Touching? Colourful creatures that show strength. Childlike, never childish." },
-      { word: "Sacred", line: "Sacred? This is how it looks at Havaya Gems." }
-    ],
-    unsure: "Not sure yet",
-    unsureReply: "That's an answer too. It's what the call is for."
+    words: { calm: "Calm", bold: "Bold", touching: "Touching", sacred: "Sacred", unsure: "Not sure yet" },
+    reply: "{word}? Want to see a site like that?",
+    boldReply: "Bold? Shall we brew one like that?",
+    unsureReply: "That's an answer too. It's what the call is for.",
+    // Under the sites in components/Work.tsx.
+    lines: {
+      calm: "Calm? This is how it looks for Keren.",
+      touching: "Touching? Colourful creatures that show strength. Childlike, never childish.",
+      sacred: "Sacred? This is how it looks at Havaya Gems."
+    }
   },
   work: {
     title: "Already live",
