@@ -332,7 +332,8 @@ html[lang='en'] .hero[data-mood='bold'] .title span:not(:first-child) {
     font-size: min(7vw, 26svh);
   }
   .lead {
-    margin-block: 2.25rem 1.25rem;
+    /* Grows with the title, so the tail of the ק never touches the text. */
+    margin-block: max(2.25rem, min(3.6vw, 6svh)) 1.25rem;
   }
   .kitchen {
     align-self: end;
