@@ -20,7 +20,9 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.brand}>
-        <Logo className={styles.logo} />
+        <Link href={`/${lang}/home`} className={styles.home} aria-label={`Web Witch, ${nav.home}`}>
+          <Logo className={styles.logo} />
+        </Link>
         <p>{t.line}</p>
       </div>
       <nav aria-labelledby='footer-site'>
@@ -31,9 +33,6 @@ export default function Footer() {
               <Link href={`/${lang}/${page}`}>{nav[page]}</Link>
             </li>
           ))}
-          <li>
-            <Link href={`/${lang}/play`}>{t.play}</Link>
-          </li>
         </ul>
       </nav>
       <div>

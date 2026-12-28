@@ -59,6 +59,7 @@ const en: Dictionary = {
     about: "About",
     process: "How it works",
     projects: "Projects",
+    play: "Feel like doodling?",
     contact: "Contact"
   },
   common: {
@@ -115,7 +116,6 @@ const en: Dictionary = {
   footer: {
     line: "Websites in every color of magic",
     site: "Where to now?",
-    play: "Feel like doodling?",
     talk: "Feel like talking?",
     info: "Out in the open",
     accessibility: "Accessibility statement",

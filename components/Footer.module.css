@@ -10,6 +10,11 @@
 .brand {
   grid-column: 1 / -1;
 }
+.home {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
 .logo {
   width: clamp(12rem, 34vw, 26rem);
   max-width: 100%;
