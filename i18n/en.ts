@@ -22,6 +22,10 @@ const en: Dictionary = {
       title: "Contact and Discovery Call for a New Website | Web Witch",
       description: "Want a website that actually feels like you? Write to me in the form or on WhatsApp, or book a short discovery call."
     },
+    play: {
+      title: "The Play Page: Draw with a Magic Broom | Web Witch",
+      description: "Every line opens like a flower, there are stickers, and your drawing can turn into code. No drawing skills needed."
+    },
     accessibility: {
       title: "Accessibility Statement | Web Witch",
       description: "What I did to make this site comfortable for everyone, and how to reach me if something doesn't work."
@@ -101,6 +105,7 @@ const en: Dictionary = {
   footer: {
     line: "Websites in every color of magic",
     site: "Where to now?",
+    play: "Feel like doodling?",
     talk: "Feel like talking?",
     info: "Out in the open",
     accessibility: "Accessibility statement",
@@ -334,6 +339,45 @@ const en: Dictionary = {
     fallback: "The calendar didn't load?",
     open: "You can open it in a new window"
   },
+  play: {
+    topic: "The play page",
+    title: "Feel like doodling?",
+    lead: "Every line here opens like a flower. No drawing skills needed.",
+    paper: "Drawing paper",
+    hint: "Start anywhere you like",
+    keys: "With a keyboard: the arrows move the broom, and Space starts or ends a line.",
+    penDown: "The broom is drawing",
+    penUp: "The broom is in the air",
+    brush: "Draw with what?",
+    brushes: { ink: "Ink", sparks: "Sparks", code: "Code", bubbles: "Bubbles", eraser: "Eraser" },
+    ink: "Color",
+    colors: { yellow: "Yellow", white: "White", purple: "Purple", black: "Black", grey: "Grey" },
+    background: "Paper",
+    mirror: "How many times?",
+    mirrors: { 1: "One line", 2: "Mirror", 8: "Star", 14: "Flower" },
+    stickers: "Stickers",
+    kinds: { hut: "Hut", cat: "Cat", potion: "Potion", moon: "Moon", star: "Star", mushroom: "Mushroom", hat: "Hat", tag: "Code tag", site: "Website", hand: "Cursor" },
+    added: "Added: {name}. The arrows move it, plus and minus change its size, R turns it and Delete removes it.",
+    removed: "The sticker is gone",
+    bigger: "Make bigger",
+    smaller: "Make smaller",
+    turn: "Turn",
+    remove: "Remove",
+    undo: "One step back",
+    clear: "New paper",
+    cleared: "The paper is empty. One step back brings your drawing back.",
+    conjure: "Let the broom draw?",
+    conjured: "The broom drew a flower of lines",
+    toCode: "Turn it into code?",
+    toPicture: "Back to the drawing?",
+    codeView: "Your drawing, written in code",
+    save: "Save the picture?",
+    saved: "The picture is saved",
+    failed: "The picture wasn't saved. Try again?",
+    privacy: "Your drawing stays with you. I can't see it.",
+    end: "What if this were your website?",
+    cta: "Want to tell me about your idea?"
+  },
   accessibility: {
     title: "Accessibility statement",
     lead: "A good site is comfortable for everyone. Here is what I did, and what isn't perfect yet.",
@@ -443,6 +487,7 @@ const en: Dictionary = {
         items: [
           { text: "Your choices: accessibility, where the buttons sit, and your answer about measuring.", missing: false },
           { text: "They stay in your browser and aren't sent to me.", missing: false },
+          { text: "A drawing from the play page isn't saved on the site or sent to me.", missing: false },
         ]
       },
       {
