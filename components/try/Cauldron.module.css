@@ -1,0 +1,420 @@
+/* The five brand colours, mixed differently for every mood. */
+.hero,
+.flood {
+  --sky: var(--bg);
+  --ink: var(--white);
+  --spark: var(--yellow);
+  --potion: var(--yellow);
+  --iron: var(--purple);
+}
+.hero[data-mood='calm'],
+.flood[data-mood='calm'] {
+  --sky: var(--purple);
+  --potion: var(--white);
+  --iron: var(--bg);
+}
+.hero[data-mood='bold'],
+.flood[data-mood='bold'] {
+  --sky: var(--yellow);
+  --ink: var(--bg);
+  --spark: var(--purple);
+  --potion: var(--purple);
+  --iron: var(--bg);
+}
+.hero[data-mood='touching'],
+.flood[data-mood='touching'] {
+  --sky: var(--white);
+  --ink: var(--purple);
+  --spark: var(--bg);
+}
+.hero[data-mood='sacred'],
+.flood[data-mood='sacred'] {
+  --ink: var(--yellow);
+  --potion: var(--white);
+}
+
+.hero {
+  --act: var(--ink);
+  --on-act: var(--sky);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - 8.6rem);
+  display: grid;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0;
+  color: var(--ink);
+  transition: color 300ms 120ms;
+}
+.hero[data-mood='plain'] {
+  --act: var(--yellow);
+}
+.flood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sky);
+}
+.fresh {
+  animation: flood 900ms var(--ease-out);
+}
+@keyframes flood {
+  from {
+    clip-path: circle(0 at var(--pot-x) 72%);
+  }
+  to {
+    clip-path: circle(150vmax at var(--pot-x) 72%);
+  }
+}
+.hero {
+  --pot-x: 50%;
+}
+
+.title {
+  display: grid;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(4rem, 25vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  transition:
+    font-weight 500ms var(--ease-out),
+    letter-spacing 500ms var(--ease-out);
+}
+.title span:last-child {
+  color: var(--spark);
+}
+.hero[data-mood='calm'] .title {
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+.hero[data-mood='bold'] .title {
+  font-weight: 900;
+  letter-spacing: -0.06em;
+}
+.hero[data-mood='bold'] .title span:not(:first-child) {
+  transform: skewX(9deg) scaleY(1.12);
+}
+.hero[data-mood='touching'] .title span:not(:first-child) {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.12em;
+  line-height: 0.78;
+  letter-spacing: 0;
+}
+.hero[data-mood='sacred'] .title span:not(:first-child) {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--yellow);
+  font-weight: 500;
+}
+.lead {
+  max-width: 28em;
+  margin-block: 2.25rem 1.25rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  text-wrap: pretty;
+}
+
+.kitchen {
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  margin-block-start: 2rem;
+}
+.ask {
+  font-family: var(--font-hand), cursive;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+.herbs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-block: 0.75rem 2.75rem;
+}
+.herbs button {
+  min-height: 3rem;
+  padding: 0.25rem 1.1rem;
+  background: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 3rem;
+  color: var(--sky);
+  font-family: var(--font-title), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.herbs button:nth-child(odd) {
+  rotate: -5deg;
+}
+.herbs button:nth-child(even) {
+  rotate: 4deg;
+  translate: 0 0.6rem;
+}
+.herbs button[aria-pressed='true'] {
+  background: none;
+  border-style: dashed;
+  color: var(--ink);
+}
+.pot {
+  width: min(92vw, 34rem);
+  margin-block-end: -16%;
+  overflow: visible;
+}
+.belly,
+.rim {
+  fill: var(--iron);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+.leg {
+  stroke: var(--ink);
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.brew,
+.foam circle {
+  fill: var(--potion);
+}
+.foam circle {
+  stroke: var(--iron);
+  stroke-width: 4;
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: foam 900ms var(--ease-out) 3 alternate;
+}
+.foam circle:nth-child(2n) {
+  animation-duration: 1200ms;
+}
+@keyframes foam {
+  from {
+    transform: scale(0.2);
+  }
+}
+.steam path {
+  fill: none;
+  stroke: var(--potion);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 150;
+  animation: steam 1600ms var(--ease-out);
+}
+@keyframes steam {
+  from {
+    stroke-dashoffset: 150;
+  }
+}
+.brace {
+  fill: var(--ink);
+  font: 800 270px var(--font-title), sans-serif;
+  direction: ltr;
+}
+.shine {
+  fill: none;
+  stroke: var(--potion);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.mark {
+  fill: var(--potion);
+  font: 800 92px var(--font-title), sans-serif;
+  direction: ltr;
+}
+/* On a phone the pot stands right under the title, so the change is seen where the word was thrown. */
+@media (max-width: 899px) {
+  .words {
+    display: contents;
+  }
+  .title {
+    order: -2;
+  }
+  .kitchen {
+    order: -1;
+    margin-block: 1.75rem 2rem;
+  }
+  .herbs {
+    gap: 0.4rem;
+    margin-block-end: 1.75rem;
+  }
+  .herbs button {
+    padding-inline: 0.8rem;
+    font-size: 1.0625rem;
+  }
+  .hero .pot {
+    width: 48vw;
+    margin-block-end: 0;
+  }
+  .hero .lead {
+    order: 1;
+    margin-block: 1.5rem 2.5rem;
+  }
+}
+@media (min-width: 900px) {
+  .hero {
+    --pot-x: 27%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .words {
+    align-self: center;
+    padding-block-end: 3rem;
+  }
+  .title {
+    font-size: min(17vw, 34svh);
+  }
+  .pot {
+    width: min(46vw, 82svh);
+  }
+  .kitchen {
+    margin-block-start: 0;
+  }
+}
+
+/* The shelf */
+.feelings {
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  background: var(--purple);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 0;
+}
+.shelf button {
+  display: grid;
+  justify-items: center;
+  background: none;
+  border: 0;
+}
+.shelf svg {
+  width: clamp(6.5rem, 13vw, 12rem);
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transition: transform 300ms var(--ease-out);
+}
+.shelf span {
+  width: 100%;
+  padding-block-start: 0.6rem;
+  border-block-start: 10px solid var(--yellow);
+  font-family: var(--font-hand), cursive;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1.1;
+}
+.glass {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.liquid {
+  fill: var(--yellow);
+}
+.shelf button:nth-child(2) .liquid {
+  fill: var(--white);
+}
+.shelf button:nth-child(3) .liquid {
+  fill: var(--bg);
+}
+.shelf button:nth-child(4) .liquid {
+  fill: var(--grey);
+}
+.cork {
+  fill: var(--white);
+}
+.shelf button[aria-pressed='true'] svg {
+  transform: rotate(-16deg);
+}
+@media (hover: hover) {
+  .shelf button:hover svg {
+    transform: rotate(-10deg);
+  }
+}
+.reply {
+  min-height: 2em;
+  margin-block-start: 1.5rem;
+  font-size: 1.25rem;
+}
+@media (min-width: 900px) {
+  .shelf {
+    grid-template-columns: repeat(4, 1fr);
+    margin-block-start: 3rem;
+  }
+}
+
+/* The sites rise in bubbles, and the open one bursts into its full shape. */
+.live {
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+}
+.bubbles {
+  display: grid;
+  gap: 2.5rem;
+  margin-block-start: 3rem;
+}
+.bubbles li {
+  scroll-margin-block-start: 6rem;
+}
+.bubbles button {
+  display: block;
+  width: 11rem;
+  height: 11rem;
+  overflow: hidden;
+  background: none;
+  border: 5px solid var(--yellow);
+  border-radius: 50%;
+  transition:
+    width 600ms var(--ease-drawer),
+    height 600ms var(--ease-drawer),
+    border-radius 600ms var(--ease-drawer);
+}
+.bubbles li:nth-child(2) button {
+  margin-inline-start: auto;
+}
+.bubbles img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bubbles li[data-open] button {
+  width: 100%;
+  height: 46vw;
+  border-radius: 1.5rem;
+}
+.bubbles h3 {
+  margin-block-start: 0.75rem;
+  font-family: var(--font-hand), cursive;
+  font-size: 2.75rem;
+  line-height: 1;
+}
+.bubbles li:nth-child(2):not([data-open]) h3 {
+  text-align: end;
+}
+.bubbles a {
+  color: var(--yellow);
+}
+@media (min-width: 900px) {
+  .bubbles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 34rem;
+  }
+  .bubbles li {
+    scroll-margin-block-start: 9rem;
+  }
+  .bubbles button {
+    width: 15vw;
+    height: 15vw;
+  }
+  .bubbles li:nth-child(2):not([data-open]) {
+    translate: 0 -4rem;
+  }
+  .bubbles li:nth-child(3):not([data-open]) {
+    translate: 0 4rem;
+  }
+  .bubbles li:nth-child(2):not([data-open]) h3 {
+    text-align: start;
+  }
+  .bubbles li[data-open] button {
+    width: 50vw;
+    height: 24vw;
+  }
+}

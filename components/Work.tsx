@@ -9,11 +9,11 @@ import { useLang, useT } from '@/lib/i18n';
 
 /** Three client sites, in the order of the feelings in i18n. The booklet waits for the municipality's approval. */
 const FEATURED = ['kerenSite', 'inclusiveVoices', 'havayaGems'];
-const featured = FEATURED.map((name) => projects.find(({ img }) => img.includes(name))!);
+export const featured = FEATURED.map((name) => projects.find(({ img }) => img.includes(name))!);
 /** Details of client sites, shown between the words of the title. */
 const DETAILS = ['titleVoices', 'titleCouture'];
 
-const siteId = (i: number) => `site-${i}`;
+export const siteId = (i: number) => `site-${i}`;
 const scrollTo = (item: Element) => {
   const still = hasOption('still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   item.scrollIntoView({ block: 'start', behavior: still ? 'instant' : 'smooth' });
