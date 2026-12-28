@@ -38,8 +38,8 @@ export default function CodePortrait() {
   const follow = ({ clientX, clientY, pointerType, currentTarget }: PointerEvent<HTMLElement>) => {
     const { left, top } = currentTarget.getBoundingClientRect();
     clearTimeout(timer.current);
-    currentTarget.style.setProperty('--x', `${clientX - left}px`);
-    currentTarget.style.setProperty('--y', `${clientY - top - (pointerType === 'mouse' ? 0 : ABOVE_FINGER)}px`);
+    currentTarget.style.setProperty('--lens-x', `${clientX - left}px`);
+    currentTarget.style.setProperty('--lens-y', `${clientY - top - (pointerType === 'mouse' ? 0 : ABOVE_FINGER)}px`);
     setPass(false);
     setActive(true);
   };
