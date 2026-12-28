@@ -45,6 +45,8 @@ export default function SketchToSite() {
   /** Where the broom stands, in percent from the left. Until it is moved, the style sheet decides. */
   const [at, setAt] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
+  /** Where the pointer and the edge of the sketch were when the broom was caught, so it never jumps. */
+  const start = useRef({ pointer: 0, edge: 0 });
   const moved = useRef(false);
 
   const [noSketch, allSketch] = rtl ? [0, 100] : [100, 0];
@@ -54,13 +56,20 @@ export default function SketchToSite() {
   const grab = (e: PointerEvent<HTMLElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     moved.current = false;
+    start.current = {
+      pointer: e.clientX,
+      edge: parseFloat(getComputedStyle(e.currentTarget.parentElement!).getPropertyValue('--sketch-x')),
+    };
   };
   const drag = (e: PointerEvent<HTMLElement>) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const { pointer, edge } = start.current;
+    const by = e.clientX - pointer;
+    // A tap that trembles, or a finger that scrolls the page, is not a drag.
+    if (!moved.current && Math.abs(by) < 5) return;
     moved.current = true;
     setDragging(true);
-    const box = e.currentTarget.parentElement!.getBoundingClientRect();
-    setAt(Math.min(100, Math.max(0, ((e.clientX - box.left) / box.width) * 100)));
+    setAt(Math.min(100, Math.max(0, edge + (by / e.currentTarget.parentElement!.clientWidth) * 100)));
   };
 
   return (
