@@ -30,7 +30,10 @@ export default function About() {
       <div className='page'>
         <div className={styles.top}>
           <div>
-            <h1>{about.title}</h1>
+            <h1>
+              <span className='topic'>{about.topic} </span>
+              {about.title}
+            </h1>
             <p className={styles.hello}>
               {hello.text} <strong>{hello.strong}</strong>
             </p>

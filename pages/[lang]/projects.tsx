@@ -18,7 +18,10 @@ export default function Projects() {
     <>
       <div className='page'>
         <Seo page='projects' />
-        <h1>{t.title}</h1>
+        <h1>
+          <span className='topic'>{t.topic} </span>
+          {t.title}
+        </h1>
         <p className='lead'>{t.lead}</p>
         <div className={styles.filter} role='group' aria-label={t.filter}>
           {(['all', ...CATEGORIES] as const).map((category) => (

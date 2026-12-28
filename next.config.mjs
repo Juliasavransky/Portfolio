@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
-      { source: '/', destination: '/he/home', permanent: false },
+      { source: '/', destination: '/he/home', permanent: true },
       { source: '/:lang(he|en)', destination: '/:lang/home', permanent: true },
     ];
   },

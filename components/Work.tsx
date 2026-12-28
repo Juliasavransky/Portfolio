@@ -40,7 +40,7 @@ export default function Work() {
         ))}
       </h2>
       <ul className={styles.stack}>
-        {featured.map(({ url, img, name, summary }) => (
+        {featured.map(({ url, img, alt, name, summary }) => (
           <li key={url} onFocus={uncover}>
             <a href={url} target='_blank' rel='noopener noreferrer' className={styles.panel}>
               <div className={styles.words}>
@@ -48,7 +48,7 @@ export default function Work() {
                 <p>{summary[lang]}</p>
               </div>
               <div className={styles.frame}>
-                <Image src={img} alt='' width={1518} height={721} sizes='(min-width: 900px) 84vw, 92vw' />
+                <Image src={img} alt={alt[lang]} width={1518} height={721} sizes='(min-width: 900px) 84vw, 92vw' />
               </div>
               <span className='srOnly'>{common.newTab}</span>
             </a>

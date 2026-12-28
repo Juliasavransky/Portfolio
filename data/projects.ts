@@ -4,7 +4,15 @@ type Localized = Record<Lang, string>;
 /** In the order of the filter. Names are in i18n (projects.categories). */
 export const CATEGORIES = ['site', 'shop', 'app'] as const;
 export type Category = (typeof CATEGORIES)[number];
-export type Project = { category: Category; url: string; img: string; name: Localized; summary: Localized };
+export type Project = {
+  category: Category;
+  url: string;
+  img: string;
+  /** What the picture shows, for screen readers and Google Images. The project's name stands next to it. */
+  alt: Localized;
+  name: Localized;
+  summary: Localized;
+};
 
 // In the order that Julia chose.
 export const projects: Project[] = [
@@ -12,6 +20,10 @@ export const projects: Project[] = [
     category: "site",
     url: "https://www.parentwithkeren.com/",
     img: "/images/kerenSite.jpg",
+    alt: {
+      en: "Keren's home page: her photo on a green watercolour splash",
+      he: "דף הבית של קרן: תמונה שלה על כתם צבעי מים ירוק"
+    },
     name: {
       en: "Keren Slabodnik Kaner: Parent Coaching",
       he: "קרן סלבודניק קנר: הורות מעצימה"
@@ -25,6 +37,10 @@ export const projects: Project[] = [
     category: "site",
     url: "https://inclusive-voices.vercel.app/",
     img: "/images/inclusiveVoices.jpg",
+    alt: {
+      en: "A workshop page for teachers, with colourful drawn characters",
+      he: "דף סדנה למורים, עם דמויות צבעוניות מצוירות"
+    },
     name: {
       en: "Inclusive Voices",
       he: "קולות כוללניים"
@@ -38,6 +54,10 @@ export const projects: Project[] = [
     category: "app",
     url: "https://flipbook-bat-yam-nzaz.vercel.app/",
     img: "/images/batYamBooklet.jpg",
+    alt: {
+      en: "The cover of the digital booklet, with a drawing of a family",
+      he: "כריכת החוברת הדיגיטלית, עם איור של משפחה"
+    },
     name: {
       en: "City of Bat Yam: Family Rights Booklet",
       he: "עיריית בת ים: חוברת זכויות למשפחה"
@@ -51,6 +71,10 @@ export const projects: Project[] = [
     category: "shop",
     url: "https://havaya-gems.com",
     img: "/images/havayaGems.jpg",
+    alt: {
+      en: "The shop's home page, with crystals and dried flowers",
+      he: "דף הבית של החנות, עם קריסטלים ופרחים יבשים"
+    },
     name: {
       en: "Havaya Gems",
       he: "הוויה ג'מס"
@@ -64,6 +88,10 @@ export const projects: Project[] = [
     category: "site",
     url: "https://mate-workshop.vercel.app/",
     img: "/images/matiMorWorkshop.jpg",
+    alt: {
+      en: "A workshop landing page, with Mati's photo and the next date",
+      he: "דף נחיתה לסדנה, עם תמונה של מתי ומועד הסדנה הקרובה"
+    },
     name: {
       en: "Mati Mor: Numerology Workshops",
       he: "מתי מור: סדנאות נומרולוגיה"
@@ -77,6 +105,10 @@ export const projects: Project[] = [
     category: "site",
     url: "https://grace-couture.vercel.app/",
     img: "/images/graceCouture.jpg",
+    alt: {
+      en: "A dressmaker's home page in French, over a colourful fabric",
+      he: "דף הבית של תופרת, על רקע בד צבעוני, בצרפתית"
+    },
     name: {
       en: "Grace Couture",
       he: "גרייס קוטייור"
@@ -90,6 +122,10 @@ export const projects: Project[] = [
     category: "app",
     url: "https://juliasavransky.github.io/Pokemon-cards-memory-game/",
     img: "/images/pokemonGame.jpg",
+    alt: {
+      en: "The game board, with pairs of Pokémon cards",
+      he: "לוח המשחק, עם זוגות של קלפי פוקימון"
+    },
     name: {
       en: "Pokémon Challenge",
       he: "משחק זיכרון פוקימון"
@@ -103,6 +139,10 @@ export const projects: Project[] = [
     category: "site",
     url: "https://mati-mor-event.vercel.app/",
     img: "/images/matiMorEvent.jpg",
+    alt: {
+      en: "A landing page for a numerology evening, with Mati's photo",
+      he: "דף נחיתה לערב נומרולוגיה, עם תמונה של מתי"
+    },
     name: {
       en: "Mati Mor: Life Journey Event",
       he: "מתי מור: מסע חיי"
@@ -116,6 +156,10 @@ export const projects: Project[] = [
     category: "app",
     url: "https://juliasavransky.github.io/weatherApp/",
     img: "/images/wether2.jpg",
+    alt: {
+      en: "A screen with the weather in Tel Aviv and the days ahead",
+      he: "מסך עם מזג האוויר בתל אביב ותחזית לימים הבאים"
+    },
     name: {
       en: "Weather App",
       he: "אפליקציית מזג אוויר"
@@ -129,6 +173,10 @@ export const projects: Project[] = [
     category: "app",
     url: "https://juliasavransky.github.io/Simon-Says---Memory-game/",
     img: "/images/simon2.jpg",
+    alt: {
+      en: "The round game board in four colours, with a start button",
+      he: "לוח המשחק העגול, בארבעה צבעים, עם כפתור התחלה"
+    },
     name: {
       en: "Simon Says",
       he: "סימון אומר"
@@ -142,6 +190,10 @@ export const projects: Project[] = [
     category: "app",
     url: "https://github.com/Juliasavransky/Tim",
     img: "/images/tim2.jpg",
+    alt: {
+      en: "The home page of the skill swap community, with a colourful drawing",
+      he: "דף הבית של קהילת החלפת הכישרונות, עם איור צבעוני"
+    },
     name: {
       en: "TIM = Time Is Money",
       he: "זמן זה כסף"
@@ -155,6 +207,10 @@ export const projects: Project[] = [
     category: "app",
     url: "https://juliasavransky.github.io/star-wars-films/",
     img: "/images/star-wars.jpg",
+    alt: {
+      en: "The list of films over a starry sky",
+      he: "רשימת הסרטים על רקע כוכבים"
+    },
     name: {
       en: "Star Wars Recap App",
       he: "מלחמת הכוכבים"
@@ -168,6 +224,10 @@ export const projects: Project[] = [
     category: "app",
     url: "https://juliasavransky.github.io/FNP/#/",
     img: "/images/pass-on.jpg",
+    alt: {
+      en: "The app's home page, with cardboard boxes tied with string",
+      he: "דף הבית של האפליקציה, עם קופסאות קרטון קשורות בחוט"
+    },
     name: {
       en: "Pass On: Parent to Parent",
       he: "תעביר את זה הלאה"

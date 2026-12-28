@@ -7,20 +7,20 @@ const en: Dictionary = {
       description: "Custom websites for creative and spiritual entrepreneurs in Israel. Design, development and automations, all in one place."
     },
     about: {
-      title: "About Julia, Web Designer & Developer for Creative Businesses | Web Witch",
-      description: "I'm Julia Savransky-Perl, a designer turned developer. I build websites for creative and spiritual businesses that know their vibe and just need someone to build it right."
+      title: "Julia Savransky-Perl, Web Designer & Developer | Web Witch",
+      description: "I'm Julia, a designer turned developer. I build websites for creative and spiritual businesses in Israel that already know their vibe."
     },
     projects: {
-      title: "Portfolio: Websites for Creative & Spiritual Businesses | Web Witch",
-      description: "Web Witch portfolio: websites for a numerologist, spiritual shop, Parisian atelier, workshops, and more. Every site custom-built to match the client's vibe."
+      title: "Portfolio: Websites, Shops and Apps I Built | Web Witch",
+      description: "A parent coach's site, a spiritual shop, landing pages for numerology workshops and a dressmaker's site. Want to see how each one looks?"
     },
     process: {
-      title: "How We Work: From First Call to Live Website | Web Witch",
-      description: "Every step of building a site with Web Witch: planning, design, development, checks and launch. And your part in each one."
+      title: "How a Business Website Gets Built, Step by Step | Web Witch",
+      description: "From the first call to after the launch. Usually up to a month, with two rounds of changes. Each step says what I do and what I need from you."
     },
     contact: {
-      title: "Contact: Shall We Build Something Together? | Web Witch",
-      description: "Want a website that actually feels like you? Tell me about it and we'll build it together."
+      title: "Contact and Discovery Call for a New Website | Web Witch",
+      description: "Want a website that actually feels like you? Write to me in the form or on WhatsApp, or book a short discovery call."
     },
     accessibility: {
       title: "Accessibility Statement | Web Witch",
@@ -115,6 +115,7 @@ const en: Dictionary = {
     no: "No, thanks"
   },
   home: {
+    topic: "Custom websites for creative businesses",
     title: [
       "From dream",
       "to code"
@@ -196,6 +197,7 @@ const en: Dictionary = {
     ]
   },
   about: {
+    topic: "Who builds your website",
     title: "The Mind Behind",
     photoAlt: "Julia Savransky-Perl, web designer and developer",
     xray: "Want to see what I am made of?",
@@ -226,6 +228,7 @@ const en: Dictionary = {
     mess: "Shall we make a mess?"
   },
   process: {
+    topic: "Building a business website, step by step",
     title: "How a website is born",
     lead: "No website starts with code. Each step says what I do, and what I need from you.",
     facts: ["Usually up to a month, depending on the project", "Two rounds of changes", "Two or three payments, your choice"],
@@ -285,6 +288,7 @@ const en: Dictionary = {
     cta: "Want to start with a discovery call?"
   },
   projects: {
+    topic: "Websites, shops and apps I built",
     title: "Projects with a Pulse",
     lead: "Want to see how an idea becomes a screen?",
     filter: "Filter by type",
@@ -301,6 +305,7 @@ const en: Dictionary = {
     pick: "Move between projects"
   },
   contact: {
+    topic: "Contact and discovery call",
     title: "Got an idea?!",
     lead: "Digital, but human: you write, and I'm the one who answers. WhatsApp works too.",
     to: "To: Julia, Web Witch",

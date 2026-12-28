@@ -35,7 +35,10 @@ export default function Process({ drafts }: DraftProps) {
   return (
     <div className='page'>
       <Seo page='process' />
-      <h1>{t.title}</h1>
+      <h1>
+        <span className='topic'>{t.topic} </span>
+        {t.title}
+      </h1>
       <p className='lead'>{t.lead}</p>
       <ul className={styles.facts}>
         {t.facts.map((fact) => (

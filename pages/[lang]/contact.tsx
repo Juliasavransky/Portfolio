@@ -14,7 +14,10 @@ export default function Contact() {
   return (
     <div className='page'>
       <Seo page='contact' />
-      <h1>{contact.title}</h1>
+      <h1>
+        <span className='topic'>{contact.topic} </span>
+        {contact.title}
+      </h1>
       <p className='lead'>{contact.lead}</p>
       <div className={styles.ways}>
         <div className={styles.talk}>
