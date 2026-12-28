@@ -16,71 +16,93 @@
   border-radius: 1em;
   vertical-align: -0.06em;
 }
-.stack {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-  margin-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
+.sites {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-block: clamp(2.5rem, 5vw, 4.5rem) 2rem;
 }
-
-/* Three panels in the brand colors. */
-.panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  padding: clamp(1.25rem, 2.5vw, 2.5rem);
+/* Three sites in the brand colors. */
+.site {
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 1.5rem;
   background: var(--purple);
   border-radius: var(--radius);
   color: var(--white);
-  text-decoration: none;
-  transition: scale 160ms var(--ease-out);
 }
-.panel:active {
-  scale: 0.985;
-}
-.stack li:nth-child(2) .panel {
+.site:nth-child(2) {
   background: var(--yellow);
   color: var(--bg);
 }
-.stack li:nth-child(3) .panel {
+.site:nth-child(3) {
   background: var(--white);
   color: var(--bg);
 }
-.words {
+.tab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  width: 100%;
+  padding: 1.25rem clamp(1.25rem, 2.5vw, 2.5rem);
+  background: none;
+  border: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+/* The outline has to show on every colour, inside a box that clips. */
+.tab:focus-visible,
+.link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+.word {
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.name {
+  font-weight: 700;
+}
+/* An open site shows its name, because the line under it repeats the feeling. */
+.site[data-open] .word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.site[data-open] .name {
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.1;
+}
+.body {
+  display: none;
+  gap: 1.25rem;
+  padding: 0 clamp(1.25rem, 2.5vw, 2.5rem) clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.site[data-open] .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
 }
-.words h3 {
-  overflow-wrap: anywhere;
-  font-family: var(--font-title), sans-serif;
-  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
-  line-height: 1.1;
+.site[data-open] .tab {
+  cursor: default;
+}
+.line {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.35;
   text-wrap: balance;
 }
-/* The logo's brackets, as on the project cards. */
-.words h3::before,
-.words h3::after {
-  opacity: 0;
-  transition: opacity 160ms ease;
-}
-.words h3::before {
-  content: '<' / '';
-  position: absolute;
-  translate: -110%;
-}
-html[dir='rtl'] .words h3::before {
-  translate: 110%;
-}
-.words h3::after {
-  content: '>' / '';
-  margin-inline-start: 0.1em;
-}
-.words p {
-  max-width: 30em;
-  text-wrap: pretty;
+.link {
+  position: relative;
+  display: block;
 }
 .frame {
+  display: block;
   overflow: hidden;
   border-radius: var(--radius);
 }
@@ -92,6 +114,15 @@ html[dir='rtl'] .words h3::before {
   object-position: top;
   transition: transform 400ms var(--ease-out);
 }
+.visit {
+  position: absolute;
+  inset: auto auto 1rem 1rem;
+  padding: 0.35rem 1rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+  color: var(--yellow);
+  font-weight: 700;
+}
 .all {
   display: inline-block;
   padding-block: 0.5rem;
@@ -101,68 +132,86 @@ html[dir='rtl'] .words h3::before {
   text-decoration-thickness: 3px;
   text-underline-offset: 0.4rem;
 }
+.how {
+  margin-block: clamp(3rem, 6vw, 5rem) 1.5rem;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+}
+.steps {
+  display: grid;
+  gap: 1rem 2rem;
+  margin-block-end: 1.5rem;
+}
+.steps li {
+  padding-block-start: 1rem;
+  border-block-start: 3px solid var(--purple);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.steps li:last-child {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
 @media (hover: hover) {
   .all:hover {
     color: var(--yellow);
   }
-  .panel:hover img {
-    transform: scale(1.05);
-  }
-  .panel:hover h3::before,
-  .panel:hover h3::after {
-    opacity: 1;
+  .link:hover img {
+    transform: scale(1.04);
   }
 }
 @media (min-width: 900px) {
-  .words {
-    grid-template-columns: 1.4fr 1fr;
-    align-items: end;
-    gap: 3rem;
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* The closed sites stand beside the open one, like books on a shelf. */
+  .sites {
+    flex-direction: row;
+  }
+  .site {
+    flex: 0 1 6.5rem;
+    min-height: 36rem;
+    transition: flex-grow 500ms var(--ease-out);
+  }
+  .site[data-open] {
+    flex-grow: 1;
+  }
+  /* Out of the flow, so the open site alone sets the height. */
+  .site:not([data-open]) .tab {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    align-items: center;
+    padding: 2rem 0.5rem;
+    writing-mode: vertical-rl;
+  }
+  .site:not([data-open]) .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .frame img {
-    height: min(60svh, 38rem);
+    height: min(52svh, 32rem);
     aspect-ratio: auto;
   }
-}
-
-/* Each panel stays in place while the next one slides over it.
-   Only when a whole panel fits on the screen, and never for visitors who asked for less motion or larger text. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
-  html:not([data-a11y~='still'], [data-a11y~='spacing'], [data-text='2'], [data-text='3'], [data-text='4']) .stack li {
-    position: sticky;
-    top: 1.25rem;
-  }
-  html:not([data-a11y~='still'], [data-a11y~='spacing'], [data-text='2'], [data-text='3'], [data-text='4']) .stack li:nth-child(2) {
-    top: 2.25rem;
-  }
-  html:not([data-a11y~='still'], [data-a11y~='spacing'], [data-text='2'], [data-text='3'], [data-text='4']) .stack li:nth-child(3) {
-    top: 3.25rem;
+  @media (hover: hover) {
+    .site:not([data-open]):hover {
+      flex-grow: 0.04;
+    }
   }
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) and (min-width: 900px) {
-  @supports (timeline-scope: --second) {
-    @keyframes recede {
-      to {
-        transform: scale(0.94);
-      }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes appear {
+    from {
+      opacity: 0;
     }
-    .stack {
-      timeline-scope: --second, --third;
-    }
-    .stack li:nth-child(2) {
-      view-timeline: --second;
-    }
-    .stack li:nth-child(3) {
-      view-timeline: --third;
-    }
-    .stack li:not(:last-child) .panel {
-      transform-origin: top;
-      animation: recede linear both;
-      animation-timeline: --second;
-      animation-range: entry 30% entry 100%;
-    }
-    .stack li:nth-child(2) .panel {
-      animation-timeline: --third;
-    }
+  }
+  .site[data-open] .body {
+    animation: appear 400ms ease 100ms both;
   }
 }

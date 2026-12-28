@@ -120,15 +120,41 @@ const en: Dictionary = {
       "From dream",
       "to code"
     ],
-    lead: "A website that brings clients, without explaining yourself every time. Design, development and automations in one place. You bring the vibe, I build the rest.",
+    lead: "A website that feels like you, without explaining yourself every time. Design, development and automations in one place. You bring the vibe, I build the rest.",
     cta: "Shall we book a first call?",
     work: "Want to see what I built?",
     seeCode: "Peek at the code",
     hideCode: "Back to the site"
   },
+  feelings: {
+    title: ["Easy to feel.", "Hard to explain."],
+    text: "You know exactly how your business feels. Then someone asks what kind of website you want.",
+    ask: "So how should your website feel?",
+    // In the order of the sites in components/Work.tsx.
+    options: [
+      { word: "Calm", line: "Calm? This is how it looks for Keren." },
+      { word: "Touching", line: "Touching? Colourful creatures that show strength. Childlike, never childish." },
+      { word: "Sacred", line: "Sacred? This is how it looks at Havaya Gems." }
+    ],
+    unsure: "Not sure yet",
+    unsureReply: "That's an answer too. It's what the call is for."
+  },
   work: {
     title: "Already live",
-    all: "Want to see them all?"
+    all: "Want to see them all?",
+    how: "And how do we get there?",
+    steps: [
+      "You tell me how it should feel.",
+      "I draw up to twenty sketches, and show you two or three.",
+      "You say what feels like you, and what really doesn't.",
+      "Then it turns into code."
+    ],
+    process: "Want to see the whole way?"
+  },
+  ending: {
+    empty: "The last bubble is still empty. It's yours.",
+    chose: "You chose {word}. Want to tell me why?",
+    sign: "I'm Julia, a programmer with a designer's eye. And I'm the one who answers."
   },
   clients: {
     title: "Already under the spell",
@@ -173,11 +199,6 @@ const en: Dictionary = {
         q: "How much does it cost?",
         a: "Waiting for Julia: how the price is set, with no amount.",
         missing: true
-      },
-      {
-        q: "When do I pay?",
-        a: "In two or three payments, whichever suits you. The first before we start, and the last before we go live. Chose three? The middle one comes after the first round of changes.",
-        missing: false
       },
       {
         q: "How long does it take?",

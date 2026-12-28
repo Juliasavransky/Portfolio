@@ -7,6 +7,8 @@ import { useLang, useT } from '@/lib/i18n';
 /** A swipe counts when it is long enough, or quick enough. */
 const SWIPE = 60;
 const FLICK = 0.3;
+/** Her words are the high point of the page's story, so they stand large above the phones, and her phone comes first. */
+const LEAD = testimonials.findIndex(({ id }) => id === 'gemma');
 
 /**
  * WhatsApp screenshots in phones. One phone stands in front with a neighbour on each side,
@@ -15,7 +17,7 @@ const FLICK = 0.3;
 export default function PhoneTestimonials() {
   const lang = useLang();
   const { testimonials: t } = useT();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(LEAD);
   const stage = useRef<HTMLUListElement>(null);
   const touch = useRef<{ id: number; x: number; time: number } | null>(null);
   const count = testimonials.length;
@@ -55,6 +57,12 @@ export default function PhoneTestimonials() {
 
   return (
     <section className={styles.section} aria-labelledby='phones'>
+      <figure className={styles.lead}>
+        <blockquote>{testimonials[LEAD].quote[lang]}</blockquote>
+        <figcaption>
+          {testimonials[LEAD].name[lang]} {t.translated && <small>{t.translated}</small>}
+        </figcaption>
+      </figure>
       <h2 id='phones' className={styles.title}>
         {t.phoneTitle}
       </h2>

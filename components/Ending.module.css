@@ -1,0 +1,77 @@
+.section {
+  --bubble: min(150vw, 51rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: clamp(5rem, 11vw, 9rem) var(--gutter);
+  text-align: center;
+}
+/* The lens of the opening screen, now an empty bubble. It fills when the visitor reaches for the button. */
+.section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--bubble);
+  aspect-ratio: 1;
+  margin-block-start: calc(var(--bubble) / -2);
+  margin-inline-start: calc(var(--bubble) / -2);
+  background:
+    radial-gradient(circle at 50% 45%, transparent 58%, var(--purple) 72%),
+    linear-gradient(var(--purple), var(--purple)) no-repeat 50% 100% / 100% 0%;
+  border: 4px solid var(--yellow);
+  border-radius: 50%;
+  transition: background-size 700ms var(--ease-in-out);
+}
+.section:has(.cta:is(:hover, :focus-visible))::before {
+  background-size: 100% 100%;
+}
+.line {
+  max-width: 22em;
+  color: var(--yellow);
+  font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.title {
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(min(3rem, 13vw), 8.5vw, 8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.cta {
+  font-size: 1.25rem;
+}
+.sign {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 24rem;
+  margin-block-start: 1.5rem;
+  text-align: start;
+}
+.sign img {
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border: 3px solid var(--yellow);
+  border-radius: 50%;
+}
+.more {
+  padding: 0.5rem;
+  text-underline-offset: 0.3rem;
+}
+@media (hover: hover) {
+  .more:hover {
+    color: var(--yellow);
+  }
+}

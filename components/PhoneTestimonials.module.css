@@ -12,10 +12,41 @@
 html[dir='rtl'] .section {
   --side: -1;
 }
-.title {
-  max-width: 9em;
+.lead blockquote {
+  max-width: 17em;
   font-family: var(--font-title), sans-serif;
-  font-size: clamp(min(2.5rem, 11vw), 7vw, 6rem);
+  font-size: clamp(min(2.125rem, 10vw), 5.4vw, 5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+html[lang='he'] .lead blockquote::before,
+html[lang='he'] .lead blockquote::after {
+  content: '"';
+}
+html[lang='he'] .lead blockquote::after {
+  margin-inline-start: 0.06em;
+}
+html[lang='en'] .lead blockquote::before {
+  content: '\201C';
+}
+html[lang='en'] .lead blockquote::after {
+  content: '\201D';
+}
+.lead figcaption {
+  margin-block-start: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.lead small {
+  font-size: 1rem;
+  font-weight: 400;
+}
+.title {
+  margin-block-start: clamp(1rem, 4vw, 3rem);
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;

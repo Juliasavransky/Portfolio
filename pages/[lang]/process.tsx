@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import BookingCalendar from '@/components/BookingCalendar';
+import Faq from '@/components/Faq';
 import ProcessPicture from '@/components/ProcessPicture';
 import Seo from '@/components/Seo';
 import { type DraftProps, draftProps } from '@/lib/drafts';
@@ -33,73 +34,76 @@ export default function Process({ drafts }: DraftProps) {
   }, []);
 
   return (
-    <div className='page'>
-      <Seo page='process' />
-      <h1>
-        <span className='topic'>{t.topic} </span>
-        {t.title}
-      </h1>
-      <p className='lead'>{t.lead}</p>
-      <ul className={styles.facts}>
-        {t.facts.map((fact) => (
-          <li key={fact}>{fact}</li>
-        ))}
-      </ul>
-      {drafts && (
-        <ul className={styles.missing}>
-          {t.missing.map((item) => (
-            <li key={item}>
-              <strong>{common.draft}:</strong> {item}
-            </li>
+    <>
+      <div className='page'>
+        <Seo page='process' />
+        <h1>
+          <span className='topic'>{t.topic} </span>
+          {t.title}
+        </h1>
+        <p className='lead'>{t.lead}</p>
+        <ul className={styles.facts}>
+          {t.facts.map((fact) => (
+            <li key={fact}>{fact}</li>
           ))}
         </ul>
-      )}
-      <div className={styles.columns}>
-        <ol ref={list} className={styles.steps}>
-          {t.steps.map((step, i) => (
-            <li key={step.title} data-current={i === stage}>
-              <h2>
-                <span className={styles.number}>{i + 1}</span> {step.title}
-              </h2>
-              <div className={styles.small}>
-                <ProcessPicture stage={i} />
-              </div>
-              {step.note && <p className={styles.note}>{step.note}</p>}
-              <dl>
-                <div>
-                  <dt>{t.me}</dt>
-                  <dd>{step.me}</dd>
+        {drafts && (
+          <ul className={styles.missing}>
+            {t.missing.map((item) => (
+              <li key={item}>
+                <strong>{common.draft}:</strong> {item}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className={styles.columns}>
+          <ol ref={list} className={styles.steps}>
+            {t.steps.map((step, i) => (
+              <li key={step.title} data-current={i === stage}>
+                <h2>
+                  <span className={styles.number}>{i + 1}</span> {step.title}
+                </h2>
+                <div className={styles.small}>
+                  <ProcessPicture stage={i} />
                 </div>
-                <div>
-                  <dt>{t.you}</dt>
-                  <dd>{step.you}</dd>
-                </div>
-              </dl>
-            </li>
-          ))}
-        </ol>
-        <div className={styles.big}>
-          <ProcessPicture stage={stage} />
+                {step.note && <p className={styles.note}>{step.note}</p>}
+                <dl>
+                  <div>
+                    <dt>{t.me}</dt>
+                    <dd>{step.me}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.you}</dt>
+                    <dd>{step.you}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+          <div className={styles.big}>
+            <ProcessPicture stage={stage} />
+          </div>
+        </div>
+        <div className={styles.finish}>
+          <div>
+            <h2>{t.paymentsTitle}</h2>
+            <p className='lead'>{t.payments}</p>
+          </div>
+          <div>
+            {BOOKING_URL ? (
+              <BookingCalendar intro={t.end} />
+            ) : (
+              <>
+                <p className='lead'>{t.end}</p>
+                <Link href={`/${lang}/contact`} className='button'>
+                  {t.cta}
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </div>
-      <div className={styles.finish}>
-        <div>
-          <h2>{t.paymentsTitle}</h2>
-          <p className='lead'>{t.payments}</p>
-        </div>
-        <div>
-          {BOOKING_URL ? (
-            <BookingCalendar intro={t.end} />
-          ) : (
-            <>
-              <p className='lead'>{t.end}</p>
-              <Link href={`/${lang}/contact`} className='button'>
-                {t.cta}
-              </Link>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
+      <Faq drafts={drafts} />
+    </>
   );
 }
