@@ -19,6 +19,7 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Next.js 16, Pages Router, static pages per language. Metadata goes through `components/Seo.tsx`.
 - Copy: `i18n/he.ts` and `i18n/en.ts` (en is typed from he). Read it with `useT()` and `useLang()` from `lib/i18n.ts`.
 - Voice: smart, warm, playful. Short sentences (about 12 words), no dashes, at most one emoji per line at its end. Hebrew speaks to one client in the feminine ("את"). Calls to action are an offer or a question, not an order.
+- Each main page's `h1` starts with a small plain line (`topic` in `i18n/`, class `topic`) that says what the page is about, so the playful titles can stay playful.
 - The headline (`home.title`) may change: Julia has not chosen a slogan yet.
 - Styling: CSS Modules. Colors in `styles/global.css` are Julia's five brand colors only. Use logical properties so RTL works.
 - Logo: `components/Logo.tsx` (long logo, `public/images/logo-long.svg`). The short logo is only for places too small for the long one, such as the favicon.

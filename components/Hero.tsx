@@ -99,6 +99,7 @@ function Content({ children, decor }: { children: ReactNode; decor?: boolean }) 
   return (
     <div className={styles.content}>
       <Title className={styles.title} data-tag='<h1>' data-end='</h1>'>
+        <span className='topic'>{home.topic} </span>
         {home.title.map((line) => (
           <span key={line}>{line} </span>
         ))}

@@ -41,17 +41,17 @@
   position: relative;
   display: grid;
   font-family: var(--font-title), sans-serif;
-  font-size: clamp(3rem, 26vw, min(21rem, 34svh));
+  font-size: clamp(3rem, 26vw, min(21rem, 34svh - 1.25rem));
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.03em;
 }
-.title span:nth-child(2) {
+.title span:last-child {
   justify-self: end;
   color: var(--yellow);
 }
 html[lang='en'] .title {
-  font-size: clamp(2rem, 14.5vw, min(15rem, 32svh));
+  font-size: clamp(2rem, 14.5vw, min(15rem, 32svh - 2.5rem));
 }
 
 .foot {
@@ -142,6 +142,10 @@ html[lang='en'] .title {
   -webkit-text-stroke: 5px var(--yellow);
   paint-order: stroke fill;
 }
+.code .title :global(.topic) {
+  color: var(--white);
+  -webkit-text-stroke: 0;
+}
 .code .lead,
 .code .actions,
 .code .title {
@@ -174,6 +178,10 @@ html[lang='en'] .title {
 .code [data-tag]::after {
   content: attr(data-end);
   inset: auto 0.3rem -0.2em auto;
+}
+/* In English the first line starts where the tag would sit. */
+html[lang='en'] .code .title::before {
+  inset: -0.2em 0.3rem auto auto;
 }
 /* Around running text the tags sit outside the frame. */
 .code .foot [data-tag]::before {

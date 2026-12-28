@@ -115,6 +115,7 @@ const en: Dictionary = {
     no: "No, thanks"
   },
   home: {
+    topic: "Custom websites for creative businesses",
     title: [
       "From dream",
       "to code"
@@ -196,6 +197,7 @@ const en: Dictionary = {
     ]
   },
   about: {
+    topic: "Who builds your website",
     title: "The Mind Behind",
     photoAlt: "Julia Savransky-Perl, web designer and developer",
     xray: "Want to see what I am made of?",
@@ -226,6 +228,7 @@ const en: Dictionary = {
     mess: "Shall we make a mess?"
   },
   process: {
+    topic: "Building a business website, step by step",
     title: "How a website is born",
     lead: "No website starts with code. Each step says what I do, and what I need from you.",
     facts: ["Usually up to a month, depending on the project", "Two rounds of changes", "Two or three payments, your choice"],
@@ -285,6 +288,7 @@ const en: Dictionary = {
     cta: "Want to start with a discovery call?"
   },
   projects: {
+    topic: "Websites, shops and apps I built",
     title: "Projects with a Pulse",
     lead: "Want to see how an idea becomes a screen?",
     filter: "Filter by type",
@@ -301,6 +305,7 @@ const en: Dictionary = {
     pick: "Move between projects"
   },
   contact: {
+    topic: "Contact and discovery call",
     title: "Got an idea?!",
     lead: "Digital, but human: you write, and I'm the one who answers. WhatsApp works too.",
     to: "To: Julia, Web Witch",
