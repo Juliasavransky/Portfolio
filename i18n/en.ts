@@ -250,9 +250,14 @@ const en: Dictionary = {
   },
   process: {
     topic: "Building a business website, step by step",
-    title: "How a website is born",
+    title: ["How a website", "is born"],
     lead: "No website starts with code. Each step says what I do, and what I need from you.",
     facts: ["Usually up to a month, depending on the project", "Two rounds of changes", "Two or three payments, your choice"],
+    sketch: {
+      hint: "Want to sweep?",
+      label: "A broom that turns a sketch into a website",
+      value: "{n} percent website, the rest is a sketch",
+    },
     me: "Me",
     you: "You",
     // Shows only as a draft. The steps themselves also wait for Julia's approval.

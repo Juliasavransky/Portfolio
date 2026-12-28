@@ -4,6 +4,7 @@ import BookingCalendar from '@/components/BookingCalendar';
 import Faq from '@/components/Faq';
 import ProcessPicture from '@/components/ProcessPicture';
 import Seo from '@/components/Seo';
+import SketchToSite from '@/components/SketchToSite';
 import { type DraftProps, draftProps } from '@/lib/drafts';
 import { langPaths, useLang, useT } from '@/lib/i18n';
 import { BOOKING_URL } from '@/lib/site';
@@ -35,13 +36,9 @@ export default function Process({ drafts }: DraftProps) {
 
   return (
     <>
+      <Seo page='process' />
+      <SketchToSite />
       <div className='page'>
-        <Seo page='process' />
-        <h1>
-          <span className='topic'>{t.topic} </span>
-          {t.title}
-        </h1>
-        <p className='lead'>{t.lead}</p>
         <ul className={styles.facts}>
           {t.facts.map((fact) => (
             <li key={fact}>{fact}</li>
