@@ -5,7 +5,7 @@ import styles from './SecretSigns.module.css';
 import SignPicture, { type SignName } from './SignPicture';
 import type { Coupon } from '@/lib/coupon';
 import { useLang, useT } from '@/lib/i18n';
-import { findSign, foundSigns, SIGNS, type Sign } from '@/lib/signs';
+import { findSign, foundSigns, SIGNS, type Sign, useCollected } from '@/lib/signs';
 import { EMAIL } from '@/lib/site';
 import { stored } from '@/lib/stored';
 
@@ -22,14 +22,15 @@ export function goToHut() {
   title?.closest('section')?.scrollIntoView({ block: 'center' });
 }
 
-/** Three places that fill up with the signs that were found. */
+/** Three places for the signs: full when a sign was drawn, an outline to copy when it was only collected. */
 export function SignSlots({ className }: { className?: string }) {
-  const found = foundSigns.useValue();
+  const drawn = foundSigns.useValue().length;
+  const signs = useCollected();
   return (
     <span className={`${styles.slots} ${className ?? ''}`} aria-hidden='true'>
       {SIGNS.map((_, i) => (
-        <span key={found[i] ?? i} data-found={i < found.length}>
-          {found[i] ? <SignPicture sign={found[i]} /> : '?'}
+        <span key={`${signs[i] ?? i} ${i < drawn}`} data-found={i < drawn} data-collected={i < signs.length}>
+          {signs[i] ? <SignPicture sign={signs[i]} /> : '?'}
         </span>
       ))}
     </span>
@@ -40,6 +41,7 @@ export function SignSlots({ className }: { className?: string }) {
 export default function SecretSigns() {
   const { signs: t } = useT();
   const found = foundSigns.useValue();
+  const collected = useCollected().length;
   const open = found.length === SIGNS.length;
   const [message, setMessage] = useState('');
 
@@ -66,7 +68,7 @@ export default function SecretSigns() {
             <p className='lead'>{t.lead}</p>
             <p className={styles.count}>
               <SignSlots />
-              {t.count.replace('{n}', String(found.length))}
+              {t.count.replace('{c}', String(collected)).replace('{n}', String(found.length))}
             </p>
             <details className={styles.pick}>
               <summary>{t.pick}</summary>

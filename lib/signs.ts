@@ -8,8 +8,36 @@ export type Sign = (typeof SIGNS)[number];
 /** Off in production until the server has a key for the coupons (next.config.mjs). */
 export const SIGNS_ON = Boolean(process.env.SIGNS_ON);
 
-/** Kept on the visitor's device, because the signs are on different pages. */
+/** Both lists are kept on the visitor's device, because the signs are on different pages. Found: already drawn on the play page. */
 export const foundSigns = stored<Sign[]>('ww-signs', []);
+
+/** Pressed on its page, but maybe not drawn yet. */
+const pocket = stored<Sign[]>('ww-collected', []);
+
+export function collectSign(sign: Sign) {
+  if (!pocket.get().includes(sign)) pocket.set([...pocket.get(), sign]);
+}
+
+/** The drawn signs first, then those that still wait to be drawn. Whoever draws a sign has it too. */
+export function useCollected(): Sign[] {
+  return [...new Set([...foundSigns.useValue(), ...pocket.useValue()])];
+}
+
+const hinted = new Set<Sign>();
+
+/** True only once per sign in each visit, so the arrow does not nag. */
+export function hintOnce(sign: Sign) {
+  const key = `ww-hint-${sign}`;
+  try {
+    if (sessionStorage.getItem(key)) return false;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    // Storage can be blocked. Then the page remembers until it is closed.
+  }
+  if (hinted.has(sign)) return false;
+  hinted.add(sign);
+  return true;
+}
 
 /** Returns true if the sign was not found before. */
 export function findSign(sign: Sign) {
