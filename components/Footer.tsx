@@ -31,6 +31,9 @@ export default function Footer() {
               <Link href={`/${lang}/${page}`}>{nav[page]}</Link>
             </li>
           ))}
+          <li>
+            <Link href={`/${lang}/play`}>{t.play}</Link>
+          </li>
         </ul>
       </nav>
       <div>

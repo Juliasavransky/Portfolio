@@ -1,5 +1,15 @@
 import type { Dictionary } from './he';
 
+/** Shown with the coupon in the hut and on the terms page. */
+const couponTerms = [
+  "The discount is on my design and development, for one new project.",
+  "It doesn't cover domains, hosting or services from others.",
+  "You get a quote first, and the discount comes off that.",
+  "The code is good for 60 days. Emailing it to me by then is enough.",
+  "One coupon per client, not combined with other discounts.",
+  "One code is worth one discount, for whoever sent it first.",
+];
+
 const en: Dictionary = {
   meta: {
     home: {
@@ -21,6 +31,10 @@ const en: Dictionary = {
     contact: {
       title: "Contact and Discovery Call for a New Website | Web Witch",
       description: "Want a website that actually feels like you? Write to me in the form or on WhatsApp, or book a short discovery call."
+    },
+    play: {
+      title: "The Play Page: Draw with a Magic Broom | Web Witch",
+      description: "Every line opens like a flower, there are stickers, and your drawing can turn into code. No drawing skills needed."
     },
     accessibility: {
       title: "Accessibility Statement | Web Witch",
@@ -101,6 +115,7 @@ const en: Dictionary = {
   footer: {
     line: "Websites in every color of magic",
     site: "Where to now?",
+    play: "Feel like doodling?",
     talk: "Feel like talking?",
     info: "Out in the open",
     accessibility: "Accessibility statement",
@@ -334,6 +349,77 @@ const en: Dictionary = {
     fallback: "The calendar didn't load?",
     open: "You can open it in a new window"
   },
+  play: {
+    topic: "The play page",
+    title: "Feel like doodling?",
+    lead: "Every line here opens like a flower. No drawing skills needed.",
+    paper: "Drawing paper",
+    hint: "Start anywhere you like",
+    keys: "With a keyboard: the arrows move the broom, and Space starts or ends a line.",
+    penDown: "The broom is drawing",
+    penUp: "The broom is in the air",
+    brush: "Draw with what?",
+    brushes: { ink: "Ink", sparks: "Sparks", code: "Code", bubbles: "Bubbles", eraser: "Eraser" },
+    ink: "Color",
+    colors: { yellow: "Yellow", white: "White", purple: "Purple", black: "Black", grey: "Grey" },
+    background: "Paper",
+    mirror: "How many times?",
+    mirrors: { 1: "One line", 2: "Mirror", 8: "Star", 14: "Flower" },
+    stickers: "Stickers",
+    kinds: { hut: "Hut", cat: "Cat", potion: "Potion", moon: "Moon", star: "Star", mushroom: "Mushroom", hat: "Hat", tag: "Code tag", site: "Website", hand: "Cursor" },
+    added: "Added: {name}. The arrows move it, plus and minus change its size, R turns it and Delete removes it.",
+    removed: "The sticker is gone",
+    bigger: "Make bigger",
+    smaller: "Make smaller",
+    turn: "Turn",
+    remove: "Remove",
+    undo: "One step back",
+    clear: "New paper",
+    cleared: "The paper is empty. One step back brings your drawing back.",
+    conjure: "Let the broom draw?",
+    conjured: "The broom drew a flower of lines",
+    toCode: "Turn it into code?",
+    toPicture: "Back to the drawing?",
+    codeView: "Your drawing, written in code",
+    save: "Save the picture?",
+    saved: "The picture is saved",
+    failed: "The picture wasn't saved. Try again?",
+    privacy: "Your drawing stays with you. I can't see it.",
+    end: "What if this were your website?",
+    cta: "Want to tell me about your idea?"
+  },
+  signs: {
+    names: { bolt: "Lightning", star: "Star", spiral: "Spiral", moon: "Moon", heart: "Heart", wave: "Wave" },
+    hidden: "A secret sign. Want to draw it?",
+    cheer: "You found a secret sign!",
+    found: "Secret sign: {name}. You found {n} of 3.",
+    again: "You already have this one: {name}. You found {n} of 3.",
+    wrong: "{name}? This sign opens nothing.",
+    locked: "The hut is locked",
+    lead: "Three small signs hide on the pages of this site. Found one? You can draw it on the paper, in one line. A gift waits inside.",
+    count: "You found {n} of 3",
+    pick: "Rather choose than draw?",
+    open: "The hut is open!",
+    sealed: "You found all the signs. What waits under the grey layer?",
+    scratch: "Feel like scratching?",
+    reveal: "Reveal without scratching?",
+    coverAgain: "Cover it and scratch again?",
+    gift: "You found all the signs. You get 10% off working with me.",
+    waiting: "The witch is writing your code",
+    failed: "The code got stuck in the chimney. Your signs are safe.",
+    retry: "Try again?",
+    code: "Your code",
+    until: "Good until {date}",
+    test: "This is a trial version, so this code isn't worth a discount.",
+    mail: "Want to email me the code?",
+    mailSubject: "I opened the hut",
+    mailBody: "Hi Julia, I found the three signs. My code: {code}",
+    address: "You can also write straight to",
+    copy: "Copy the code?",
+    copied: "Code copied",
+    termsTitle: "Good to know",
+    terms: couponTerms
+  },
   accessibility: {
     title: "Accessibility statement",
     lead: "A good site is comfortable for everyone. Here is what I did, and what isn't perfect yet.",
@@ -443,6 +529,9 @@ const en: Dictionary = {
         items: [
           { text: "Your choices: accessibility, where the buttons sit, and your answer about measuring.", missing: false },
           { text: "They stay in your browser and aren't sent to me.", missing: false },
+          { text: "A drawing from the play page isn't saved on the site or sent to me.", missing: false },
+          { text: "Secret signs you found and your coupon also stay only with you.", missing: false },
+          { text: "The code isn't tied to your name. I know it's yours only if you send it to me.", missing: false },
         ]
       },
       {
@@ -468,7 +557,7 @@ const en: Dictionary = {
       },
     ],
     contact: "Want to ask something?",
-    updated: "Updated 24 December 2026"
+    updated: "Updated 28 December 2026"
   },
   terms: {
     title: "Terms of use",
@@ -496,6 +585,12 @@ const en: Dictionary = {
         ]
       },
       {
+        // Shows while the secret signs are on.
+        coupon: true,
+        title: "Found a coupon in the hut?",
+        items: ["The coupon is worth 10% off.", ...couponTerms].map((text) => ({ text, missing: false }))
+      },
+      {
         title: "Links to other sites",
         items: [
           { text: "Some links lead to sites I don't run. Their owners are responsible for what is there.", missing: false },
@@ -521,7 +616,7 @@ const en: Dictionary = {
       },
     ],
     contact: "Want to ask something?",
-    updated: "Updated 24 December 2026"
+    updated: "Updated 28 December 2026"
   }
 };
 

@@ -96,4 +96,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/terms"/>
   </url>
+  <url>
+    <loc>https://www.webwitch.click/he/play</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/play"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/play"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/play"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/en/play</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/play"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/play"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/play"/>
+  </url>
 </urlset>

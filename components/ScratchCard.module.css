@@ -1,0 +1,41 @@
+.card {
+  position: relative;
+  max-width: 34rem;
+}
+.under {
+  position: relative;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  font-family: var(--font-hand), sans-serif;
+  /* The finger scratches here. The page scrolls from anywhere else. */
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: url('/images/coin.png') 24 24, pointer;
+  cursor: image-set(url('/images/coin.png') 1x, url('/images/coin@2x.png') 2x) 24 24, pointer;
+}
+.coin {
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  width: 48px;
+  height: 48px;
+  background: url('/images/coin@2x.png') center / contain;
+  pointer-events: none;
+}
+.coin[hidden] {
+  display: none;
+}
+.flake {
+  position: absolute;
+  width: 7px;
+  height: 4px;
+  background: #7b7b7d;
+  pointer-events: none;
+}
