@@ -58,6 +58,7 @@ const he = {
     about: "קצת עלי",
     process: "איך זה עובד",
     projects: "פרויקטים",
+    play: "בא לך לקשקש?",
     contact: "יצירת קשר"
   },
   common: {
@@ -114,7 +115,6 @@ const he = {
   footer: {
     line: "אתרים בכל צבעי הקסם",
     site: "לאן עכשיו?",
-    play: "בא לך לקשקש?",
     talk: "בא לך לדבר?",
     info: "הכול גלוי",
     accessibility: "הצהרת נגישות",
