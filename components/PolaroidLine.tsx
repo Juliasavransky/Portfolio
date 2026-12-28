@@ -184,7 +184,7 @@ export default function PolaroidLine({ projects }: { projects: Project[] }) {
               onClick={(e) => onClick(e, i)}
               onFocus={(e) => e.currentTarget.matches(':focus-visible') && show(i)}
             >
-              <Image src={project.img} alt='' width={1518} height={721} sizes='(min-width: 800px) 45vw, 100vw' priority={i === 0} />
+              <Image src={project.img} alt={project.alt[lang]} width={1518} height={721} sizes='(min-width: 800px) 45vw, 100vw' priority={i === 0} />
               <h2>{project.name[lang]}</h2>
               <span className='srOnly'>{common.newTab}</span>
             </a>

@@ -7,20 +7,20 @@ const en: Dictionary = {
       description: "Custom websites for creative and spiritual entrepreneurs in Israel. Design, development and automations, all in one place."
     },
     about: {
-      title: "About Julia, Web Designer & Developer for Creative Businesses | Web Witch",
-      description: "I'm Julia Savransky-Perl, a designer turned developer. I build websites for creative and spiritual businesses that know their vibe and just need someone to build it right."
+      title: "Julia Savransky-Perl, Web Designer & Developer | Web Witch",
+      description: "I'm Julia, a designer turned developer. I build websites for creative and spiritual businesses in Israel that already know their vibe."
     },
     projects: {
-      title: "Portfolio: Websites for Creative & Spiritual Businesses | Web Witch",
-      description: "Web Witch portfolio: websites for a numerologist, spiritual shop, Parisian atelier, workshops, and more. Every site custom-built to match the client's vibe."
+      title: "Portfolio: Websites, Shops and Apps I Built | Web Witch",
+      description: "A parent coach's site, a spiritual shop, landing pages for numerology workshops and a dressmaker's site. Want to see how each one looks?"
     },
     process: {
-      title: "How We Work: From First Call to Live Website | Web Witch",
-      description: "Every step of building a site with Web Witch: planning, design, development, checks and launch. And your part in each one."
+      title: "How a Business Website Gets Built, Step by Step | Web Witch",
+      description: "From the first call to after the launch. Usually up to a month, with two rounds of changes. Each step says what I do and what I need from you."
     },
     contact: {
-      title: "Contact: Shall We Build Something Together? | Web Witch",
-      description: "Want a website that actually feels like you? Tell me about it and we'll build it together."
+      title: "Contact and Discovery Call for a New Website | Web Witch",
+      description: "Want a website that actually feels like you? Write to me in the form or on WhatsApp, or book a short discovery call."
     },
     accessibility: {
       title: "Accessibility Statement | Web Witch",

@@ -44,6 +44,7 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Floating buttons: `components/FloatingTool.tsx` (drag, shrink), `lib/toolbox.ts` (saved choices). The accessibility menu can also move them, for visitors who cannot drag.
 - Google Analytics loads only after the visitor agrees (`lib/consent.ts`, `components/ConsentBar.tsx`).
 - Canonical URLs use `www`, because the bare domain redirects there.
-- Add new pages to `public/sitemap.xml`.
+- Add new pages to `public/sitemap.xml`. This is the Pages Router, so `app/sitemap.ts` and `export const metadata` do nothing here.
+- Page titles and descriptions (`meta` in `i18n/`) use the words clients search for, such as "בניית אתר", and are unique per page. Every project has an `alt` that says what its picture shows.
 - Contact mail: `EMAIL_USERNAME`, `EMAIL_PASSWORD`. Google: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GSC_VERIFICATION`.
 - Vercel deploys `main` to production and other branches to a preview.
