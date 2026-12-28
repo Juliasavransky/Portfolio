@@ -24,6 +24,8 @@ const STEPS = {
   open: [4.7, 5.2],
 } as const;
 export const HUT_SECONDS = 5.3;
+/** The hut stands with its back to us here. A full circle passes through this moment. */
+export const HUT_BACK = STEPS.turn[0];
 
 const W = 0.78;
 const D = 0.72;
@@ -46,8 +48,9 @@ const easeInOut = (n: number) => (n < 0.5 ? 4 * n ** 3 : 1 - (2 - 2 * n) ** 3 / 
 const easeOutBack = (n: number) => 1 + 2.2 * (n - 1) ** 3 + 1.2 * (n - 1) ** 2;
 const mix = (a: number, b: number, n: number) => a + (b - a) * n;
 
-/** Everything that moves, at a moment of the story. */
-function pose(time: number) {
+/** Everything that moves, at a moment of the story. With away, the hut turns its back by going on around, not by going back. */
+function pose(time: number, away: boolean) {
+  const half = away ? -Math.PI : Math.PI;
   const step = (name: keyof typeof STEPS) => clamp((time - STEPS[name][0]) / (STEPS[name][1] - STEPS[name][0]));
   const turn = step('turn');
   const nestle = step('nestle');
@@ -58,13 +61,13 @@ function pose(time: number) {
     const first = side < 0 ? 0 : 0.25;
     const strides = [first, first + 0.5].map((from) => clamp((turn - from) / 0.25));
     return {
-      yaw: END_YAW + Math.PI * (1 - strides.reduce((sum, n) => sum + easeInOut(n) / 2, 0)),
+      yaw: END_YAW + half * (1 - strides.reduce((sum, n) => sum + easeInOut(n) / 2, 0)),
       lift: strides.reduce((sum, n) => sum + 0.3 * Math.sin(Math.PI * n), 0),
     };
   };
   return {
     base: base + 0.05 * Math.abs(Math.sin(turn * Math.PI * 4)),
-    yaw: END_YAW + Math.PI * (1 - mix(turn, easeInOut(turn), 0.35)),
+    yaw: END_YAW + half * (1 - mix(turn, easeInOut(turn), 0.35)),
     roll: 0.05 * Math.sin(turn * Math.PI * 4) * Math.sin(turn * Math.PI) + 0.06 * Math.sin(nestle * Math.PI * 5) * (1 - nestle),
     light: step('wake'),
     door: easeInOut(step('open')),
@@ -73,9 +76,9 @@ function pose(time: number) {
   };
 }
 
-export function drawHut(ctx: CanvasRenderingContext2D, width: number, time: number, color: HutColors, smoky = true) {
+export function drawHut(ctx: CanvasRenderingContext2D, width: number, time: number, color: HutColors, smoky = true, away = false) {
   const u = width / HUT_WIDTH;
-  const now = pose(time);
+  const now = pose(time, away);
 
   const spin = ([x, y, z]: Point, yaw: number): Point => [
     x * Math.cos(yaw) + z * Math.sin(yaw),
