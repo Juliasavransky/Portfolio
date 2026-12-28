@@ -4,12 +4,12 @@
   inherits: true;
   initial-value: 0px;
 }
-@property --x {
+@property --lens-x {
   syntax: '<length-percentage>';
   inherits: true;
   initial-value: 50%;
 }
-@property --y {
+@property --lens-y {
   syntax: '<length-percentage>';
   inherits: true;
   initial-value: 40%;
@@ -72,23 +72,23 @@
 @keyframes pass {
   0% {
     --lens: 0px;
-    --x: 15%;
-    --y: 30%;
+    --lens-x: 15%;
+    --lens-y: 30%;
   }
   15% {
     --lens: var(--r);
   }
   50% {
-    --x: 50%;
-    --y: 48%;
+    --lens-x: 50%;
+    --lens-y: 48%;
   }
   85% {
     --lens: var(--r);
   }
   100% {
     --lens: 0px;
-    --x: 85%;
-    --y: 30%;
+    --lens-x: 85%;
+    --lens-y: 30%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -107,7 +107,7 @@
   clip-path: circle(50%);
 }
 .photo .code {
-  clip-path: circle(var(--lens) at var(--x) var(--y));
+  clip-path: circle(var(--lens) at var(--lens-x) var(--lens-y));
   border-radius: 50%;
 }
 .ring {
@@ -122,8 +122,8 @@
 .ring::before {
   content: '';
   position: absolute;
-  left: var(--x);
-  top: var(--y);
+  left: var(--lens-x);
+  top: var(--lens-y);
   width: calc(var(--lens) * 2);
   height: calc(var(--lens) * 2);
   border: 4px solid var(--yellow);
