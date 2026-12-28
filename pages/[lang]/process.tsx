@@ -63,7 +63,7 @@ export default function Process({ drafts }: DraftProps) {
                   <span className={styles.number}>{i + 1}</span> {step.title}
                 </h2>
                 <div className={styles.small}>
-                  <ProcessPicture stage={i} />
+                  <ProcessPicture stage={i} title={step.title} />
                 </div>
                 {step.note && <p className={styles.note}>{step.note}</p>}
                 <dl>
@@ -80,7 +80,7 @@ export default function Process({ drafts }: DraftProps) {
             ))}
           </ol>
           <div className={styles.big}>
-            <ProcessPicture stage={stage} />
+            <ProcessPicture stage={stage} title={t.steps[stage].title} />
           </div>
         </div>
         <div className={styles.finish}>

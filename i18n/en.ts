@@ -273,6 +273,7 @@ const en: Dictionary = {
       label: "A broom that turns a sketch into a website",
       value: "{n} percent website, the rest is a sketch",
     },
+    body: ["idea", "skeleton", "veins", "organs", "muscles", "skin", "life"],
     me: "Me",
     you: "You",
     // Shows only as a draft. The steps themselves also wait for Julia's approval.

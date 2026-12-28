@@ -1,8 +1,9 @@
 import Image from 'next/image';
-import { type CSSProperties, type PointerEvent, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import styles from './SketchToSite.module.css';
 import { useLang, useT } from '@/lib/i18n';
 import { roughBox, scribble } from '@/lib/rough';
+import { useBroom } from '@/lib/useBroom';
 
 /** The same home page twice, drawn by hand over its real screenshot: wide, and as it looks on a phone. */
 const WIDE = [
@@ -42,35 +43,11 @@ const Drawing = ({ paths, box, className }: { paths: string[]; box: string; clas
 export default function SketchToSite() {
   const rtl = useLang() === 'he';
   const { process: t } = useT();
-  /** Where the broom stands, in percent from the left. Until it is moved, the style sheet decides. */
-  const [at, setAt] = useState<number | null>(null);
-  const [dragging, setDragging] = useState(false);
-  /** Where the pointer and the edge of the sketch were when the broom was caught, so it never jumps. */
-  const start = useRef({ pointer: 0, edge: 0 });
-  const moved = useRef(false);
+  const { at, setAt, dragging, handlers } = useBroom();
 
   const [noSketch, allSketch] = rtl ? [0, 100] : [100, 0];
   const rest = rtl ? 25 : 75;
   const site = Math.round(Math.abs((at ?? rest) - allSketch));
-
-  const grab = (e: PointerEvent<HTMLElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    moved.current = false;
-    start.current = {
-      pointer: e.clientX,
-      edge: parseFloat(getComputedStyle(e.currentTarget.parentElement!).getPropertyValue('--sketch-x')),
-    };
-  };
-  const drag = (e: PointerEvent<HTMLElement>) => {
-    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    const { pointer, edge } = start.current;
-    const by = e.clientX - pointer;
-    // A tap that trembles, or a finger that scrolls the page, is not a drag.
-    if (!moved.current && Math.abs(by) < 5) return;
-    moved.current = true;
-    setDragging(true);
-    setAt(Math.min(100, Math.max(0, edge + (by / e.currentTarget.parentElement!.clientWidth) * 100)));
-  };
 
   return (
     <section
@@ -125,12 +102,7 @@ export default function SketchToSite() {
       <span
         className={styles.broom}
         aria-hidden='true'
-        onPointerDown={grab}
-        onPointerMove={drag}
-        onLostPointerCapture={() => setDragging(false)}
-        onClick={() => {
-          if (!moved.current) setAt(at === noSketch ? allSketch : noSketch);
-        }}
+        {...handlers(() => setAt(at === noSketch ? allSketch : noSketch))}
       >
         {at === null && <span className={styles.hint}>{t.sketch.hint}</span>}
       </span>

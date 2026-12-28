@@ -61,7 +61,6 @@
   font-weight: 700;
 }
 .small {
-  max-width: 24rem;
   margin-block-end: 1.25rem;
 }
 .big {
@@ -106,7 +105,7 @@
   }
   .big {
     position: sticky;
-    top: 22vh;
+    top: 14vh;
     display: block;
   }
 }
