@@ -4,7 +4,7 @@ import type { Dictionary } from './he';
 const couponTerms = [
   "The discount is on my design and development, for one new project.",
   "It doesn't cover domains, hosting or services from others.",
-  "You get a quote first, and the 10% comes off that.",
+  "You get a quote first, and the discount comes off that.",
   "The code is good for 60 days. Emailing it to me by then is enough.",
   "One coupon per client, not combined with other discounts.",
   "One code is worth one discount, for whoever sent it first.",
@@ -400,6 +400,10 @@ const en: Dictionary = {
     count: "You found {n} of 3",
     pick: "Rather choose than draw?",
     open: "The hut is open!",
+    sealed: "You found all the signs. What waits under the grey layer?",
+    scratch: "Feel like scratching?",
+    reveal: "Reveal without scratching?",
+    coverAgain: "Cover it and scratch again?",
     gift: "You found all the signs. You get 10% off working with me.",
     waiting: "The witch is writing your code",
     failed: "The code got stuck in the chimney. Your signs are safe.",
@@ -584,7 +588,7 @@ const en: Dictionary = {
         // Shows while the secret signs are on.
         coupon: true,
         title: "Found a coupon in the hut?",
-        items: couponTerms.map((text) => ({ text, missing: false }))
+        items: ["The coupon is worth 10% off.", ...couponTerms].map((text) => ({ text, missing: false }))
       },
       {
         title: "Links to other sites",

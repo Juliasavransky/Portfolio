@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Hut from './Hut';
+import ScratchCard from './ScratchCard';
 import styles from './SecretSigns.module.css';
 import SignPicture, { type SignName } from './SignPicture';
 import type { Coupon } from '@/lib/coupon';
@@ -9,7 +10,7 @@ import { EMAIL } from '@/lib/site';
 import { stored } from '@/lib/stored';
 
 /** The visitor keeps one code, also after coming back. */
-const myCoupon = stored<Coupon | null>('ww-coupon', null);
+const myCoupon = stored<(Coupon & { scratched?: boolean }) | null>('ww-coupon', null);
 
 const CHOICES: SignName[] = ['moon', 'star', 'wave', 'bolt', 'heart', 'spiral'];
 const isSign = (name: SignName): name is Sign => (SIGNS as readonly string[]).includes(name);
@@ -98,6 +99,7 @@ function Gift() {
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
   const asking = useRef(false);
+  const card = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (failed || asking.current || myCoupon.get()) return;
@@ -128,6 +130,13 @@ function Gift() {
     );
   }
 
+  const { scratched = false } = coupon;
+  const isTest = coupon.code.startsWith('TEST');
+  const cover = (scratched: boolean) => {
+    setCopied(false);
+    myCoupon.set({ ...coupon, scratched });
+  };
+
   const until = new Date(`${coupon.until}T12:00:00Z`).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB', {
     day: 'numeric',
     month: 'long',
@@ -139,41 +148,71 @@ function Gift() {
   )}`;
   return (
     <div className={styles.gift}>
-      <p className='lead'>{t.gift}</p>
-      <div className={styles.coupon}>
-        <p>
-          {t.code}
-          <strong dir='ltr'>{coupon.code}</strong>
-          {t.until.replace('{date}', until)}
-        </p>
-        <span aria-hidden='true'>10%</span>
+      <p className='lead'>{scratched ? t.gift : t.sealed}</p>
+      <div ref={card} tabIndex={-1} className={styles.ticket}>
+        <ScratchCard label={t.scratch} covered={!scratched} onReveal={() => cover(true)}>
+          <div className={styles.coupon}>
+            <p>
+              {t.code}
+              <strong dir='ltr'>{coupon.code}</strong>
+              {t.until.replace('{date}', until)}
+            </p>
+            <span>10%</span>
+          </div>
+        </ScratchCard>
       </div>
-      {coupon.code.startsWith('TEST') && <p className={styles.test}>{t.test}</p>}
-      <p className={styles.actions}>
-        <a href={mail} className='button'>
-          {t.mail}
-        </a>
-        <button
-          type='button'
-          className={styles.copy}
-          onClick={() =>
-            navigator.clipboard.writeText(coupon.code).then(
-              () => setCopied(true),
-              () => setCopied(false),
-            )
-          }
-        >
-          {copied ? t.copied : t.copy}
-        </button>
-      </p>
+      {!scratched && (
+        <p className={styles.actions}>
+          <button
+            type='button'
+            className={styles.copy}
+            onClick={() => {
+              cover(true);
+              // This button is gone now, so the focus moves to what it showed.
+              card.current?.focus({ preventScroll: true });
+            }}
+          >
+            {t.reveal}
+          </button>
+        </p>
+      )}
+      {scratched && (
+        <>
+          {isTest && (
+            <p className={styles.test}>
+              {t.test}{' '}
+              <button type='button' onClick={() => cover(false)}>
+                {t.coverAgain}
+              </button>
+            </p>
+          )}
+          <p className={styles.actions}>
+            <a href={mail} className='button'>
+              {t.mail}
+            </a>
+            <button
+              type='button'
+              className={styles.copy}
+              onClick={() =>
+                navigator.clipboard.writeText(coupon.code).then(
+                  () => setCopied(true),
+                  () => setCopied(false),
+                )
+              }
+            >
+              {copied ? t.copied : t.copy}
+            </button>
+          </p>
+          <p>
+            {t.address}{' '}
+            <a href={`mailto:${EMAIL}`} dir='ltr'>
+              {EMAIL}
+            </a>
+          </p>
+        </>
+      )}
       <p role='status' className='srOnly'>
-        {copied && t.copied}
-      </p>
-      <p>
-        {t.address}{' '}
-        <a href={`mailto:${EMAIL}`} dir='ltr'>
-          {EMAIL}
-        </a>
+        {scratched && (copied ? t.copied : `${t.code}: ${coupon.code}`)}
       </p>
       <h3>{t.termsTitle}</h3>
       <ul className='list'>
