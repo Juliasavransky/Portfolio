@@ -28,7 +28,7 @@ This branch is a rebuild from scratch, started 2026-12-24. `main` is the old sit
 - Opening effect: `components/Hero.tsx`, a lens that shows the code behind the page. Every motion respects `prefers-reduced-motion`.
 - Testimonials: `data/testimonials.ts`, real client words only, shortened but never reworded. Home shows the WhatsApp screenshots in phones (`PhoneTestimonials`), About shows them as text (`Testimonials`, which can move). This repository is public: add a client only after they agree to publication.
 - FAQ answers with `missing: true` wait for facts from Julia and are also hidden in production (`lib/drafts.ts`).
-- Projects: `data/projects.ts`. Each has a category. Julia chose the filter's categories.
+- Projects: `data/projects.ts`. Each has one or more categories, chosen by Julia, like the filter itself.
 - Home shows three projects (`components/Work.tsx`), and the booklet stays out of it until the municipality approves. The panels stack while scrolling (`position: sticky`), and a covered panel scrolls back into sight on keyboard focus. The projects page hangs them as polaroids on a string (`components/PolaroidLine.tsx`): Julia asked for the format of "Hanging Polaroid Image Carousel" by Kedhareswer Naidu on 21st.dev. It does not play by itself.
 - About page: Julia's skills (`components/Toolbox.tsx`) fall into a pile that can be thrown around (`lib/toolPile.ts`, `matter-js`, loaded only when the box is on the screen). Tags turn upright to stay readable. Julia asked for the format of "Physics Tags" by ReactHive on 21st.dev.
 - The photo there (`components/CodePortrait.tsx`): a lens follows the cursor and shows Julia drawn in code. The drawing is made from the photo, so after replacing `myProfile.jpg` run `node scripts/code-portrait.mjs`.

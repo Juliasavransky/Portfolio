@@ -12,7 +12,7 @@ export const getStaticProps = langProps;
 export default function Projects() {
   const { projects: t } = useT();
   const [filter, setFilter] = useState<Category | 'all'>('all');
-  const shown = projects.filter(({ category }) => filter === 'all' || category === filter);
+  const shown = projects.filter(({ categories }) => filter === 'all' || categories.includes(filter));
 
   return (
     <>

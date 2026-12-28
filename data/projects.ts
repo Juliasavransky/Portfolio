@@ -5,7 +5,8 @@ type Localized = Record<Lang, string>;
 export const CATEGORIES = ['site', 'shop', 'app'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export type Project = {
-  category: Category;
+  /** A project can be in more than one. */
+  categories: Category[];
   url: string;
   img: string;
   /** What the picture shows, for screen readers and Google Images. The project's name stands next to it. */
@@ -17,7 +18,7 @@ export type Project = {
 // In the order that Julia chose.
 export const projects: Project[] = [
   {
-    category: "site",
+    categories: ['site'],
     url: "https://www.parentwithkeren.com/",
     img: "/images/kerenSite.jpg",
     alt: {
@@ -34,7 +35,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "site",
+    categories: ['site'],
     url: "https://inclusive-voices.vercel.app/",
     img: "/images/inclusiveVoices.jpg",
     alt: {
@@ -51,7 +52,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "app",
+    categories: ['app', 'site'],
     url: "https://flipbook-bat-yam-nzaz.vercel.app/",
     img: "/images/batYamBooklet.jpg",
     alt: {
@@ -68,7 +69,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "shop",
+    categories: ['shop'],
     url: "https://havaya-gems.com",
     img: "/images/havayaGems.jpg",
     alt: {
@@ -85,7 +86,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "site",
+    categories: ['site'],
     url: "https://mate-workshop.vercel.app/",
     img: "/images/matiMorWorkshop.jpg",
     alt: {
@@ -102,7 +103,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "site",
+    categories: ['site'],
     url: "https://grace-couture.vercel.app/",
     img: "/images/graceCouture.jpg",
     alt: {
@@ -119,7 +120,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "app",
+    categories: ['app'],
     url: "https://juliasavransky.github.io/Pokemon-cards-memory-game/",
     img: "/images/pokemonGame.jpg",
     alt: {
@@ -136,7 +137,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "site",
+    categories: ['site'],
     url: "https://mati-mor-event.vercel.app/",
     img: "/images/matiMorEvent.jpg",
     alt: {
@@ -153,7 +154,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "app",
+    categories: ['app'],
     url: "https://juliasavransky.github.io/weatherApp/",
     img: "/images/wether2.jpg",
     alt: {
@@ -170,7 +171,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "app",
+    categories: ['app'],
     url: "https://juliasavransky.github.io/Simon-Says---Memory-game/",
     img: "/images/simon2.jpg",
     alt: {
@@ -187,7 +188,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "app",
+    categories: ['app', 'shop'],
     url: "https://github.com/Juliasavransky/Tim",
     img: "/images/tim2.jpg",
     alt: {
@@ -204,7 +205,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "app",
+    categories: ['app'],
     url: "https://juliasavransky.github.io/star-wars-films/",
     img: "/images/star-wars.jpg",
     alt: {
@@ -221,7 +222,7 @@ export const projects: Project[] = [
     }
   },
   {
-    category: "app",
+    categories: ['app', 'shop'],
     url: "https://juliasavransky.github.io/FNP/#/",
     img: "/images/pass-on.jpg",
     alt: {
