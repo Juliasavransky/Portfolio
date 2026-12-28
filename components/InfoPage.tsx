@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Seo from './Seo';
 import { useLang, useT } from '@/lib/i18n';
+import { SIGNS_ON } from '@/lib/signs';
 import { BOOKING_URL, EMAIL, PHONE } from '@/lib/site';
 
 type Props = { page: 'accessibility' | 'privacy' | 'terms'; drafts: boolean };
@@ -11,7 +12,7 @@ export default function InfoPage({ page, drafts }: Props) {
   const { [page]: t, common } = useT();
   // A section whose lines are all drafts disappears with them.
   const sections = t.sections
-    .filter((section) => BOOKING_URL || !('booking' in section))
+    .filter((section) => (BOOKING_URL || !('booking' in section)) && (SIGNS_ON || !('coupon' in section)))
     .map(({ title, items }) => ({ title, items: items.filter((item) => drafts || !item.missing) }))
     .filter(({ items }) => items.length > 0);
 

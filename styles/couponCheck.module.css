@@ -1,0 +1,30 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+.form label {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+.form input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  color: inherit;
+  font: inherit;
+}
+.answer {
+  min-height: 2em;
+  margin-block-start: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.answer[data-good='true'] {
+  color: var(--yellow);
+}

@@ -1,0 +1,23 @@
+/* The paper has to show without scrolling, so the opening is shorter here. */
+.play {
+  padding-block-start: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+.play h1 {
+  margin-block-end: 0.75rem;
+  font-size: clamp(min(2.25rem, 11vw), 4.5vw, 4rem);
+}
+.play h1 :global(.topic) {
+  margin-block-end: 0.25rem;
+}
+.play :global(.lead) {
+  margin-block-end: 1.25rem;
+}
+.end {
+  margin-block-start: clamp(4rem, 8vw, 7rem);
+}
+.end h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(min(2.25rem, 10vw), 4vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}

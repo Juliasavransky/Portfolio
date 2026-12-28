@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import BookingCalendar from '@/components/BookingCalendar';
 import Faq from '@/components/Faq';
+import HiddenSign from '@/components/HiddenSign';
 import ProcessPicture from '@/components/ProcessPicture';
 import Seo from '@/components/Seo';
 import SketchToSite from '@/components/SketchToSite';
@@ -53,6 +54,7 @@ export default function Process({ drafts }: DraftProps) {
             ))}
           </ul>
         )}
+        <HiddenSign sign='bolt' />
         <div className={styles.columns}>
           <ol ref={list} className={styles.steps}>
             {t.steps.map((step, i) => (

@@ -5,7 +5,7 @@ import he from '@/i18n/he';
 
 export type Lang = 'he' | 'en';
 /** The pages of the main menu. */
-export const PAGES = ['home', 'about', 'process', 'projects', 'contact'] as const;
+export const PAGES = ['home', 'about', 'process', 'projects', 'play', 'contact'] as const;
 export type PageName = (typeof PAGES)[number] | 'accessibility' | 'privacy' | 'terms';
 
 const dictionaries = { he, en };
