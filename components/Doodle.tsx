@@ -1,7 +1,5 @@
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import styles from './Doodle.module.css';
-import { goToHut, SignSlots } from './SecretSigns';
-import SignPicture from './SignPicture';
 import { hasOption } from '@/lib/a11y';
 import {
   BRUSHES,
@@ -21,11 +19,13 @@ import {
   unitOf,
 } from '@/lib/doodle';
 import { useT } from '@/lib/i18n';
-import { findSign, foundSigns, readSign, type Sign, SIGNS, SIGNS_ON } from '@/lib/signs';
 import { STICKERS, type StickerKind, stickerUrl } from '@/lib/stickers';
 
 /** x and y from the middle of the paper, in units of its shorter side, like the points of a stroke. */
 type Sticker = Point & { id: number; kind: StickerKind; size: number; turn: number };
+/** On a phone each group of tools is folded behind a button. */
+const DRAWERS = ['brush', 'mirror', 'colors', 'stickers'] as const;
+type Drawer = (typeof DRAWERS)[number];
 type Picture = { strokes: Stroke[]; stickers: Sticker[] };
 
 const EMPTY: Picture = { strokes: [], stickers: [] };
@@ -34,7 +34,6 @@ const SHOWN_INKS = ['yellow', 'white', 'purple', 'black'] as const satisfies rea
 const CONJURE_MS = 2600;
 const KEY_STEP = 0.03;
 const SAVED_WIDTH = 2000;
-const FOUND_MS = 2400;
 
 const isCalm = () => hasOption('still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** A random number around zero. */
@@ -42,9 +41,9 @@ const around = (spread: number) => (Math.random() - 0.5) * spread;
 const newSeed = () => Math.floor(Math.random() * 1e9);
 const clamp = (n: number, max: number) => Math.max(-max, Math.min(max, n));
 
-/** A page for doodling: brushes that repeat around the middle, stickers, and a view of the picture as code. */
+/** The drawing board behind the pencil key of the home page: brushes that repeat around the middle, stickers, and a view of the picture as code. */
 export default function Doodle() {
-  const { play: t, signs } = useT();
+  const { play: t } = useT();
   const [picture, setPicture] = useState<Picture>(EMPTY);
   const [past, setPast] = useState<Picture[]>([]);
   const [brush, setBrush] = useState<Brush>('ink');
@@ -54,9 +53,9 @@ export default function Doodle() {
   const [selected, setSelected] = useState<number | null>(null);
   const [asCode, setAsCode] = useState(false);
   const [touched, setTouched] = useState(false);
+  /** The one group of tools that is open on a phone. On a wide screen all of them are always there. */
+  const [drawer, setDrawer] = useState<Drawer | null>(null);
   const [message, setMessage] = useState('');
-  /** A secret sign that was just drawn. */
-  const [found, setFound] = useState<Sign | null>(null);
   /** Changes with the size of the paper, so the page of code is written again. */
   const [fitted, setFitted] = useState('');
 
@@ -97,6 +96,8 @@ export default function Doodle() {
   useEffect(() => {
     const el = canvas.current!;
     const fit = () => {
+      // Hidden, as on the home page after going back to the keyboard. The picture waits as it is.
+      if (!el.clientWidth) return;
       const scale = Math.min(devicePixelRatio, 2);
       const width = Math.round(el.clientWidth * scale);
       const height = Math.round(el.clientHeight * scale);
@@ -144,15 +145,6 @@ export default function Doodle() {
     };
   }, [asCode, paper, picture, fitted]);
 
-  useEffect(() => {
-    if (!found) return;
-    const timer = setTimeout(() => {
-      setFound(null);
-      if (foundSigns.get().length === SIGNS.length) goToHut();
-    }, FOUND_MS);
-    return () => clearTimeout(timer);
-  }, [found]);
-
   const showBroom = (point: Point | null) => {
     const el = broom.current!;
     el.hidden = !point;
@@ -171,6 +163,7 @@ export default function Doodle() {
     live.current = { stroke, pointer, pen: newPen(stroke) };
     setTouched(true);
     setSelected(null);
+    setDrawer(null);
     go(point);
   };
   const go = (point: Point) => {
@@ -187,10 +180,6 @@ export default function Doodle() {
     const strokes = [...picture.strokes, stroke];
     drawn.current = strokes;
     change({ ...picture, strokes });
-    const sign = SIGNS_ON && stroke.brush !== 'eraser' ? readSign(stroke.points) : null;
-    if (!sign || !findSign(sign)) return;
-    setFound(sign);
-    setMessage(signs.found.replace('{name}', signs.names[sign]).replace('{n}', String(foundSigns.get().length)));
   };
 
   const pointOf = (event: { clientX: number; clientY: number }): Point => {
@@ -355,6 +344,7 @@ export default function Doodle() {
     let to: Point | null = null;
     el.setPointerCapture(event.pointerId);
     setSelected(item.id);
+    setDrawer(null);
     const { width, height } = size();
     const move = (next: globalThis.PointerEvent) => {
       if (next.pointerId !== event.pointerId) return;
@@ -381,6 +371,26 @@ export default function Doodle() {
     // A line in the colour of the paper would not be seen.
     if (ink === next) setInk(next === 'yellow' || next === 'white' ? 'purple' : 'yellow');
   };
+
+  /** What each folded group is set to now. */
+  const present: Record<Drawer, { name: string; picture: ReactNode }> = {
+    brush: { name: t.brushes[brush], picture: <Sample brush={brush} on={drawer === 'brush'} /> },
+    mirror: { name: t.mirrors[mirror], picture: <Sample brush='ink' mirror={mirror} on={drawer === 'mirror'} /> },
+    colors: {
+      name: `${t.ink} ${t.colors[ink]}, ${t.background} ${t.colors[paper]}`,
+      picture: (
+        <span className={styles.chip} style={{ background: INKS[paper] }}>
+          <span style={{ background: INKS[ink] }} />
+        </span>
+      ),
+    },
+    stickers: {
+      name: '',
+      // eslint-disable-next-line @next/next/no-img-element
+      picture: <img src={stickerUrl(picture.stickers.at(-1)?.kind ?? STICKERS[0])} alt='' draggable={false} />,
+    },
+  };
+  const panel = (name: Drawer) => ({ id: `play-${name}-tools`, className: styles.panel, 'data-open': drawer === name });
 
   const save = async () => {
     finishConjuring.current?.();
@@ -422,71 +432,150 @@ export default function Doodle() {
 
   return (
     <div className={styles.desk}>
-      <div className={styles.work}>
-        <div ref={stage} className={styles.stage} data-paper={paper} data-code={asCode}>
-          <canvas
-            ref={canvas}
-            className={styles.paper}
-            tabIndex={asCode ? -1 : 0}
-            role='application'
-            aria-label={t.paper}
-            aria-describedby='play-keys'
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
-            onKeyDown={onPaperKey}
-            onBlur={() => {
-              if (live.current?.pointer === null) end();
-              if (!finishConjuring.current) showBroom(null);
-            }}
-          />
-          {!touched && (
-            <p className={styles.hint} aria-hidden='true'>
-              {t.hint}
-            </p>
-          )}
-          <div ref={stuck} className={styles.stuck} inert={asCode}>
-            {picture.stickers.map((item) => (
-              <div
-                key={item.id}
-                className={styles.sticker}
-                style={{ '--at-x': item.x, '--at-y': item.y, '--size': item.size } as React.CSSProperties}
-                data-selected={item.id === selected}
-                data-low={item.y < 0}
+      <div ref={stage} className={styles.stage} data-paper={paper} data-code={asCode}>
+        <canvas
+          ref={canvas}
+          className={styles.paper}
+          tabIndex={asCode ? -1 : 0}
+          role='application'
+          aria-label={t.paper}
+          aria-describedby='play-keys'
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          onKeyDown={onPaperKey}
+          onBlur={() => {
+            if (live.current?.pointer === null) end();
+            if (!finishConjuring.current) showBroom(null);
+          }}
+        />
+        {!touched && (
+          <p className={styles.hint} aria-hidden='true'>
+            {t.hint}
+          </p>
+        )}
+        <div ref={stuck} className={styles.stuck} inert={asCode}>
+          {picture.stickers.map((item) => (
+            <div
+              key={item.id}
+              className={styles.sticker}
+              style={{ '--at-x': item.x, '--at-y': item.y, '--size': item.size } as React.CSSProperties}
+              data-selected={item.id === selected}
+              data-low={item.y < 0}
+            >
+              <button
+                type='button'
+                aria-label={t.kinds[item.kind]}
+                onPointerDown={(event) => dragSticker(event, item)}
+                onFocus={() => setSelected(item.id)}
+                onKeyDown={(event) => onStickerKey(event, item)}
               >
-                <button
-                  type='button'
-                  aria-label={t.kinds[item.kind]}
-                  onPointerDown={(event) => dragSticker(event, item)}
-                  onFocus={() => setSelected(item.id)}
-                  onKeyDown={(event) => onStickerKey(event, item)}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={stickerUrl(item.kind)} alt='' draggable={false} style={{ rotate: `${item.turn}deg` }} />
-                </button>
-                {item.id === selected && (
-                  <div className={styles.handles}>
-                    <Handle label={t.bigger} onClick={() => resize(item, 1.25)} path='M5 12h14M12 5v14' />
-                    <Handle label={t.smaller} onClick={() => resize(item, 0.8)} path='M5 12h14' />
-                    <Handle label={t.turn} onClick={() => turn(item)} path='M18.5 8A7.5 7.5 0 1 0 19.5 13M19 3v5.5h-5.5' />
-                    <Handle label={t.remove} onClick={() => remove(item)} path='M6 6l12 12M18 6L6 18' />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={broom} className={styles.broom} src='/images/broom.svg' alt='' width={40} height={101} hidden />
-          {SIGNS_ON && <SignSlots className={styles.slots} />}
-          {found && (
-            <p className={styles.found} aria-hidden='true'>
-              <SignPicture sign={found} />
-              {signs.cheer}
-            </p>
-          )}
-          <canvas ref={code} className={styles.code} role='img' aria-label={t.codeView} hidden={!asCode} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={stickerUrl(item.kind)} alt='' draggable={false} style={{ rotate: `${item.turn}deg` }} />
+              </button>
+              {item.id === selected && (
+                <div className={styles.handles}>
+                  <Handle label={t.bigger} onClick={() => resize(item, 1.25)} path='M5 12h14M12 5v14' />
+                  <Handle label={t.smaller} onClick={() => resize(item, 0.8)} path='M5 12h14' />
+                  <Handle label={t.turn} onClick={() => turn(item)} path='M18.5 8A7.5 7.5 0 1 0 19.5 13M19 3v5.5h-5.5' />
+                  <Handle label={t.remove} onClick={() => remove(item)} path='M6 6l12 12M18 6L6 18' />
+                </div>
+              )}
+            </div>
+          ))}
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img ref={broom} className={styles.broom} src='/images/broom.svg' alt='' width={40} height={101} hidden />
+        <canvas ref={code} className={styles.code} role='img' aria-label={t.codeView} hidden={!asCode} />
+      </div>
+      <div
+        className={styles.tools}
+        inert={asCode}
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape' || !drawer) return;
+          event.currentTarget.querySelector<HTMLElement>(`[aria-controls='play-${drawer}-tools']`)?.focus();
+          setDrawer(null);
+        }}
+      >
+        <div className={styles.drawers}>
+          {DRAWERS.map((name) => (
+            <button
+              key={name}
+              type='button'
+              aria-expanded={drawer === name}
+              aria-controls={`play-${name}-tools`}
+              onClick={() => setDrawer(drawer === name ? null : name)}
+            >
+              {present[name].picture}
+              <span>{t.drawers[name]}</span>
+              {present[name].name && <span className='srOnly'>: {present[name].name}</span>}
+            </button>
+          ))}
+        </div>
+        <div {...panel('brush')}>
+          <Group label={t.brush} name='brushes'>
+            {BRUSHES.map((item) => (
+              <button key={item} type='button' aria-pressed={brush === item} onClick={() => setBrush(item)}>
+                <Sample brush={item} on={brush === item} />
+                {t.brushes[item]}
+              </button>
+            ))}
+          </Group>
+        </div>
+        <div {...panel('mirror')}>
+          <Group label={t.mirror} name='mirrors'>
+            {MIRRORS.map((item) => (
+              <button key={item} type='button' aria-pressed={mirror === item} onClick={() => setMirror(item)}>
+                <Sample brush='ink' mirror={item} on={mirror === item} />
+                {t.mirrors[item]}
+              </button>
+            ))}
+          </Group>
+        </div>
+        <div {...panel('colors')}>
+          <div className={styles.pair}>
+            <Group label={t.ink} name='dots'>
+              {SHOWN_INKS.map((item) => (
+                <button
+                  key={item}
+                  type='button'
+                  aria-label={t.colors[item]}
+                  aria-pressed={ink === item}
+                  style={{ background: INKS[item] }}
+                  onClick={() => {
+                    setInk(item);
+                    if (brush === 'eraser') setBrush('ink');
+                  }}
+                />
+              ))}
+            </Group>
+            <Group label={t.background} name='sheets'>
+              {PAPERS.map((item) => (
+                <button
+                  key={item}
+                  type='button'
+                  aria-label={t.colors[item]}
+                  aria-pressed={paper === item}
+                  style={{ background: INKS[item] }}
+                  onClick={() => pickPaper(item)}
+                />
+              ))}
+            </Group>
+          </div>
+        </div>
+        <div {...panel('stickers')}>
+          <Group label={t.stickers} name='sheet'>
+            {STICKERS.map((kind) => (
+              <button key={kind} type='button' aria-label={t.kinds[kind]} onClick={() => addSticker(kind)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={stickerUrl(kind)} alt='' draggable={false} />
+              </button>
+            ))}
+          </Group>
+        </div>
+      </div>
+      <div className={styles.rest}>
         <div className={styles.actions}>
           <button type='button' className='button' onClick={letBroomDraw}>
             {t.conjure}
@@ -521,61 +610,6 @@ export default function Doodle() {
         <p role='status' className='srOnly'>
           {message}
         </p>
-      </div>
-      <div className={styles.tools} inert={asCode}>
-        <Group label={t.brush} name='brushes'>
-          {BRUSHES.map((item) => (
-            <button key={item} type='button' aria-pressed={brush === item} onClick={() => setBrush(item)}>
-              <Sample brush={item} on={brush === item} />
-              {t.brushes[item]}
-            </button>
-          ))}
-        </Group>
-        <Group label={t.mirror} name='mirrors'>
-          {MIRRORS.map((item) => (
-            <button key={item} type='button' aria-pressed={mirror === item} onClick={() => setMirror(item)}>
-              <Sample brush='ink' mirror={item} on={mirror === item} />
-              {t.mirrors[item]}
-            </button>
-          ))}
-        </Group>
-        <div className={styles.pair}>
-          <Group label={t.ink} name='dots'>
-            {SHOWN_INKS.map((item) => (
-              <button
-                key={item}
-                type='button'
-                aria-label={t.colors[item]}
-                aria-pressed={ink === item}
-                style={{ background: INKS[item] }}
-                onClick={() => {
-                  setInk(item);
-                  if (brush === 'eraser') setBrush('ink');
-                }}
-              />
-            ))}
-          </Group>
-          <Group label={t.background} name='sheets'>
-            {PAPERS.map((item) => (
-              <button
-                key={item}
-                type='button'
-                aria-label={t.colors[item]}
-                aria-pressed={paper === item}
-                style={{ background: INKS[item] }}
-                onClick={() => pickPaper(item)}
-              />
-            ))}
-          </Group>
-        </div>
-        <Group label={t.stickers} name='sheet'>
-          {STICKERS.map((kind) => (
-            <button key={kind} type='button' aria-label={t.kinds[kind]} onClick={() => addSticker(kind)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={stickerUrl(kind)} alt='' draggable={false} />
-            </button>
-          ))}
-        </Group>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Closing from '@/components/Closing';
-import HiddenSign from '@/components/HiddenSign';
+import HiddenCrystal from '@/components/HiddenCrystal';
 import PolaroidLine from '@/components/PolaroidLine';
 import Seo from '@/components/Seo';
 import { CATEGORIES, type Category, projects } from '@/data/projects';
@@ -36,7 +36,7 @@ export default function Projects() {
         </p>
         {/* The key hangs a new string when the filter changes. */}
         <PolaroidLine key={filter} projects={shown} />
-        <HiddenSign sign='spiral' />
+        <HiddenCrystal name='spiral' />
       </div>
       <Closing />
     </>

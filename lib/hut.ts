@@ -24,8 +24,6 @@ const STEPS = {
   open: [4.7, 5.2],
 } as const;
 export const HUT_SECONDS = 5.3;
-/** The hut stands with its back to us here. A full circle passes through this moment. */
-export const HUT_BACK = STEPS.turn[0];
 
 const W = 0.78;
 const D = 0.72;

@@ -1,23 +1,235 @@
-.picture {
-  display: block;
+.figure {
+  /* Narrower than the page, so the phone can stand out of the frame. */
+  width: min(88%, 19rem);
+  margin-inline: auto;
+}
+/* `--sketch-x` is registered in SketchToSite.module.css. */
+.frame {
+  --sketch-x: 55%;
+  position: relative;
+  border: 6px solid var(--yellow);
+  border-radius: var(--radius);
+  transition: --sketch-x 600ms var(--ease-in-out);
+}
+/* The picture shows a site with its own colours, so the light mode leaves it as it is. */
+html[data-a11y~='light'] .frame {
+  --bg: #1d1d1d;
+  --white: #fff;
+  --yellow: #ffcc00;
+  --purple: #4b116f;
+}
+html[lang='en'] .frame {
+  --sketch-x: 45%;
+}
+.frame[data-dragging] {
+  transition: none;
+}
+/* The last sweep: the finished site is all that is left. */
+.frame[data-live] {
+  --sketch-x: 0%;
+  transition-duration: 1200ms;
+}
+html[lang='en'] .frame[data-live] {
+  --sketch-x: 100%;
+}
+.frame > img:first-child,
+.growing img {
   width: 100%;
   height: auto;
 }
-.part {
+
+/* Paper with a faint grid, and on it all the layers so far. */
+.growing {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(123 123 125 / 0.16) 1px, transparent 1px) 0 0 / 100% 1.5rem,
+    linear-gradient(90deg, rgb(123 123 125 / 0.16) 1px, transparent 1px) 0 0 / 1.5rem 100%,
+    var(--white);
+  clip-path: inset(0 calc(100% - var(--sketch-x)) 0 0);
+}
+html[lang='en'] .growing {
+  clip-path: inset(0 0 0 var(--sketch-x));
+}
+.growing img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1100ms 200ms var(--ease-in-out);
+}
+.growing img[data-shown='true'] {
+  clip-path: inset(0);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 6;
+  transition: stroke 600ms 400ms;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+/* From the third step on, the site is dark, and the lines turn white. */
+.frame[data-dark] .lines {
+  stroke: var(--white);
+  filter: drop-shadow(0 0 1.5px var(--bg));
+}
+.lines g {
   opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 350ms,
-    transform 450ms var(--ease-out);
+  transition: opacity 300ms;
 }
-.part[data-shown='true'] {
+.lines g[data-shown='true'] {
   opacity: 1;
-  transform: none;
 }
-.box {
-  fill-opacity: 0;
-  transition: fill-opacity 500ms;
+.lines path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
-.box[data-drawn='true'] {
-  fill-opacity: 1;
+.lines g[data-shown='true'] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 700ms calc(var(--turn) * 110ms) var(--ease-in-out);
+}
+.vessels {
+  stroke: var(--yellow);
+  stroke-width: 15;
+}
+.heart {
+  stroke-width: 8;
+}
+.wow path,
+.alive path {
+  stroke-width: 7;
+}
+.wow path,
+.alive path:last-child {
+  fill: var(--yellow);
+}
+.beat path {
+  stroke: var(--yellow);
+  stroke-width: 12;
+  filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg));
+}
+.lines .beat[data-shown='true'] path {
+  transition-duration: 2200ms;
+}
+
+.click {
+  position: absolute;
+  top: 93%;
+  left: 30%;
+  width: 13%;
+  overflow: visible;
+  fill: var(--yellow);
+  stroke: var(--purple);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+}
+html[lang='en'] .click {
+  left: 62%;
+}
+.click[data-shown='true'] {
+  opacity: 1;
+  animation: press 700ms 900ms 3 var(--ease-in-out);
+}
+@keyframes press {
+  50% {
+    transform: scale(0.78);
+  }
+}
+.phone {
+  position: absolute;
+  bottom: -5%;
+  left: -3%;
+  width: 27%;
+  height: auto;
+  border: 4px solid var(--purple);
+  outline: 3px solid var(--yellow);
+  border-radius: 0.75rem;
+  rotate: -5deg;
+  opacity: 0;
+  translate: 0 20%;
+  transition:
+    opacity 300ms 300ms,
+    translate 600ms 300ms var(--ease-out);
+  pointer-events: none;
+}
+html[lang='en'] .phone {
+  left: auto;
+  right: -3%;
+  rotate: 5deg;
+}
+.phone[data-shown='true'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.broom {
+  position: absolute;
+  /* Low, so the headline stays clear. */
+  top: 60%;
+  left: clamp(0.75rem, var(--sketch-x), 100% - 0.75rem);
+  width: max(15%, 44px);
+  aspect-ratio: 215 / 543;
+  translate: -50% 0;
+  rotate: 14deg;
+  transform-origin: 50% 0;
+  filter: drop-shadow(2px 0 var(--bg)) drop-shadow(-2px 0 var(--bg)) drop-shadow(0 2px var(--bg)) drop-shadow(0 -2px var(--bg));
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  transition: opacity 300ms;
+}
+.broom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  mask: url('/images/broom.svg') center / contain no-repeat;
+}
+.frame[data-live] .broom {
+  opacity: 0;
+  transition-delay: 1100ms;
+  pointer-events: none;
+}
+.slider:focus-visible + .broom {
+  outline: 3px solid var(--yellow);
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .frame * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* What the site is made of so far, with the new layer in yellow. */
+.body {
+  min-height: 2.4em;
+  margin: 1.75rem -6% 0;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  .figure {
+    width: min(100%, 29rem, 54svh);
+    min-width: min(100%, 17rem);
+  }
+}
+.body b[data-new] {
+  color: var(--yellow);
 }

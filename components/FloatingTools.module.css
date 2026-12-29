@@ -5,6 +5,8 @@
   inset-block-end: max(1rem, env(safe-area-inset-bottom));
   display: grid;
   gap: 0.6rem;
+  /* The empty space around the buttons does not block the page. */
+  pointer-events: none;
 }
 .first,
 [data-other-side='true'] .second {
@@ -44,6 +46,7 @@
 }
 .slot {
   position: relative;
+  pointer-events: auto;
   display: grid;
   place-items: center;
   width: 52px;
@@ -86,6 +89,37 @@
 }
 .slot[data-small='true']:is(:hover, :focus-within, [data-held='true'], [data-dragging='true']) .tool {
   opacity: 1;
+}
+/* On a phone they step aside while the keyboard of the home page is under them, so its keys can be pressed.
+   A button that the visitor placed or shrank stays as it was left. */
+@media (max-width: 899px) {
+  :global(body:has([data-under-tools])) .slot:not([data-placed='true'], [data-small='true'], :focus-within, [data-held='true']) {
+    /* Only the button itself catches a finger, and not the empty space around it. */
+    pointer-events: none;
+
+    .tool {
+      transform: translateX(var(--aside)) scale(0.65);
+      pointer-events: auto;
+    }
+  }
+}
+.first {
+  --aside: 20px;
+}
+.second {
+  --aside: -20px;
+}
+[dir='rtl'] .first,
+[data-other-side='true'] .first {
+  --aside: -20px;
+}
+[dir='rtl'] .second,
+[data-other-side='true'] .second,
+[dir='rtl'] [data-other-side='true'] .first {
+  --aside: 20px;
+}
+[dir='rtl'] [data-other-side='true'] .second {
+  --aside: -20px;
 }
 .resize {
   position: absolute;

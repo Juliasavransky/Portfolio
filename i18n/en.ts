@@ -4,10 +4,9 @@ import type { Dictionary } from './he';
 const couponTerms = [
   "The discount is on my design and development, for one new project.",
   "It doesn't cover domains, hosting or services from others.",
-  "You get a quote first, and the discount comes off that.",
-  "The code is good for 60 days. Emailing it to me by then is enough.",
+  "The discount comes off the offer you get at the end of the discovery process.",
+  "The code is good for 60 days. Running late? You can still write to me.",
   "One coupon per client, not combined with other discounts.",
-  "One code is worth one discount, for whoever sent it first.",
 ];
 
 const en: Dictionary = {
@@ -32,10 +31,6 @@ const en: Dictionary = {
       title: "Contact and Discovery Call for a New Website | Web Witch",
       description: "Want a website that actually feels like you? Write to me in the form or on WhatsApp, or book a short discovery call."
     },
-    play: {
-      title: "The Play Page: Draw with a Magic Broom | Web Witch",
-      description: "Every line opens like a flower, there are stickers, and your drawing can turn into code. No drawing skills needed."
-    },
     accessibility: {
       title: "Accessibility Statement | Web Witch",
       description: "What I did to make this site comfortable for everyone, and how to reach me if something doesn't work."
@@ -47,6 +42,14 @@ const en: Dictionary = {
     terms: {
       title: "Terms of Use | Web Witch",
       description: "The short rules of this site: what is allowed, what belongs to whom and which law applies."
+    },
+    faq: {
+      title: "Questions and Answers About Building a Website | Web Witch",
+      description: "What it costs, how long it takes, who owns the site and what happens after launch. My answers to the questions I get most."
+    },
+    sitemap: {
+      title: "Site Map | Web Witch",
+      description: "All the pages of Web Witch in one place, with a few words about each."
     }
   },
   nav: {
@@ -59,7 +62,6 @@ const en: Dictionary = {
     about: "About",
     process: "How it works",
     projects: "Projects",
-    play: "Feel like doodling?",
     contact: "Contact"
   },
   common: {
@@ -118,9 +120,11 @@ const en: Dictionary = {
     site: "Where to now?",
     talk: "Feel like talking?",
     info: "Out in the open",
+    faq: "Questions and answers",
     accessibility: "Accessibility statement",
     privacy: "Privacy policy",
     terms: "Terms of use",
+    sitemap: "Site map",
     consent: "Change my answer about measuring"
   },
   consent: {
@@ -138,12 +142,68 @@ const en: Dictionary = {
     lead: "A website that brings clients, without explaining yourself every time. Design, development and automations in one place. You bring the vibe, I build the rest.",
     cta: "Shall we book a first call?",
     work: "Want to see what I built?",
-    seeCode: "Peek at the code",
-    hideCode: "Back to the site"
+    phrases: [
+      "WebWitch\nCreative Design",
+      "I build\nwebsites",
+      "I build\nshops",
+      "I build\napps",
+      "From vibe\nto life"
+    ],
+    skip: "Skip the typing?",
+    again: "Type it again?",
+    hint: "Your turn. Want some confetti?",
+    more: "Want to try another key?",
+    keys: {
+      escape: "Esc",
+      confetti: "Confetti",
+      lens: "Magnifier",
+      mail: "@",
+      control: "Ctrl+Z",
+      space: "Space",
+      paint: "Doodle"
+    },
+    offers: {
+      escape: { text: "I ran off to the projects. Coming?", page: "projects" },
+      mail: { text: "Got something to tell me too?", page: "contact" }
+    },
+    confettiDone: "Party time. Another key?",
+    floating: "Oops, no gravity. Ctrl+Z fixes it",
+    undone: "Everything is back in place",
+    putDown: "Put the glass down?",
+    behind: "This is the code behind the screen",
+    toKeyboard: "Back to the keyboard?",
+    secrets: [
+      "You are in the right place",
+      "The choice that fits you best",
+      "Your vibe is already here",
+      "Digital, but human",
+      "No need to explain yourself here",
+      "One more click and it happens"
+    ]
   },
   work: {
     title: "Already live",
     all: "Want to see them all?"
+  },
+  letter: {
+    hello: "Hi you,",
+    first: "You know exactly how your business feels.",
+    hard: "But when you have to explain it for a website,",
+    stroke: "the words disappear.",
+    comfort: "Sound familiar? It's not you. Nobody taught us to speak website.",
+    ask: "So I don't start with the website. I start with you, and I ask:",
+    questions: [
+      "Why do your clients choose you?",
+      "And who is definitely not your client?",
+      "If anything is possible, what is your wildest vision?"
+    ],
+    start: "Then you talk, and I mostly listen. Now and then I'll guide you with another question. You can also start from a song or a color you love.",
+    wish: "It usually starts with \"I want a beautiful website\". I want yours to be beautiful, striking and cool too.",
+    need: "Then we find out together what else it can do for you. Maybe answer the question you've heard a hundred times. Maybe help someone who hesitates to finally write to you.",
+    result: "That's how a website is born that doesn't feel like everyone else's. It feels like you.",
+    name: "Julia",
+    role: "Designer and developer, WebWitch",
+    reply: "Want to tell me about your business?"
   },
   clients: {
     title: "Already under the spell",
@@ -159,9 +219,13 @@ const en: Dictionary = {
     translated: "Translated from Hebrew"
   },
   faq: {
+    // Only on the page of its own.
+    topic: "Questions about building a website",
     title: "I get asked a lot",
     more: "Still wondering about something?",
     moreLink: "Want to write to me?",
+    // Under the few questions of the process page, which are marked "short".
+    all: "Want to see all the questions?",
     // "missing" answers wait for facts from Julia and show only as drafts.
     items: [
       {
@@ -185,13 +249,20 @@ const en: Dictionary = {
         missing: false
       },
       {
-        q: "How much does it cost?",
-        a: "Waiting for Julia: how the price is set, with no amount.",
-        missing: true
+        q: "What should I prepare before we start?",
+        a: "For the discovery call? Nothing. Just tell me about your business.\nAfter it I send you a questionnaire. Have a logo, pictures or texts? That's the time to send them. No texts yet? I can help you write them.",
+        missing: false
       },
       {
-        q: "When do I pay?",
-        a: "In two or three payments, whichever suits you. The first before we start, and the last before we go live. Chose three? The middle one comes after the first round of changes.",
+        q: "How much does it cost?",
+        short: true,
+        a: "It depends on what your business needs. Every type of site has a base price.\nFrom there it changes with the number of pages and what the site has to do. A shop, for example, is a very different job from a landing page.\nYou can know your price after a discovery call.",
+        book: "Want to book one?",
+        missing: false
+      },
+      {
+        q: "What else will I pay for, besides building the site?",
+        a: "Every site needs a domain, which is its address, and hosting, the place where it lives.\nSometimes it also needs card payments, an automation or an add-on from another company.\nNone of these are part of the building price. Before we start, we'll go over what your site needs.",
         missing: false
       },
       {
@@ -200,14 +271,32 @@ const en: Dictionary = {
         missing: false
       },
       {
+        q: "What if I already have an old site?",
+        a: "We can take the good parts with us. First we look at what's there together. In most cases I can move the content to the new site.\nThe old site can stay live until the new one is ready.\nPages that already appear on Google can lead to the new pages. Your place on Google may move a little at first, and that's normal.",
+        missing: false
+      },
+      {
+        q: "Can I keep the address of my old site?",
+        a: "Yes, if the address is yours. I connect it to the new site, and anyone who knows it will still find you.\nSometimes the address is registered to whoever built the old site. Then it has to be moved to you first. Not sure? We can check it together.",
+        missing: false
+      },
+      {
         q: "Can I update the site myself?",
-        a: "Waiting for Julia: what a client can change alone, and how.",
-        missing: true
+        short: true,
+        a: "Yes, if we plan for it. And if you'd rather not, you can leave it to me.\nOn your own: I build you one more system, a kind of back room for your site, at an extra charge. You use it to change what the site shows. It mostly suits shops with up to 100 or 200 products. It also suits talks, workshops and anything with a changing price or date.\nWith me: you write to me what to change, and I change it. The price is by the hour.",
+        missing: false
       },
       {
         q: "What happens after launch?",
-        a: "Waiting for Julia: what support comes after launch.",
-        missing: true
+        short: true,
+        a: "I don't disappear. I'm still here when the site is live, and I reply within 24 hours on working days.\nSomething isn't working in the first month? I fix it, free of charge.\nSomething stopped working for a technical reason later on? I make sure the site works again. Changes made to the site without me aren't part of the support.\nWant to upgrade or add something? You can always ask me. Changes and additions are priced by the hour.",
+        missing: false
+      },
+      {
+        q: "Will the site be mine in the end?",
+        short: true,
+        a: "Yes. The site is yours, and so is the domain.\nWant the code too, for example to move to another developer? I'll give it to you.",
+        missing: false
       }
     ]
   },
@@ -244,9 +333,16 @@ const en: Dictionary = {
   },
   process: {
     topic: "Building a business website, step by step",
-    title: "How a website is born",
+    title: ["How a website", "is born"],
     lead: "No website starts with code. Each step says what I do, and what I need from you.",
     facts: ["Usually up to a month, depending on the project", "Two rounds of changes", "Two or three payments, your choice"],
+    sketch: {
+      hint: "Want to sweep?",
+      label: "A broom that turns a sketch into a website",
+      value: "{n} percent website, the rest is a sketch",
+    },
+    compare: { label: "Which site the pictures show", current: "Current site", next: "New site" },
+    body: ["idea", "skeleton", "veins", "organs", "muscles", "skin", "life"],
     me: "Me",
     you: "You",
     // Shows only as a draft. The steps themselves also wait for Julia's approval.
@@ -293,8 +389,8 @@ const en: Dictionary = {
       {
         title: "And then?",
         note: "",
-        me: "I check that everything works, hand over the access and show you around. A week later I come back to ask how it's going.",
-        you: "You try to update something yourself, and ask whatever you need."
+        me: "I hand over the access, and a week later I come back to ask how it's going. Something isn't working in the first month? I fix it, free of charge.",
+        you: "You write to me if something isn't working, or if you have a new idea."
       },
     ],
     paymentsTitle: "When do I pay?",
@@ -350,14 +446,12 @@ const en: Dictionary = {
     open: "You can open it in a new window"
   },
   play: {
-    topic: "The play page",
-    title: "Feel like doodling?",
-    lead: "Every line here opens like a flower. No drawing skills needed.",
     paper: "Drawing paper",
     hint: "Start anywhere you like",
     keys: "With a keyboard: the arrows move the broom, and Space starts or ends a line.",
     penDown: "The broom is drawing",
     penUp: "The broom is in the air",
+    drawers: { brush: "Brush", mirror: "Repeats", colors: "Colors", stickers: "Stickers" },
     brush: "Draw with what?",
     brushes: { ink: "Ink", sparks: "Sparks", code: "Code", bubbles: "Bubbles", eraser: "Eraser" },
     ink: "Color",
@@ -384,41 +478,48 @@ const en: Dictionary = {
     save: "Save the picture?",
     saved: "The picture is saved",
     failed: "The picture wasn't saved. Try again?",
-    privacy: "Your drawing stays with you. I can't see it.",
-    end: "What if this were your website?",
-    cta: "Want to tell me about your idea?"
+    privacy: "Your drawing stays with you. I can't see it."
   },
-  signs: {
-    names: { bolt: "Lightning", star: "Star", spiral: "Spiral", moon: "Moon", heart: "Heart", wave: "Wave" },
-    hidden: "A secret sign. Want to draw it?",
-    cheer: "You found a secret sign!",
-    found: "Secret sign: {name}. You found {n} of 3.",
-    again: "You already have this one: {name}. You found {n} of 3.",
-    wrong: "{name}? This sign opens nothing.",
-    locked: "The hut is locked",
-    lead: "Three small signs hide on the pages of this site. Found one? You can draw it on the paper, in one line. A gift waits inside.",
-    count: "You found {n} of 3",
-    pick: "Rather choose than draw?",
-    open: "The hut is open!",
-    sealed: "You found all the signs. What waits under the grey layer?",
+  crystals: {
+    names: { bolt: "Lightning", star: "Star", spiral: "Spiral" },
+    secret: "Secret crystal",
+    // Only in trial versions.
+    again: "Trial version: start the game over?",
+    collect: "Want to collect me?",
+    count: "You have {n} of 3 crystals",
+    full: "You have them all! Want to see what's waiting?",
+    hint: "A secret crystal hides here. Want to collect it?",
+    hintClose: "Close the hint",
+    // One, two or three crystals are missing.
+    missing: [
+      "One more crystal and a surprise is yours. Want to collect it?",
+      "Two more crystals and a surprise is yours. Want to collect them?",
+      "A surprise is waiting here. Want to collect the three crystals?"
+    ],
+    giftTitle: "You collected all the crystals. A surprise is yours!",
+    giftText: "It's waiting inside the box.",
+    unwrap: "Want to open it?",
+    wrap: "Close the box?",
+    seeAgain: "See the surprise again?",
+    sealed: "You collected all the crystals. What waits under the grey layer?",
+    gift: "You get 10% off working with me.",
+    write: "The code is in the letter. Shall we go on?",
+    letter: "I found the three crystals. My code: {code}",
+    mailSubject: "I opened the hut",
+    mailBody: "Hi Julia, I found the three crystals. My code: {code}",
+    address: "Email works too:",
     scratch: "Feel like scratching?",
     reveal: "Reveal without scratching?",
-    coverAgain: "Cover it and scratch again?",
-    gift: "You found all the signs. You get 10% off working with me.",
-    waiting: "The witch is writing your code",
-    failed: "The code got stuck in the chimney. Your signs are safe.",
-    retry: "Try again?",
     code: "Your code",
     until: "Good until {date}",
-    test: "This is a trial version, so this code isn't worth a discount.",
-    mail: "Want to email me the code?",
-    mailSubject: "I opened the hut",
-    mailBody: "Hi Julia, I found the three signs. My code: {code}",
-    address: "You can also write straight to",
     copy: "Copy the code?",
     copied: "Code copied",
     termsTitle: "Good to know",
     terms: couponTerms
+  },
+  sitemap: {
+    title: "Site map",
+    lead: "Every page in one place. Where would you like to go?"
   },
   accessibility: {
     title: "Accessibility statement",
@@ -529,8 +630,8 @@ const en: Dictionary = {
         items: [
           { text: "Your choices: accessibility, where the buttons sit, and your answer about measuring.", missing: false },
           { text: "They stay in your browser and aren't sent to me.", missing: false },
-          { text: "A drawing from the play page isn't saved on the site or sent to me.", missing: false },
-          { text: "Secret signs you found and your coupon also stay only with you.", missing: false },
+          { text: "A drawing from the drawing board isn't saved on the site or sent to me.", missing: false },
+          { text: "Crystals you collected and your coupon also stay only with you.", missing: false },
           { text: "The code isn't tied to your name. I know it's yours only if you send it to me.", missing: false },
         ]
       },
@@ -585,8 +686,6 @@ const en: Dictionary = {
         ]
       },
       {
-        // Shows while the secret signs are on.
-        coupon: true,
         title: "Found a coupon in the hut?",
         items: ["The coupon is worth 10% off.", ...couponTerms].map((text) => ({ text, missing: false }))
       },
