@@ -49,6 +49,10 @@
   border-color: #fff;
   color: #fff;
 }
+/* The dots fall from whatever ends the box: the purple, or with motion the dark floor of the pile. */
+.edge {
+  z-index: 1;
+}
 .tidy {
   display: none;
 }
@@ -73,6 +77,9 @@
   }
   html:not([data-a11y~='still']) .stage li:active {
     cursor: grabbing;
+  }
+  html:not([data-a11y~='still']) .edge {
+    --dots-color: var(--bg) !important;
   }
   html:not([data-a11y~='still']) .tidy {
     display: block;

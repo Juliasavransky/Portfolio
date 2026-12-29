@@ -1,0 +1,19 @@
+.dots {
+  position: relative;
+  z-index: 1;
+  height: 0;
+  pointer-events: none;
+}
+.dots::before {
+  content: '';
+  position: absolute;
+  /* One pixel over the edge, so that no line shows between the two. */
+  inset: -1px 0 auto;
+  height: var(--dots);
+  background: var(--dots-color);
+  mask: url('/images/halftone-short.svg') 50% 0 / auto 100% repeat-x;
+}
+.dots[data-dots='up']::before {
+  inset: auto 0 -1px;
+  transform: scaleY(-1);
+}

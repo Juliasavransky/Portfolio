@@ -1,3 +1,4 @@
+import Dots from '@/components/Dots';
 import Faq from '@/components/Faq';
 import Seo from '@/components/Seo';
 import { type DraftProps, draftProps } from '@/lib/drafts';
@@ -10,6 +11,7 @@ export default function FaqPage({ drafts }: DraftProps) {
   return (
     <>
       <Seo page='faq' />
+      <Dots color='bg' />
       <Faq drafts={drafts} page />
     </>
   );

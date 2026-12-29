@@ -64,6 +64,20 @@
     text-decoration: underline var(--yellow) 3px;
   }
 }
+/* A page that ends in purple has no change of color before the purple footer, so a line parts them. */
+.main:has([data-ends='purple']) + .toFooter {
+  height: 6px;
+  background: var(--yellow);
+}
+.main:has([data-ends='purple']) + .toFooter::before,
+html[data-a11y~='contrast'] .toFooter::before {
+  display: none;
+}
+/* Purple is black here, like the page, so the dots would not show. */
+html[data-a11y~='contrast'] .toFooter {
+  height: 6px;
+  background: var(--yellow);
+}
 .main {
   flex: 1;
   outline: none;

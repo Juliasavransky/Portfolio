@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Closing from '@/components/Closing';
+import Dots from '@/components/Dots';
 import HiddenCrystal from '@/components/HiddenCrystal';
 import PolaroidLine from '@/components/PolaroidLine';
 import Seo from '@/components/Seo';
@@ -38,6 +39,7 @@ export default function Projects() {
         <PolaroidLine key={filter} projects={shown} />
         <HiddenCrystal name='spiral' />
       </div>
+      <Dots color='bg' />
       <Closing />
     </>
   );

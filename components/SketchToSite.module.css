@@ -38,7 +38,8 @@ html[lang='en'] .opening {
   background: var(--purple);
 }
 .words {
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0.5rem;
+  /* Clear of the dots that come down from the menu. */
+  padding: 3.75rem var(--gutter) 0.5rem;
 }
 .sketch .words {
   display: none;
@@ -51,7 +52,8 @@ html[lang='en'] .opening {
 .screen {
   display: grid;
   justify-items: center;
-  padding: 1.5rem var(--gutter) 2.5rem;
+  /* The dots of the page below rise over the end. */
+  padding: 1.5rem var(--gutter) calc(var(--dots) + 0.5rem);
 }
 /* Paper with a faint grid */
 .sketch {
@@ -123,7 +125,7 @@ html[lang='en'] .title {
   left: clamp(var(--edge), var(--sketch-x), 100% - var(--edge));
   justify-self: left;
   align-self: end;
-  margin-block-end: 3rem;
+  margin-block-end: calc(var(--dots) + 1rem);
   width: clamp(3.75rem, 7vw, 6.5rem);
   aspect-ratio: 215 / 543;
   translate: -50% 0;

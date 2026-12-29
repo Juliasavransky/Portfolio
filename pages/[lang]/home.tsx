@@ -1,6 +1,7 @@
 import ClientLetter from '@/components/ClientLetter';
 import Clients from '@/components/Clients';
 import Closing from '@/components/Closing';
+import Dots from '@/components/Dots';
 import PhoneTestimonials from '@/components/PhoneTestimonials';
 import Seo from '@/components/Seo';
 import TypingHero from '@/components/TypingHero';
@@ -18,7 +19,9 @@ export default function Home() {
       <Work />
       <ClientLetter />
       <PhoneTestimonials />
+      <Dots color='white' up />
       <Clients />
+      <Dots color='white' />
       <Closing />
     </>
   );

@@ -1,6 +1,7 @@
 import { type CSSProperties, Fragment } from 'react';
 import Closing from '@/components/Closing';
 import CodePortrait from '@/components/CodePortrait';
+import Dots from '@/components/Dots';
 import HiddenCrystal from '@/components/HiddenCrystal';
 import Seo from '@/components/Seo';
 import Testimonials from '@/components/Testimonials';
@@ -50,8 +51,10 @@ export default function About() {
         </div>
         <HiddenCrystal name='star' />
       </div>
+      <Dots color='purple' up />
       <Toolbox />
       <Testimonials />
+      <Dots color='yellow' />
       <Closing />
     </>
   );

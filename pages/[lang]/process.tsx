@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import BookingCalendar from '@/components/BookingCalendar';
+import Dots from '@/components/Dots';
 import Faq from '@/components/Faq';
 import HiddenCrystal from '@/components/HiddenCrystal';
 import ProcessPicture from '@/components/ProcessPicture';
@@ -40,7 +41,9 @@ export default function Process({ drafts }: DraftProps) {
   return (
     <>
       <Seo page='process' />
+      <Dots color='bg' className={styles.top} />
       <SketchToSite key={site} site={processSites[site]} />
+      <Dots color='bg' up />
       <div className='page'>
         <ul className={styles.facts}>
           {t.facts.map((fact) => (
@@ -104,6 +107,7 @@ export default function Process({ drafts }: DraftProps) {
           </div>
         </div>
       </div>
+      <Dots color='purple' up />
       <Faq drafts={drafts} short />
       {/* Previews only, until Julia picks the site for the pictures. */}
       {drafts && (

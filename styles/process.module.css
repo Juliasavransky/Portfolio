@@ -142,3 +142,7 @@
   outline: 3px solid var(--white);
   outline-offset: -6px;
 }
+/* A lower strip under the menu, so the title stays near the top of the first screen. */
+.top {
+  --dots: clamp(3rem, 6vw, 6rem);
+}

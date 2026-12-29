@@ -18,7 +18,7 @@ export default function Faq({ drafts, page = false, short = false }: Props) {
   const items = faq.items.filter((item) => (drafts || !item.missing) && (!short || 'short' in item));
 
   return (
-    <section className={styles.section} aria-labelledby='faq'>
+    <section className={styles.section} data-ends='purple' aria-labelledby='faq'>
       <div className={styles.intro}>
         <Title id='faq' className={styles.title}>
           {page && <span className='topic'>{faq.topic} </span>}

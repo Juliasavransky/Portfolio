@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import ConsentBar from './ConsentBar';
 import CrystalSlots from './CrystalSlots';
+import Dots from './Dots';
 import FloatingTools from './FloatingTools';
 import Footer from './Footer';
 import NavLogo from './NavLogo';
@@ -67,6 +68,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main id='main' tabIndex={-1} className={styles.main}>
         {children}
       </main>
+      <Dots color='purple' up className={styles.toFooter} />
       <Footer />
       <FloatingTools />
     </>
