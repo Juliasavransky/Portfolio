@@ -137,8 +137,50 @@ const he = {
     lead: "אתר שמביא לקוחות, בלי שתצטרכי להסביר את עצמך. עיצוב, פיתוח ואוטומציות תחת גג אחד. את מביאה את הוויב, אני בונה את השאר.",
     cta: "לקבוע שיחת אפיון?",
     work: "רוצה לראות מה בניתי?",
-    seeCode: "הצצה לקוד",
-    hideCode: "בחזרה לאתר"
+    // Typed and deleted before the title. The second line is yellow.
+    phrases: [
+      "WebWitch\nCreative Design",
+      "בונה\nאתרים",
+      "בונה\nחנויות",
+      "בונה\nאפליקציות",
+      "מוויב\nלחוויה"
+    ],
+    skip: "לדלג על ההקלדה?",
+    again: "להקליד שוב?",
+    // First one key leads. After any press the rest wake up too.
+    hint: "עכשיו תורך. רוצה קונפטי?",
+    more: "רוצה לנסות עוד מקש?",
+    keys: {
+      escape: "Esc",
+      confetti: "קונפטי",
+      lens: "זכוכית מגדלת",
+      mail: "@",
+      control: "Ctrl+Z",
+      space: "Space",
+      paint: "לקשקש"
+    },
+    // Shown beside the keyboard after a key was pressed.
+    offers: {
+      escape: { text: "ברחתי לפרויקטים. רוצה לבוא?", page: "projects" },
+      mail: { text: "גם לך יש מה לספר לי?", page: "contact" }
+    },
+    confettiDone: "יש סיבה למסיבה. עוד מקש?",
+    floating: "אופס, אין כוח משיכה. Ctrl+Z מסדר",
+    undone: "הכול חזר למקום",
+    // Ends the magnifying glass.
+    putDown: "להניח את הזכוכית?",
+    behind: "זה הקוד שמאחורי המסך",
+    // Closes the drawing board.
+    toKeyboard: "חזרה למקלדת?",
+    // Each one hides in another part of the opening. Only the magnifying glass shows them.
+    secrets: [
+      "הגעת למקום הנכון",
+      "הבחירה שהכי מתאימה לך",
+      "הוויב שלך כבר כאן",
+      "דיגיטלי, אבל אנושי",
+      "כאן לא צריך להסביר את עצמך",
+      "עוד קליק וזה קורה"
+    ]
   },
   work: {
     title: "אלה כבר באוויר",

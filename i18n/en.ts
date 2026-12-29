@@ -138,8 +138,44 @@ const en: Dictionary = {
     lead: "A website that brings clients, without explaining yourself every time. Design, development and automations in one place. You bring the vibe, I build the rest.",
     cta: "Shall we book a first call?",
     work: "Want to see what I built?",
-    seeCode: "Peek at the code",
-    hideCode: "Back to the site"
+    phrases: [
+      "WebWitch\nCreative Design",
+      "I build\nwebsites",
+      "I build\nshops",
+      "I build\napps",
+      "From vibe\nto life"
+    ],
+    skip: "Skip the typing?",
+    again: "Type it again?",
+    hint: "Your turn. Want some confetti?",
+    more: "Want to try another key?",
+    keys: {
+      escape: "Esc",
+      confetti: "Confetti",
+      lens: "Magnifier",
+      mail: "@",
+      control: "Ctrl+Z",
+      space: "Space",
+      paint: "Doodle"
+    },
+    offers: {
+      escape: { text: "I ran off to the projects. Coming?", page: "projects" },
+      mail: { text: "Got something to tell me too?", page: "contact" }
+    },
+    confettiDone: "Party time. Another key?",
+    floating: "Oops, no gravity. Ctrl+Z fixes it",
+    undone: "Everything is back in place",
+    putDown: "Put the glass down?",
+    behind: "This is the code behind the screen",
+    toKeyboard: "Back to the keyboard?",
+    secrets: [
+      "You are in the right place",
+      "The choice that fits you best",
+      "Your vibe is already here",
+      "Digital, but human",
+      "No need to explain yourself here",
+      "One more click and it happens"
+    ]
   },
   work: {
     title: "Already live",
