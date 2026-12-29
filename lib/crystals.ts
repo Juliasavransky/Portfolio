@@ -12,11 +12,6 @@ export const CRYSTALS_ON = Boolean(process.env.CRYSTALS_ON);
 const collected = stored<CrystalName[]>('ww-collected', []);
 export const useCollected = collected.useValue;
 
-/** Only in trial versions, never on the live site: all three at once, to see the gift without looking for them. */
-export const TRIAL = Boolean(process.env.TRIAL);
-export const tryAll = () => {
-  if (collected.get().length < CRYSTALS.length) collected.set([...CRYSTALS]);
-};
 
 /** Seconds that the slots stay on the screen when the header itself is scrolled away. The last crystal has a link to press. */
 const STAY = 2.2;

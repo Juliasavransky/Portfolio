@@ -4,10 +4,9 @@ import type { Dictionary } from './he';
 const couponTerms = [
   "The discount is on my design and development, for one new project.",
   "It doesn't cover domains, hosting or services from others.",
-  "You get a quote first, and the discount comes off that.",
-  "The code is good for 60 days. Emailing it to me by then is enough.",
+  "The discount comes off the offer you get at the end of the discovery process.",
+  "The code is good for 60 days. Running late? You can still write to me.",
   "One coupon per client, not combined with other discounts.",
-  "One code is worth one discount, for whoever sent it first.",
 ];
 
 const en: Dictionary = {

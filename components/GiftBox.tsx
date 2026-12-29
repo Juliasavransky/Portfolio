@@ -1,8 +1,7 @@
-import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import styles from './GiftBox.module.css';
 import HutGift, { goToLetter } from './HutGift';
-import { CRYSTALS, CRYSTALS_ON, isCalm, TRIAL, tryAll, useCollected } from '@/lib/crystals';
+import { CRYSTALS, CRYSTALS_ON, isCalm, useCollected } from '@/lib/crystals';
 import { useT } from '@/lib/i18n';
 import { myCoupon } from '@/lib/myCoupon';
 
@@ -17,16 +16,11 @@ export default function GiftBox() {
   const [open, setOpen] = useState(false);
   const [popup, setPopup] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  /** For Julia, to compare on a phone: ?gift=popup or ?gift=page. In a trial version these links also bring the crystals. */
-  const { gift: way } = useRouter().query;
-  useEffect(() => {
-    if (TRIAL && way) tryAll();
-  }, [way]);
   const section = useRef<HTMLElement>(null);
   if (!CRYSTALS_ON || collected.length < CRYSTALS.length) return null;
 
   const toggle = () => {
-    if (way === 'popup' || (way !== 'page' && matchMedia(SMALL).matches)) {
+    if (matchMedia(SMALL).matches) {
       setPopup(true);
       dialog.current!.showModal();
       return;

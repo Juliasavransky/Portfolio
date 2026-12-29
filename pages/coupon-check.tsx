@@ -6,7 +6,7 @@ import styles from '@/styles/couponCheck.module.css';
 /** For Julia only, in Hebrew only: is the code in this mail real? Nothing links here. */
 const ANSWERS: Record<CouponCheck['status'], string> = {
   good: 'הקוד אמיתי, ובתוקף עד {date}.',
-  late: 'הקוד אמיתי, אבל התוקף נגמר ב־{date}.',
+  late: 'הקוד אמיתי. התוקף נגמר ב־{date}, וההחלטה שלך.',
   test: 'זה קוד ניסיון מגרסת הניסיון. הוא לא שווה הנחה.',
   unknown: 'הקוד הזה לא יצא מהבקתה. אולי נפלה טעות בהעתקה?',
 };
@@ -46,7 +46,7 @@ export default function CouponCheckPage() {
       <h2>מה הבדיקה לא יודעת?</h2>
       <ul className='list'>
         <li>היא לא יודעת אם כבר השתמשו בקוד. חיפוש של הקוד בתיבת המייל שלך יגלה את זה.</li>
-        <li>היא לא יודעת מי מצאה אותו. מי ששלחה אותו ראשונה מקבלת את ההנחה.</li>
+        <li>היא לא יודעת מי מצאה אותו. כמה לקוחות יכולות להשתמש באותו קוד.</li>
       </ul>
     </div>
   );
