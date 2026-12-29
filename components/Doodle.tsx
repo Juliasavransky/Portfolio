@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import styles from './Doodle.module.css';
 import { goToHut, SignSlots } from './SecretSigns';
@@ -20,7 +21,7 @@ import {
   drawStrokes,
   unitOf,
 } from '@/lib/doodle';
-import { useT } from '@/lib/i18n';
+import { useLang, useT } from '@/lib/i18n';
 import { findSign, foundSigns, readSign, type Sign, SIGNS, SIGNS_ON } from '@/lib/signs';
 import { STICKERS, type StickerKind, stickerUrl } from '@/lib/stickers';
 
@@ -45,6 +46,8 @@ const clamp = (n: number, max: number) => Math.max(-max, Math.min(max, n));
 /** A page for doodling: brushes that repeat around the middle, stickers, and a view of the picture as code. */
 export default function Doodle() {
   const { play: t, signs } = useT();
+  const lang = useLang();
+  const router = useRouter();
   const [picture, setPicture] = useState<Picture>(EMPTY);
   const [past, setPast] = useState<Picture[]>([]);
   const [brush, setBrush] = useState<Brush>('ink');
@@ -97,6 +100,8 @@ export default function Doodle() {
   useEffect(() => {
     const el = canvas.current!;
     const fit = () => {
+      // Hidden, as on the home page after going back to the keyboard. The picture waits as it is.
+      if (!el.clientWidth) return;
       const scale = Math.min(devicePixelRatio, 2);
       const width = Math.round(el.clientWidth * scale);
       const height = Math.round(el.clientHeight * scale);
@@ -148,10 +153,13 @@ export default function Doodle() {
     if (!found) return;
     const timer = setTimeout(() => {
       setFound(null);
-      if (foundSigns.get().length === SIGNS.length) goToHut();
+      if (foundSigns.get().length < SIGNS.length) return;
+      // The board is also on the home page, and the hut is not.
+      if (document.getElementById('signs-title')) goToHut();
+      else router.push(`/${lang}/play#signs-title`);
     }, FOUND_MS);
     return () => clearTimeout(timer);
-  }, [found]);
+  }, [found, lang, router]);
 
   const showBroom = (point: Point | null) => {
     const el = broom.current!;

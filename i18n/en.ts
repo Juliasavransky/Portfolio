@@ -153,7 +153,8 @@ const en: Dictionary = {
       lens: "Magnifier",
       mail: "@",
       control: "Ctrl+Z",
-      space: "Space"
+      space: "Space",
+      paint: "Doodle"
     },
     offers: {
       escape: { text: "I ran off to the projects. Coming?", page: "projects" },
@@ -162,6 +163,9 @@ const en: Dictionary = {
     confettiDone: "There is a reason to party",
     floating: "Oops, no gravity. Ctrl+Z fixes it",
     undone: "Everything is back in place",
+    putDown: "Put the glass down?",
+    behind: "This is the code behind the screen",
+    toKeyboard: "Back to the keyboard?",
     secrets: [
       "You are in the right place",
       "The choice that fits you best",

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import styles from './TypingHero.module.css';
 import { useT } from '@/lib/i18n';
 
-export type Magic = 'escape' | 'confetti' | 'lens' | 'mail' | 'control' | 'space';
+export type Magic = 'escape' | 'confetti' | 'lens' | 'mail' | 'control' | 'space' | 'paint';
 
 /** A picture key of the drawn keyboard. It wakes up when the typing ends. The real keys of the visitor do nothing here. */
 export default function MagicKey({ name, pressed, onPress }: { name: Magic; pressed?: boolean; onPress: (key: Magic) => void }) {
@@ -51,6 +51,13 @@ const PICTURES: Record<Magic, ReactNode> = {
     </>
   ),
   control: <path d='M12 14h18a11 11 0 0 1 0 22H14M20 5l-9 9 9 9' stroke={P} strokeWidth='5' />,
+  paint: (
+    <>
+      <path d='M5 40c8-7 12 5 20-1s10-1 17-2' stroke={P} strokeWidth='4' />
+      <path d='m13 31 3-10L33 4l8 8-17 17z' fill={Y} stroke={P} strokeWidth='3.500' />
+      <path d='m28 9 8 8' stroke={P} strokeWidth='3' />
+    </>
+  ),
   space: (
     <>
       <path d='M24 3c8 6 10 17 7 30H17C14 20 16 9 24 3z' fill={W} stroke={P} strokeWidth='3.500' />

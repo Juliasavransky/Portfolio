@@ -1,132 +1,259 @@
+/* The desk of the opening goes on here, so there is no line between the two. */
 .section {
-  padding: clamp(4rem, 9vw, 9rem) var(--gutter) clamp(5rem, 11vw, 10rem);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 0 var(--gutter) clamp(6rem, 12vw, 10rem);
+  background: var(--purple);
 }
+/* The printed sun of the opening, and the cut edge of the desk */
+.section::before,
+.section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+.section::before {
+  inset: 0;
+  background: radial-gradient(circle, var(--yellow) 32%, transparent 36%) 0 0 / 16px 16px;
+  mask: radial-gradient(min(60rem, 90vw) min(60rem, 90vw) at 50% 50%, #000 35%, transparent);
+  opacity: 0.8;
+}
+.section::after {
+  inset: auto 0 -1px;
+  height: 3.5rem;
+  background: var(--yellow);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+/* The title is a second piece of the paper keyboard. The sleeves of the hands go in under it. */
 .title {
+  --gap: clamp(4px, 0.6vw, 9px);
+  container-type: inline-size;
+  display: grid;
+  gap: calc(var(--gap) * 1.3);
+  width: min(52rem, 100%);
+  margin-block-start: -1rem;
+  padding: calc(var(--gap) * 2) calc(var(--gap) * 2) calc(var(--gap) * 3);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px #1d1d1d, 0 14px 30px rgb(0 0 0 / 0.4);
+}
+.row {
+  display: flex;
+  gap: var(--gap);
+}
+.key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc((100cqi - 6 * var(--gap)) / 7);
+  height: 11cqi;
+  background: #fff;
+  border: 2px solid #1d1d1d;
+  border-radius: 10px;
+  box-shadow: 0 6px 0 #1d1d1d;
+  color: #1d1d1d;
   font-family: var(--font-title), sans-serif;
-  font-size: clamp(min(2.75rem, 12vw), 8vw, 7.5rem);
+  font-size: 8.5cqi;
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
 }
-.title img {
-  display: inline-block;
-  width: 1.55em;
-  height: 0.72em;
-  object-fit: cover;
-  border-radius: 1em;
-  vertical-align: -0.06em;
+.key[data-blank='true'] {
+  flex: 1;
+  width: auto;
 }
+.key[data-down] {
+  background: #ffcc00;
+}
+.key svg,
+.enterKey svg {
+  height: 0.75em;
+  fill: none;
+  stroke: #4b116f;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .key:hover {
+    background: #ffcc00;
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 #1d1d1d;
+  }
+}
+/* The word is typed while the title scrolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes struck {
+      from {
+        background: #ffcc00;
+        transform: translateY(5px);
+        box-shadow: 0 1px 0 #1d1d1d;
+      }
+    }
+    html:not([data-a11y~='still']) .title {
+      view-timeline: --title;
+    }
+    html:not([data-a11y~='still']) .key:not([data-down]) {
+      animation: struck linear backwards;
+      animation-timeline: --title;
+      animation-range: cover calc(8% + var(--i) * 2%) cover calc(11% + var(--i) * 2%);
+    }
+  }
+}
+
 .stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-  margin-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
+  gap: 2.5rem;
+  width: min(66rem, 100%);
+  margin-block: clamp(2.5rem, 5vw, 4rem);
 }
 
-/* Three panels in the brand colors. */
-.panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  padding: clamp(1.25rem, 2.5vw, 2.5rem);
-  background: var(--purple);
-  border-radius: var(--radius);
+/* The same screen as in the opening */
+.monitor {
+  display: block;
+  overflow: clip;
+  background: var(--bg);
+  border: 5px solid #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #1d1d1d, 0 18px 40px rgb(0 0 0 / 0.45);
   color: var(--white);
   text-decoration: none;
   transition: scale 160ms var(--ease-out);
 }
-.panel:active {
+.monitor:active {
   scale: 0.985;
 }
-.stack li:nth-child(2) .panel {
-  background: var(--yellow);
-  color: var(--bg);
+.bar {
+  display: block;
+  height: 2.25rem;
+  background:
+    radial-gradient(circle, var(--yellow) 0.4rem, transparent 0.43rem) 0 50% / 1.25rem 100% no-repeat,
+    radial-gradient(circle, var(--grey) 0.4rem, transparent 0.43rem) 1.25rem 50% / 1.25rem 100% no-repeat,
+    radial-gradient(circle, var(--white) 0.4rem, transparent 0.43rem) 2.5rem 50% / 1.25rem 100% no-repeat;
+  margin-inline: 1rem;
 }
-.stack li:nth-child(3) .panel {
-  background: var(--white);
-  color: var(--bg);
+html[dir='rtl'] .bar {
+  background-position: 100% 50%, calc(100% - 1.25rem) 50%, calc(100% - 2.5rem) 50%;
 }
-.words {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-}
-.words h3 {
-  overflow-wrap: anywhere;
-  font-family: var(--font-title), sans-serif;
-  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-/* The logo's brackets, as on the project cards. */
-.words h3::before,
-.words h3::after {
-  opacity: 0;
-  transition: opacity 160ms ease;
-}
-.words h3::before {
-  content: '<' / '';
-  position: absolute;
-  translate: -110%;
-}
-html[dir='rtl'] .words h3::before {
-  translate: 110%;
-}
-.words h3::after {
-  content: '>' / '';
-  margin-inline-start: 0.1em;
-}
-.words p {
-  max-width: 30em;
-  text-wrap: pretty;
-}
-.frame {
-  overflow: hidden;
-  border-radius: var(--radius);
-}
-.frame img {
+.site {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1518 / 721;
   object-fit: cover;
   object-position: top;
-  transition: transform 400ms var(--ease-out);
+}
+.words {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 2.75rem;
+}
+.words h3 {
+  overflow-wrap: anywhere;
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.words p {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+/* A key that opens the site, and the hand from above to press it */
+.enter {
+  --hand: 9rem;
+  position: relative;
+  justify-self: start;
+  margin-block-start: 0.5rem;
+}
+.enterKey,
+.all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.35rem 1.25rem;
+  background: #fff;
+  border: 2px solid #1d1d1d;
+  border-radius: 9px;
+  box-shadow: 0 5px 0 #7b7b7d;
+  color: #1d1d1d;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    background 160ms ease;
+}
+.enterKey svg {
+  height: 1.5rem;
+}
+.enter img {
+  position: absolute;
+  /* The tip of the index finger, a quarter of the way into the picture. */
+  left: calc(50% - var(--hand) * 0.255);
+  top: 72%;
+  width: var(--hand);
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  transform: translateY(1.6rem);
+  transition: transform 260ms var(--ease-out);
 }
 .all {
-  display: inline-block;
-  padding-block: 0.5rem;
+  min-width: min(30rem, 100%);
+  box-shadow: 0 6px 0 #1d1d1d;
   font-size: 1.25rem;
-  font-weight: 700;
-  text-decoration-color: var(--yellow);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.4rem;
 }
 @media (hover: hover) {
+  .monitor:hover .enter img {
+    transform: none;
+  }
+  .monitor:hover .enterKey,
   .all:hover {
-    color: var(--yellow);
-  }
-  .panel:hover img {
-    transform: scale(1.05);
-  }
-  .panel:hover h3::before,
-  .panel:hover h3::after {
-    opacity: 1;
+    background: #ffcc00;
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #1d1d1d;
   }
 }
+.monitor:focus-visible .enter img {
+  transform: none;
+}
+.monitor:focus-visible .enterKey {
+  background: #ffcc00;
+}
 @media (min-width: 900px) {
-  .words {
-    grid-template-columns: 1.4fr 1fr;
-    align-items: end;
-    gap: 3rem;
-  }
-  .frame img {
-    height: min(60svh, 38rem);
+  .site {
+    height: min(54svh, 32rem);
     aspect-ratio: auto;
+  }
+  .words {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 3rem;
+    padding: 1.25rem 2rem 1.75rem;
+  }
+  .enter {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    margin: 0;
   }
 }
 
-/* Each panel stays in place while the next one slides over it.
-   Only when a whole panel fits on the screen, and never for visitors who asked for less motion or larger text. */
+/* Each screen stays in place while the next one slides over it.
+   Only when a whole screen fits on the screen, and never for visitors who asked for less motion or larger text. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
   html:not([data-a11y~='still'], [data-a11y~='spacing'], [data-text='2'], [data-text='3'], [data-text='4']) .stack li {
     position: sticky;
@@ -155,13 +282,13 @@ html[dir='rtl'] .words h3::before {
     .stack li:nth-child(3) {
       view-timeline: --third;
     }
-    .stack li:not(:last-child) .panel {
+    .stack li:not(:last-child) .monitor {
       transform-origin: top;
       animation: recede linear both;
       animation-timeline: --second;
       animation-range: entry 30% entry 100%;
     }
-    .stack li:nth-child(2) .panel {
+    .stack li:nth-child(2) .monitor {
       animation-timeline: --third;
     }
   }

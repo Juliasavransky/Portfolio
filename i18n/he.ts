@@ -153,7 +153,8 @@ const he = {
       lens: "זכוכית מגדלת",
       mail: "@",
       control: "Ctrl+Z",
-      space: "Space"
+      space: "Space",
+      paint: "לקשקש"
     },
     // Shown beside the keyboard after a key was pressed.
     offers: {
@@ -163,6 +164,11 @@ const he = {
     confettiDone: "יש סיבה למסיבה",
     floating: "אופס, אין כוח משיכה. Ctrl+Z מסדר",
     undone: "הכול חזר למקום",
+    // Ends the magnifying glass.
+    putDown: "להניח את הזכוכית?",
+    behind: "זה הקוד שמאחורי המסך",
+    // Closes the drawing board.
+    toKeyboard: "חזרה למקלדת?",
     // Each one hides in another part of the opening. Only the magnifying glass shows them.
     secrets: [
       "הגעת למקום הנכון",
