@@ -1,0 +1,127 @@
+/* The same yellow as the testimonials below, so the two share one calm background. */
+.section {
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter) 0;
+  background: var(--yellow);
+}
+/* The letter is white paper in every display setting, so its colors are fixed. */
+.paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: #fff;
+  border: 2px solid #1d1d1d;
+  color: #1d1d1d;
+}
+.paper :focus-visible {
+  outline-color: #4b116f;
+}
+
+/* A printed photo, held by a strip of tape */
+.photo {
+  position: relative;
+  justify-self: start;
+  width: min(11rem, 60%);
+  height: fit-content;
+  padding: 0.6rem 0.6rem 2rem;
+  background: #fff;
+  border: 2px solid #1d1d1d;
+  rotate: -3deg;
+}
+.photo::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -0.9rem;
+  inset-inline: 0;
+  width: min(5.5rem, 45%);
+  height: 1.6rem;
+  margin-inline: auto;
+  background: #4b116f;
+  rotate: 4deg;
+}
+.photo img {
+  width: 100%;
+  height: auto;
+}
+
+.words {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+  line-height: 1.55;
+}
+.words p {
+  max-width: 26em;
+  text-wrap: pretty;
+}
+.words h2,
+.name {
+  font-family: var(--font-hand), var(--font-title), sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+.words h2 {
+  font-size: clamp(2.75rem, 5vw, 4rem);
+}
+.words .first {
+  font-family: var(--font-title), sans-serif;
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+/* The yellow is behind dark words, so nothing is lost without it. */
+.stroke {
+  background: linear-gradient(#ffcc00, #ffcc00) 0 88% / 0 0.55em no-repeat;
+  font-weight: 700;
+  transition: background-size 700ms 250ms var(--ease-in-out);
+}
+html[dir='rtl'] .stroke {
+  background-position-x: 100%;
+}
+.stroke[data-read] {
+  background-size: 100% 0.55em;
+}
+.name {
+  font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+.name small {
+  display: block;
+  margin-block-start: 0.5rem;
+  font-family: var(--font-he), Arial, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+html[lang='en'] .name small {
+  font-family: var(--font-en), Arial, sans-serif;
+}
+.reply {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #4b116f;
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+}
+@media (hover: hover) {
+  .reply:hover {
+    color: #1d1d1d;
+  }
+}
+@media (min-width: 800px) {
+  .paper {
+    grid-template-columns: minmax(0, 1fr) min(17rem, 34%);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .photo {
+    grid-area: 1 / 2;
+    align-self: center;
+    width: 100%;
+  }
+}

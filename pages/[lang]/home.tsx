@@ -1,3 +1,4 @@
+import ClientLetter from '@/components/ClientLetter';
 import Clients from '@/components/Clients';
 import Closing from '@/components/Closing';
 import Faq from '@/components/Faq';
@@ -17,6 +18,7 @@ export default function Home({ drafts }: DraftProps) {
       <Seo page='home' />
       <TypingHero />
       <Work />
+      <ClientLetter />
       <PhoneTestimonials />
       <Clients />
       <Faq drafts={drafts} />

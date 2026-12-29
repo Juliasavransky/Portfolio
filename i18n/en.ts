@@ -179,6 +179,17 @@ const en: Dictionary = {
     title: "Already live",
     all: "Want to see them all?"
   },
+  letter: {
+    hello: "Hi you,",
+    first: "You know exactly how your business feels.",
+    hard: "But when you have to explain it for a website,",
+    stroke: "the words disappear.",
+    comfort: "Sound familiar? It's not you. Nobody taught us to speak website.",
+    offer: "With me you can start from a feeling, a color or a song you love. I'll find its shape, and you'll tell me if it feels like you.",
+    name: "Julia",
+    role: "Designer and developer, WebWitch",
+    reply: "Want to tell me how it feels?"
+  },
   clients: {
     title: "Already under the spell",
     hint: "Want to pop a bubble?",
