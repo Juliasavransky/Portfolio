@@ -1,15 +1,18 @@
 /* The desk of the opening goes on here, so there is no line between the two. */
 .section {
+  /* The background of whatever comes next on the page. */
+  --next: var(--yellow);
   position: relative;
   z-index: 1;
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  padding: 0 var(--gutter) clamp(6rem, 12vw, 10rem);
-  background: var(--purple);
+  --fade: clamp(12rem, 20vw, 18rem);
+  padding: 0 var(--gutter) calc(var(--fade) + 1.5rem);
+  background: linear-gradient(var(--purple) 0 0) top / 100% calc(100% - var(--fade) + 1px) no-repeat var(--next);
 }
-/* The printed sun of the opening, and the cut edge of the desk */
+/* The printed sun of the opening. The world of the keyboard ends here: the desk dissolves in printed dots. */
 .section::before,
 .section::after {
   content: '';
@@ -23,10 +26,10 @@
   opacity: 0.8;
 }
 .section::after {
-  inset: auto 0 -1px;
-  height: 3.5rem;
-  background: var(--yellow);
-  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  inset: auto 0 0;
+  height: var(--fade);
+  background: var(--purple);
+  mask: url('/images/halftone.svg') 50% 0 / auto 100% repeat-x;
 }
 
 /* The title is a second piece of the paper keyboard. The sleeves of the hands go in under it. */

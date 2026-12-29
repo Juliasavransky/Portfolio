@@ -347,22 +347,33 @@ html:has(.hero[data-board='true']) {
     min-height: 4.4rem;
   }
 }
-/* Awake keys stand higher than the letters. */
-.keyboard[data-awake='true'] .magic {
+/* Awake keys stand higher than the letters. One leads, and the others follow after the first press. */
+.keyboard[data-awake='first'] .magic[data-name='confetti'] {
+  background: #ffcc00;
+  animation: hop 900ms var(--ease-in-out) 500ms 3;
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-11px);
+    box-shadow: 0 12px 0 #1d1d1d;
+  }
+}
+.keyboard[data-awake='all'] .magic,
+.keyboard[data-awake='first'] .magic[data-name='confetti'] {
   transform: translateY(-4px);
   box-shadow: 0 5px 0 #1d1d1d;
 }
-.magic:nth-child(2) {
-  transition-delay: 70ms;
+.keyboard[data-awake='all'] .magic:nth-child(2) {
+  transition-delay: 120ms;
 }
-.magic:nth-child(3) {
-  transition-delay: 140ms;
+.keyboard[data-awake='all'] .magic:nth-child(3) {
+  transition-delay: 240ms;
 }
-.magic:nth-child(4) {
-  transition-delay: 210ms;
+.keyboard[data-awake='all'] .magic:nth-child(4) {
+  transition-delay: 360ms;
 }
-.keyboard[data-awake='true'] .magic:active,
-.keyboard .magic[aria-pressed='true'],
+.keyboard[data-awake] .magic:active,
+.keyboard[data-awake] .magic[aria-pressed='true'],
 [data-down] .magic {
   background: #ffcc00;
   transform: translateY(0);
@@ -374,7 +385,7 @@ html:has(.hero[data-board='true']) {
   outline-offset: -7px;
 }
 @media (hover: hover) {
-  .keyboard[data-awake='true'] .magic:hover {
+  .keyboard:is([data-awake='all'], [data-awake='first']) .magic:hover {
     background: #ffcc00;
   }
 }

@@ -146,7 +146,8 @@ const en: Dictionary = {
     ],
     skip: "Skip the typing?",
     again: "Type it again?",
-    hint: "Your turn. Want to press one?",
+    hint: "Your turn. Want some confetti?",
+    more: "Want to try another key?",
     keys: {
       escape: "Esc",
       confetti: "Confetti",
@@ -160,7 +161,7 @@ const en: Dictionary = {
       escape: { text: "I ran off to the projects. Coming?", page: "projects" },
       mail: { text: "Got something to tell me too?", page: "contact" }
     },
-    confettiDone: "There is a reason to party",
+    confettiDone: "Party time. Another key?",
     floating: "Oops, no gravity. Ctrl+Z fixes it",
     undone: "Everything is back in place",
     putDown: "Put the glass down?",
