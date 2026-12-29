@@ -142,7 +142,8 @@ const en: Dictionary = {
       "WebWitch\nCreative Design",
       "I build\nwebsites",
       "I build\nshops",
-      "I build\napps"
+      "I build\napps",
+      "From vibe\nto life"
     ],
     skip: "Skip the typing?",
     again: "Type it again?",

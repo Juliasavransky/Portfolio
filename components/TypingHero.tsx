@@ -13,9 +13,9 @@ import { fingerOf, HANDS, keyOf, ROWS, type Side, SPACE } from '@/lib/keyboard';
 // The drawing board is loaded only for whoever opens it.
 const Doodle = dynamic(() => import('./Doodle'), { ssr: false });
 
-const TYPE_MS = 75;
+const TYPE_MS = 65;
 const DELETE_MS = 26;
-const HOLD_MS = 480;
+const HOLD_MS = 400;
 const LEAD_STEP = 3;
 const LEAD_MS = 24;
 const LENS_STEP = 40;
