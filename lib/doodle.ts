@@ -1,5 +1,5 @@
 /**
- * The drawing engine of the play page. A picture is a list of strokes, so it can be undone, resized and saved.
+ * The drawing engine of the drawing board on the home page. A picture is a list of strokes, so it can be undone, resized and saved.
  * Points are kept relative to the middle of the paper, in units of its shorter side.
  */
 export const BRUSHES = ['ink', 'sparks', 'code', 'bubbles', 'eraser'] as const;
