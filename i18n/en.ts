@@ -186,10 +186,19 @@ const en: Dictionary = {
     hard: "But when you have to explain it for a website,",
     stroke: "the words disappear.",
     comfort: "Sound familiar? It's not you. Nobody taught us to speak website.",
-    offer: "With me you can start from a feeling, a color or a song you love. I'll find its shape, and you'll tell me if it feels like you.",
+    ask: "So I don't start with the website. I start with you, and I ask a lot of questions:",
+    questions: [
+      "What do you love most about your business?",
+      "What do people ask you again and again?",
+      "What would you like to happen once they visit?"
+    ],
+    start: "Don't have all the answers? Perfect, that's why we talk. You can also start from a song or a color you love.",
+    wish: "It usually starts with \"I want a beautiful website\". I want yours to be beautiful, striking and cool too.",
+    need: "Then we find out together what else it can do for you. Maybe answer the question you've heard a hundred times. Maybe help someone who hesitates to finally write to you.",
+    both: "Beauty makes her stay. The rest helps her choose you.",
     name: "Julia",
     role: "Designer and developer, WebWitch",
-    reply: "Want to tell me how it feels?"
+    reply: "Want to tell me about your business?"
   },
   clients: {
     title: "Already under the spell",

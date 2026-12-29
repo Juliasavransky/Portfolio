@@ -87,6 +87,24 @@ html[dir='rtl'] .stroke {
 .stroke[data-read] {
   background-size: 100% 0.55em;
 }
+/* The questions Julia asks, written by hand */
+.questions {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 4px solid #ffcc00;
+  color: #4b116f;
+  font-family: var(--font-hand), var(--font-title), sans-serif;
+  font-size: clamp(1.875rem, 3vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.1;
+  list-style: none;
+}
+.both {
+  font-weight: 700;
+}
 .name {
   font-size: clamp(2.5rem, 4.5vw, 3.5rem);
 }
@@ -121,7 +139,9 @@ html[lang='en'] .name small {
   }
   .photo {
     grid-area: 1 / 2;
-    align-self: center;
+    /* Julia stays beside her words while the letter is read. */
+    position: sticky;
+    inset-block-start: 8rem;
     width: 100%;
   }
 }

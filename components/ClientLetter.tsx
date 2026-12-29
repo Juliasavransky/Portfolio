@@ -43,7 +43,16 @@ export default function ClientLetter() {
             </span>
           </p>
           <p>{t.comfort}</p>
-          <p>{t.offer}</p>
+          <p>{t.ask}</p>
+          <ul className={styles.questions}>
+            {t.questions.map((question) => (
+              <li key={question}>{question}</li>
+            ))}
+          </ul>
+          <p>{t.start}</p>
+          <p>{t.wish}</p>
+          <p>{t.need}</p>
+          <p className={styles.both}>{t.both}</p>
           <p className={styles.name}>
             {t.name}
             <small>{t.role}</small>
