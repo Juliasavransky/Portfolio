@@ -52,7 +52,7 @@ export default function ClientLetter() {
           <p>{t.start}</p>
           <p>{t.wish}</p>
           <p>{t.need}</p>
-          <p className={styles.both}>{t.both}</p>
+          <p className={styles.result}>{t.result}</p>
           <p className={styles.name}>
             {t.name}
             <small>{t.role}</small>
