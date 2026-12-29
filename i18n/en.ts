@@ -385,6 +385,7 @@ const en: Dictionary = {
     keys: "With a keyboard: the arrows move the broom, and Space starts or ends a line.",
     penDown: "The broom is drawing",
     penUp: "The broom is in the air",
+    drawers: { brush: "Brush", mirror: "Repeats", colors: "Colors", stickers: "Stickers" },
     brush: "Draw with what?",
     brushes: { ink: "Ink", sparks: "Sparks", code: "Code", bubbles: "Bubbles", eraser: "Eraser" },
     ink: "Color",

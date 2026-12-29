@@ -390,6 +390,7 @@ const he = {
     keys: "במקלדת: החצים מזיזים את המטאטא, ורווח מתחיל קו או מסיים אותו.",
     penDown: "המטאטא מצייר",
     penUp: "המטאטא באוויר",
+    drawers: { brush: "מכחול", mirror: "חזרות", colors: "צבעים", stickers: "מדבקות" },
     brush: "במה מציירים?",
     brushes: { ink: "דיו", sparks: "ניצוצות", code: "קוד", bubbles: "בועות", eraser: "מחק" },
     ink: "צבע",
