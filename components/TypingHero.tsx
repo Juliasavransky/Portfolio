@@ -1,0 +1,332 @@
+import Link from 'next/link';
+import { type CSSProperties, type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react';
+import HeroShow, { type Show } from './HeroShow';
+import MagicKey, { type Magic } from './MagicKey';
+import styles from './TypingHero.module.css';
+import { hasOption } from '@/lib/a11y';
+import { rainConfetti } from '@/lib/confetti';
+import { useLang, useT } from '@/lib/i18n';
+import { fingerOf, HANDS, keyOf, ROWS, type Side, SPACE } from '@/lib/keyboard';
+
+const TYPE_MS = 75;
+const DELETE_MS = 26;
+const HOLD_MS = 480;
+const LEAD_STEP = 3;
+const LEAD_MS = 24;
+const LENS_STEP = 40;
+const SIDES = ['left', 'right'] as const satisfies readonly Side[];
+
+type Phase = 'typing' | 'done';
+type Spot = { x: number; y: number };
+
+const isCalm = () => hasOption('still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * The opening: paper hands type on the screen what Web Witch does, delete, and stop at the title.
+ * Then six picture keys wake up, each with an effect of its own.
+ * The real heading and text are always in the page. The typed copy is decoration.
+ */
+export default function TypingHero() {
+  const lang = useLang();
+  const { home } = useT();
+  const title = home.title.join('\n');
+  const [phase, setPhase] = useState<Phase>('typing');
+  const [text, setText] = useState('');
+  const [lead, setLead] = useState(0);
+  const [lens, setLens] = useState<(Spot & { zone: number }) | null>(null);
+  const [show, setShow] = useState<Show | null>(null);
+  /** The rocket took the gravity with it, until Ctrl+Z. */
+  const [floating, setFloating] = useState(false);
+  const [note, setNote] = useState('');
+  const [offer, setOffer] = useState<keyof typeof home.offers | null>(null);
+
+  const root = useRef<HTMLElement>(null);
+  const keyboard = useRef<HTMLDivElement>(null);
+  const hands = useRef<Partial<Record<Side, HTMLImageElement | null>>>({});
+  const paper = useRef<HTMLCanvasElement>(null);
+  const stopRain = useRef<(() => void) | null>(null);
+  /** Every new run of the typing cancels the one before it. */
+  const turn = useRef(0);
+
+  const keyElement = (key: string) => keyboard.current!.querySelector<HTMLElement>(`[data-key="${CSS.escape(key)}"]`)!;
+
+  /** Puts one fingertip on a key. */
+  const reach = (side: Side, finger: number, key: string, lower = 0) => {
+    const hand = hands.current[side];
+    if (!hand) return;
+    const { tips } = HANDS[side];
+    const el = keyElement(key);
+    const x = el.offsetLeft + el.offsetWidth / 2 - tips[finger][0] * hand.offsetWidth;
+    const y = el.offsetTop + el.offsetHeight * 0.6 - tips[finger][1] * hand.offsetHeight;
+    hand.style.transform = `translate(${x}px, ${y + lower * keyboard.current!.offsetHeight}px)`;
+  };
+  const rest = (lower: number) => {
+    keyboard.current?.querySelectorAll('[data-down]').forEach((el) => el.removeAttribute('data-down'));
+    SIDES.forEach((side) => reach(side, 2, side === 'left' ? 'd' : 'k', lower));
+  };
+  const press = (key: string) => {
+    keyboard.current!.querySelectorAll('[data-down]').forEach((el) => el.removeAttribute('data-down'));
+    keyElement(key).setAttribute('data-down', '');
+    const { side, finger } = fingerOf(key);
+    reach(side, finger, key);
+  };
+
+  const finish = () => {
+    turn.current++;
+    setText(title);
+    setLead(home.lead.length);
+    setPhase('done');
+    rest(0.42);
+  };
+
+  const type = async (phrases: string[]) => {
+    const mine = ++turn.current;
+    /** False once another run has started. */
+    const wait = async (ms: number) => {
+      await new Promise((resolve) => setTimeout(resolve, ms));
+      return turn.current === mine;
+    };
+    setPhase('typing');
+    setText('');
+    setLead(0);
+    rest(0);
+    let now = '';
+    if (!(await wait(HOLD_MS))) return;
+    for (const phrase of [...phrases, title]) {
+      while (!phrase.startsWith(now)) {
+        now = now.slice(0, -1);
+        setText(now);
+        if (!(await wait(DELETE_MS))) return;
+      }
+      while (now !== phrase) {
+        const letter = phrase[now.length];
+        now += letter;
+        press(keyOf(letter));
+        setText(now);
+        if (!(await wait(TYPE_MS * (0.7 + Math.random() * 0.6)))) return;
+      }
+      if (!(await wait(HOLD_MS))) return;
+    }
+    for (let n = 0; n < home.lead.length; n += LEAD_STEP) {
+      setLead(n);
+      // The keys follow slower than the letters, or they would only flicker.
+      if (n % (LEAD_STEP * 3) === 0) press(keyOf(home.lead[n]));
+      if (!(await wait(LEAD_MS))) return;
+    }
+    finish();
+  };
+
+  const replay = () => {
+    setOffer(null);
+    setNote('');
+    setFloating(false);
+    type(home.phrases);
+  };
+
+  useEffect(() => {
+    // One frame later, when the sizes of the keys are known.
+    const frame = requestAnimationFrame(() => (isCalm() ? finish() : type(home.phrases)));
+    const onResize = () => rest(0.42);
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', onResize);
+      // Cancels the typing, whichever run it is by now.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      turn.current++;
+      stopRain.current?.();
+    };
+    // Runs once. The language changes only with a full load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const rain = () => {
+    if (isCalm()) return;
+    const el = paper.current!;
+    stopRain.current?.();
+    el.hidden = false;
+    stopRain.current = rainConfetti(el, () => {
+      el.hidden = true;
+    });
+  };
+
+  const moveLens = (spot: Spot) => {
+    const { clientWidth, clientHeight } = root.current!;
+    const x = Math.max(0, Math.min(clientWidth, spot.x));
+    const y = Math.max(0, Math.min(clientHeight, spot.y));
+    // Three columns and two rows, each with a secret of its own.
+    const column = Math.min(2, Math.floor((x / clientWidth) * 3));
+    setLens({ x, y, zone: column + (y > clientHeight / 2 ? 3 : 0) });
+  };
+
+  /** Takes back whatever the other keys did, and types the title again. */
+  const undo = () => {
+    stopRain.current?.();
+    paper.current!.hidden = true;
+    setShow(null);
+    setFloating(false);
+    if (!isCalm()) type([]);
+  };
+
+  const onPress = (key: Magic) => {
+    if (phase === 'typing') finish();
+    setOffer(null);
+    setNote('');
+    if (key !== 'lens') setLens(null);
+    if (key === 'lens') {
+      if (lens) setLens(null);
+      else moveLens({ x: root.current!.clientWidth / 2, y: root.current!.clientHeight * 0.3 });
+    }
+    if (key === 'confetti') {
+      rain();
+      setNote(home.confettiDone);
+    }
+    if (key === 'control') {
+      undo();
+      setNote(home.undone);
+    }
+    if (key === 'escape' || key === 'mail') {
+      setOffer(key);
+      if (!isCalm()) setShow(key);
+    }
+    if (key === 'space') {
+      setFloating(true);
+      setNote(home.floating);
+      if (!isCalm()) setShow(key);
+    }
+  };
+
+  const spotOf = (event: { clientX: number; clientY: number }): Spot => {
+    const box = root.current!.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  };
+  const onMove = (event: PointerEvent) => {
+    if (lens) moveLens(spotOf(event));
+  };
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') setLens(null);
+    const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!way || !lens) return;
+    event.preventDefault();
+    moveLens({ x: lens.x + way[0] * LENS_STEP, y: lens.y + way[1] * LENS_STEP });
+  };
+
+  const lines = text.split('\n');
+  const done = phase === 'done';
+  return (
+    <section
+      ref={root}
+      className={styles.hero}
+      data-phase={phase}
+      data-lens={Boolean(lens)}
+      onPointerMove={onMove}
+      onPointerDown={onMove}
+      onKeyDown={onKey}
+    >
+      <div className={styles.monitor}>
+        <div className={styles.bar}>
+          <span aria-hidden='true' />
+          <button type='button' onClick={done ? replay : finish}>
+            {done ? home.again : home.skip}
+          </button>
+        </div>
+        <div className={styles.screen}>
+          <h1 className='srOnly'>
+            {home.topic}. {home.title.join(' ')}
+          </h1>
+          <p className='srOnly'>{home.lead}</p>
+          <p className={styles.topic} aria-hidden='true'>
+            {home.topic}
+          </p>
+          <div className={styles.typed} aria-hidden='true' data-wide={text.startsWith('W')}>
+            {[0, 1].map((line) => (
+              <div key={line}>
+                {floating
+                  ? [...(lines[line] ?? '')].map((letter, i) => (
+                      <span
+                        key={i}
+                        className={styles.letter}
+                        style={{ '--i': i, '--way': ((i * 7 + line * 3 + 1) % 5) - 2 } as CSSProperties}
+                      >
+                        {letter}
+                      </span>
+                    ))
+                  : lines[line]}
+                {line === lines.length - 1 && !floating && (!lead || done) && <i className={styles.caret} />}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className={styles.words}>
+        <p className={styles.lead} aria-hidden='true'>
+          {/* The whole text keeps its place, so nothing moves while it is typed. */}
+          {home.lead.slice(0, lead)}
+          <span>{home.lead.slice(lead)}</span>
+        </p>
+        <div className={styles.actions}>
+          <Link href={`/${lang}/contact`} className={`${styles.cta} pressable`}>
+            {home.cta}
+          </Link>
+          <Link href={`/${lang}/projects`} className={`${styles.second} pressable`}>
+            {home.work}
+          </Link>
+        </div>
+      </div>
+      <p className={styles.hint} role='status'>
+        {offer ? (
+          <Link href={`/${lang}/${home.offers[offer].page}`}>{home.offers[offer].text}</Link>
+        ) : (
+          note || (done && home.hint)
+        )}
+      </p>
+      <div ref={keyboard} className={styles.keyboard} dir='ltr' data-awake={done}>
+        <div className={styles.top}>
+          <MagicKey name='escape' onPress={onPress} />
+          <MagicKey name='confetti' onPress={onPress} />
+          <MagicKey name='lens' pressed={Boolean(lens)} onPress={onPress} />
+          <MagicKey name='mail' onPress={onPress} />
+        </div>
+        <div className={styles.keys} aria-hidden='true'>
+          {ROWS.flat().map(([latin, hebrew]) => (
+            <span key={latin} data-key={latin}>
+              {latin}
+              <b>{hebrew}</b>
+            </span>
+          ))}
+        </div>
+        <div className={styles.bottom}>
+          <MagicKey name='control' onPress={onPress} />
+          <span data-key={SPACE}>
+            <MagicKey name='space' onPress={onPress} />
+          </span>
+        </div>
+        {SIDES.map((side) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={side}
+            ref={(el) => {
+              hands.current[side] = el;
+            }}
+            className={styles.hand}
+            src={HANDS[side].src}
+            width={HANDS[side].width}
+            height={HANDS[side].height}
+            alt=''
+            draggable={false}
+          />
+        ))}
+        {show && <HeroShow key={show} show={show} onEnd={() => setShow(null)} />}
+      </div>
+      {lens && (
+        <div className={styles.lens} style={{ left: lens.x, top: lens.y }} aria-hidden='true'>
+          <span key={lens.zone}>{home.secrets[lens.zone]}</span>
+        </div>
+      )}
+      <p role='status' className='srOnly'>
+        {lens && home.secrets[lens.zone]}
+      </p>
+      <canvas ref={paper} className={styles.confetti} aria-hidden='true' hidden />
+    </section>
+  );
+}
