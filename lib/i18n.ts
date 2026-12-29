@@ -6,7 +6,9 @@ import he from '@/i18n/he';
 export type Lang = 'he' | 'en';
 /** The pages of the main menu. */
 export const PAGES = ['home', 'about', 'process', 'projects', 'contact'] as const;
-export type PageName = (typeof PAGES)[number] | 'accessibility' | 'privacy' | 'terms';
+/** The pages that only the footer links to. */
+export const INFO_PAGES = ['faq', 'accessibility', 'privacy', 'terms', 'sitemap'] as const;
+export type PageName = (typeof PAGES)[number] | (typeof INFO_PAGES)[number];
 
 const dictionaries = { he, en };
 

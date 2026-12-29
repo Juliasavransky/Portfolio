@@ -104,7 +104,7 @@ export default function Process({ drafts }: DraftProps) {
           </div>
         </div>
       </div>
-      <Faq drafts={drafts} />
+      <Faq drafts={drafts} short />
       {/* Previews only, until Julia picks the site for the pictures. */}
       {drafts && (
         <div className={styles.compare} role='group' aria-label={t.compare.label}>
