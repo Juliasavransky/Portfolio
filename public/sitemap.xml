@@ -49,6 +49,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/terms"/>
   </url>
   <url>
+    <loc>https://www.webwitch.click/he/faq</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/faq"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/he/sitemap</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/sitemap"/>
+  </url>
+  <url>
     <loc>https://www.webwitch.click/en/home</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/home"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/home"/>
@@ -95,5 +107,17 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/terms"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/terms"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/en/faq</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/faq"/>
+  </url>
+  <url>
+    <loc>https://www.webwitch.click/en/sitemap</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.webwitch.click/he/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.webwitch.click/en/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.webwitch.click/he/sitemap"/>
   </url>
 </urlset>

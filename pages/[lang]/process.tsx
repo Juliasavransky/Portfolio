@@ -102,7 +102,7 @@ export default function Process({ drafts }: DraftProps) {
           </div>
         </div>
       </div>
-      <Faq drafts={drafts} />
+      <Faq drafts={drafts} short />
     </>
   );
 }

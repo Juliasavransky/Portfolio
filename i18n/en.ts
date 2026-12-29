@@ -42,6 +42,14 @@ const en: Dictionary = {
     terms: {
       title: "Terms of Use | Web Witch",
       description: "The short rules of this site: what is allowed, what belongs to whom and which law applies."
+    },
+    faq: {
+      title: "Questions and Answers About Building a Website | Web Witch",
+      description: "What it costs, how long it takes, who owns the site and what happens after launch. My answers to the questions I get most."
+    },
+    sitemap: {
+      title: "Site Map | Web Witch",
+      description: "All the pages of Web Witch in one place, with a few words about each."
     }
   },
   nav: {
@@ -112,9 +120,11 @@ const en: Dictionary = {
     site: "Where to now?",
     talk: "Feel like talking?",
     info: "Out in the open",
+    faq: "Questions and answers",
     accessibility: "Accessibility statement",
     privacy: "Privacy policy",
     terms: "Terms of use",
+    sitemap: "Site map",
     consent: "Change my answer about measuring"
   },
   consent: {
@@ -209,9 +219,13 @@ const en: Dictionary = {
     translated: "Translated from Hebrew"
   },
   faq: {
+    // Only on the page of its own.
+    topic: "Questions about building a website",
     title: "I get asked a lot",
     more: "Still wondering about something?",
     moreLink: "Want to write to me?",
+    // Under the few questions of the process page, which are marked "short".
+    all: "Want to see all the questions?",
     // "missing" answers wait for facts from Julia and show only as drafts.
     items: [
       {
@@ -241,6 +255,7 @@ const en: Dictionary = {
       },
       {
         q: "How much does it cost?",
+        short: true,
         a: "It depends on what your business needs. Every type of site has a base price.\nFrom there it changes with the number of pages and what the site has to do. A shop, for example, is a very different job from a landing page.\nYou can know your price after a discovery call.",
         book: "Want to book one?",
         missing: false
@@ -267,16 +282,19 @@ const en: Dictionary = {
       },
       {
         q: "Can I update the site myself?",
+        short: true,
         a: "Yes, if we plan for it. And if you'd rather not, you can leave it to me.\nOn your own: I build you one more system, a kind of back room for your site, at an extra charge. You use it to change what the site shows. It mostly suits shops with up to 100 or 200 products. It also suits talks, workshops and anything with a changing price or date.\nWith me: you write to me what to change, and I change it. The price is by the hour.",
         missing: false
       },
       {
         q: "What happens after launch?",
+        short: true,
         a: "I don't disappear. I'm still here when the site is live, and I reply within 24 hours on working days.\nSomething isn't working in the first month? I fix it, free of charge.\nSomething stopped working for a technical reason later on? I make sure the site works again. Changes made to the site without me aren't part of the support.\nWant to upgrade or add something? You can always ask me. Changes and additions are priced by the hour.",
         missing: false
       },
       {
         q: "Will the site be mine in the end?",
+        short: true,
         a: "Yes. The site is yours, and so is the domain.\nWant the code too, for example to move to another developer? I'll give it to you.",
         missing: false
       }
@@ -497,6 +515,10 @@ const en: Dictionary = {
     copied: "Code copied",
     termsTitle: "Good to know",
     terms: couponTerms
+  },
+  sitemap: {
+    title: "Site map",
+    lead: "Every page in one place. Where would you like to go?"
   },
   accessibility: {
     title: "Accessibility statement",
