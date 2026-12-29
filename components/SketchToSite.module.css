@@ -1,0 +1,249 @@
+/* Registered, so it can move smoothly. The names are global: see CLAUDE.md. */
+@property --sketch-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 25%;
+}
+
+.opening {
+  --rest: 50%;
+  --from: 104%;
+  --sketch-x: var(--rest);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  transition: --sketch-x 600ms var(--ease-in-out);
+  animation: sweep 1500ms 2300ms var(--ease-in-out) backwards;
+}
+html[lang='en'] .opening {
+  --from: -4%;
+}
+.opening[data-moved] {
+  animation: none;
+}
+.opening[data-dragging] {
+  transition: none;
+}
+@keyframes sweep {
+  from {
+    --sketch-x: var(--from);
+  }
+}
+
+/* On a phone the words stand alone, and the picture below them is swept. */
+.done {
+  display: contents;
+}
+.done > * {
+  background: var(--purple);
+}
+.words {
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0.5rem;
+}
+.sketch .words {
+  display: none;
+}
+.done .screen,
+.sketch,
+.broom {
+  grid-area: 2 / 1;
+}
+.screen {
+  display: grid;
+  justify-items: center;
+  padding: 1.5rem var(--gutter) 2.5rem;
+}
+/* Paper with a faint grid */
+.sketch {
+  background:
+    linear-gradient(rgb(123 123 125 / 0.16) 1px, transparent 1px) 0 0 / 100% 2rem,
+    linear-gradient(90deg, rgb(123 123 125 / 0.16) 1px, transparent 1px) 0 0 / 2rem 100%,
+    var(--white);
+  color: var(--purple);
+  clip-path: inset(0 calc(100% - var(--sketch-x)) 0 0);
+  pointer-events: none;
+}
+html[lang='en'] .sketch {
+  clip-path: inset(0 0 0 var(--sketch-x));
+}
+.title {
+  display: grid;
+  font-family: var(--font-title), sans-serif;
+  font-size: 19vw;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+html[lang='en'] .title {
+  font-size: 12vw;
+}
+.title span:last-child {
+  color: var(--yellow);
+}
+.lead {
+  max-width: 28em;
+  margin-block: 1rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  text-wrap: pretty;
+}
+.screen :is(img, svg) {
+  width: min(68vw, 19rem);
+  height: auto;
+}
+.screen img {
+  border: 6px solid var(--yellow);
+  border-radius: 1.5rem;
+}
+.screen .wide {
+  display: none;
+}
+.sketch svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sketch path {
+  stroke-dasharray: 1;
+  animation: draw 600ms calc(var(--turn) * 140ms) var(--ease-in-out) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.broom {
+  position: relative;
+  /* From the left in both languages. It stops before the edge, clear of the floating buttons, so it can always be caught. */
+  --edge: 5.5rem;
+  left: clamp(var(--edge), var(--sketch-x), 100% - var(--edge));
+  justify-self: left;
+  align-self: end;
+  margin-block-end: 3rem;
+  width: clamp(3.75rem, 7vw, 6.5rem);
+  aspect-ratio: 215 / 543;
+  translate: -50% 0;
+  rotate: 14deg;
+  transform-origin: 50% 0;
+  filter: drop-shadow(2px 0 var(--bg)) drop-shadow(-2px 0 var(--bg)) drop-shadow(0 2px var(--bg)) drop-shadow(0 -2px var(--bg));
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  animation: wag 300ms 2300ms 5 alternate ease-in-out;
+}
+@keyframes wag {
+  to {
+    rotate: -18deg;
+  }
+}
+.broom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  mask: url('/images/broom.svg') center / contain no-repeat;
+}
+.hint {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.1rem 0.75rem;
+  background: var(--yellow);
+  border-radius: var(--radius);
+  color: var(--bg);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.slider:focus-visible + .broom {
+  outline: 3px solid var(--yellow);
+  outline-offset: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening,
+  .opening :is(path, .broom) {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* On a wide screen the broom sweeps the whole opening, words included. */
+@media (min-width: 900px) {
+  .opening {
+    --rest: 25%;
+    min-height: calc(100svh - 10rem);
+  }
+  html[lang='en'] .opening {
+    --rest: 75%;
+  }
+  .done,
+  .sketch,
+  .broom {
+    grid-area: 1 / 1;
+  }
+  .done,
+  .sketch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem var(--gutter);
+  }
+  .done {
+    background: var(--purple);
+  }
+  .sketch .words {
+    display: block;
+  }
+  .done .screen {
+    grid-area: auto;
+  }
+  .words,
+  .screen {
+    padding: 0;
+  }
+  .title {
+    font-size: min(9.5vw, 28svh);
+  }
+  html[lang='en'] .title {
+    font-size: min(5vw, 24svh);
+  }
+  .sketch .title span:not(:first-child) {
+    color: var(--purple);
+    font-family: var(--font-hand), cursive;
+    font-size: 1.2em;
+    line-height: 0.79;
+    letter-spacing: 0.02em;
+  }
+  .sketch .lead {
+    font-family: var(--font-hand), cursive;
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  /* The screen runs off the edge of the page. */
+  .screen {
+    width: calc(100% + var(--gutter) + 6vw);
+    rotate: -4deg;
+  }
+  .screen .wide {
+    display: block;
+    width: 100%;
+  }
+  .screen img {
+    border-radius: var(--radius);
+  }
+  .screen .phone {
+    display: none;
+  }
+  .broom {
+    --edge: 0.75rem;
+    top: 8%;
+    align-self: center;
+    margin: 0;
+  }
+}

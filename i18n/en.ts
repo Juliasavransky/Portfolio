@@ -235,13 +235,19 @@ const en: Dictionary = {
         missing: false
       },
       {
-        q: "How much does it cost?",
-        a: "Waiting for Julia: how the price is set, with no amount.",
-        missing: true
+        q: "What should I prepare before we start?",
+        a: "For the discovery call? Nothing. Just tell me about your business.\nAfter it I send you a questionnaire. Have a logo, pictures or texts? That's the time to send them. No texts yet? I can help you write them.",
+        missing: false
       },
       {
-        q: "When do I pay?",
-        a: "In two or three payments, whichever suits you. The first before we start, and the last before we go live. Chose three? The middle one comes after the first round of changes.",
+        q: "How much does it cost?",
+        a: "It depends on what your business needs. Every type of site has a base price.\nFrom there it changes with the number of pages and what the site has to do. A shop, for example, is a very different job from a landing page.\nYou can know your price after a discovery call.",
+        book: "Want to book one?",
+        missing: false
+      },
+      {
+        q: "What else will I pay for, besides building the site?",
+        a: "Every site needs a domain, which is its address, and hosting, the place where it lives.\nSometimes it also needs card payments, an automation or an add-on from another company.\nNone of these are part of the building price. Before we start, we'll go over what your site needs.",
         missing: false
       },
       {
@@ -250,14 +256,29 @@ const en: Dictionary = {
         missing: false
       },
       {
+        q: "What if I already have an old site?",
+        a: "We can take the good parts with us. First we look at what's there together. In most cases I can move the content to the new site.\nThe old site can stay live until the new one is ready.\nPages that already appear on Google can lead to the new pages. Your place on Google may move a little at first, and that's normal.",
+        missing: false
+      },
+      {
+        q: "Can I keep the address of my old site?",
+        a: "Yes, if the address is yours. I connect it to the new site, and anyone who knows it will still find you.\nSometimes the address is registered to whoever built the old site. Then it has to be moved to you first. Not sure? We can check it together.",
+        missing: false
+      },
+      {
         q: "Can I update the site myself?",
-        a: "Waiting for Julia: what a client can change alone, and how.",
-        missing: true
+        a: "Yes, if we plan for it. And if you'd rather not, you can leave it to me.\nOn your own: I build you one more system, a kind of back room for your site, at an extra charge. You use it to change what the site shows. It mostly suits shops with up to 100 or 200 products. It also suits talks, workshops and anything with a changing price or date.\nWith me: you write to me what to change, and I change it. The price is by the hour.",
+        missing: false
       },
       {
         q: "What happens after launch?",
-        a: "Waiting for Julia: what support comes after launch.",
-        missing: true
+        a: "I don't disappear. I'm still here when the site is live, and I reply within 24 hours on working days.\nSomething isn't working in the first month? I fix it, free of charge.\nSomething stopped working for a technical reason later on? I make sure the site works again. Changes made to the site without me aren't part of the support.\nWant to upgrade or add something? You can always ask me. Changes and additions are priced by the hour.",
+        missing: false
+      },
+      {
+        q: "Will the site be mine in the end?",
+        a: "Yes. The site is yours, and so is the domain.\nThe code behind the site stays mine.",
+        missing: false
       }
     ]
   },
@@ -294,9 +315,15 @@ const en: Dictionary = {
   },
   process: {
     topic: "Building a business website, step by step",
-    title: "How a website is born",
+    title: ["How a website", "is born"],
     lead: "No website starts with code. Each step says what I do, and what I need from you.",
     facts: ["Usually up to a month, depending on the project", "Two rounds of changes", "Two or three payments, your choice"],
+    sketch: {
+      hint: "Want to sweep?",
+      label: "A broom that turns a sketch into a website",
+      value: "{n} percent website, the rest is a sketch",
+    },
+    body: ["idea", "skeleton", "veins", "organs", "muscles", "skin", "life"],
     me: "Me",
     you: "You",
     // Shows only as a draft. The steps themselves also wait for Julia's approval.
@@ -343,8 +370,8 @@ const en: Dictionary = {
       {
         title: "And then?",
         note: "",
-        me: "I check that everything works, hand over the access and show you around. A week later I come back to ask how it's going.",
-        you: "You try to update something yourself, and ask whatever you need."
+        me: "I hand over the access, and a week later I come back to ask how it's going. Something isn't working in the first month? I fix it, free of charge.",
+        you: "You write to me if something isn't working, or if you have a new idea."
       },
     ],
     paymentsTitle: "When do I pay?",
