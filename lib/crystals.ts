@@ -5,13 +5,9 @@ import { stored } from './stored';
 export const CRYSTALS = ['star', 'bolt', 'spiral'] as const;
 export type CrystalName = (typeof CRYSTALS)[number];
 
-/** Off in production until the server has a key for the coupons (next.config.mjs). */
-export const CRYSTALS_ON = Boolean(process.env.CRYSTALS_ON);
-
 /** Kept on the visitor's device, because the crystals are on different pages. */
 const collected = stored<CrystalName[]>('ww-collected', []);
 export const useCollected = collected.useValue;
-
 
 /** Seconds that the slots stay on the screen when the header itself is scrolled away. The last crystal has a link to press. */
 const STAY = 2.2;

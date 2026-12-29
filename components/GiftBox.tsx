@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import styles from './GiftBox.module.css';
 import HutGift, { goToLetter } from './HutGift';
-import { CRYSTALS, CRYSTALS_ON, isCalm, useCollected } from '@/lib/crystals';
+import { CRYSTALS, isCalm, useCollected } from '@/lib/crystals';
 import { useT } from '@/lib/i18n';
-import { myCoupon } from '@/lib/myCoupon';
+import { COUPON_CODE, myCoupon } from '@/lib/myCoupon';
 
 /** The gift opens as a window on phones, where a longer page would push the form away, and in place on wider screens. */
 const SMALL = '(max-width: 799px)';
@@ -17,7 +17,7 @@ export default function GiftBox() {
   const [popup, setPopup] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const section = useRef<HTMLElement>(null);
-  if (!CRYSTALS_ON || collected.length < CRYSTALS.length) return null;
+  if (collected.length < CRYSTALS.length) return null;
 
   const toggle = () => {
     if (matchMedia(SMALL).matches) {
@@ -57,7 +57,7 @@ export default function GiftBox() {
           <h2 id='gift-title'>{t.giftTitle}</h2>
           {known ? (
             <p>
-              {t.code}: <strong dir='ltr'>{coupon.code}</strong>
+              {t.code}: <strong dir='ltr'>{COUPON_CODE}</strong>
             </p>
           ) : (
             <p>{t.giftText}</p>

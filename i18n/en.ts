@@ -428,7 +428,6 @@ const en: Dictionary = {
     seeAgain: "See the surprise again?",
     sealed: "You collected all the crystals. What waits under the grey layer?",
     gift: "You get 10% off working with me.",
-    failed: "The code got stuck in the chimney. Your crystals are safe.",
     write: "The code is in the letter. Shall we go on?",
     letter: "I found the three crystals. My code: {code}",
     mailSubject: "I opened the hut",
@@ -436,12 +435,8 @@ const en: Dictionary = {
     address: "Email works too:",
     scratch: "Feel like scratching?",
     reveal: "Reveal without scratching?",
-    coverAgain: "Cover it and scratch again?",
-    waiting: "The witch is writing your code",
-    retry: "Try again?",
     code: "Your code",
     until: "Good until {date}",
-    test: "This is a trial version, so this code isn't worth a discount.",
     copy: "Copy the code?",
     copied: "Code copied",
     termsTitle: "Good to know",
@@ -612,8 +607,6 @@ const en: Dictionary = {
         ]
       },
       {
-        // Shows while the crystals are on.
-        coupon: true,
         title: "Found a coupon in the hut?",
         items: ["The coupon is worth 10% off.", ...couponTerms].map((text) => ({ text, missing: false }))
       },

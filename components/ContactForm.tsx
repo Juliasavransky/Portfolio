@@ -5,7 +5,7 @@ import styles from './ContactForm.module.css';
 import { PlaneIcon } from './Icons';
 import { hasOption } from '@/lib/a11y';
 import { useLang, useT } from '@/lib/i18n';
-import { myCoupon } from '@/lib/myCoupon';
+import { COUPON_CODE, myCoupon } from '@/lib/myCoupon';
 import { flyLetter } from '@/lib/paperPlane';
 import { BOOKING_URL, whatsappUrl } from '@/lib/site';
 
@@ -26,7 +26,7 @@ export default function ContactForm() {
   const lang = useLang();
   const { contact: t, booking, common, footer, crystals } = useT();
   const coupon = myCoupon.useValue();
-  const code = coupon?.scratched && !coupon.sent ? coupon.code : '';
+  const code = coupon?.scratched && !coupon.sent ? COUPON_CODE : '';
   const [status, setStatus] = useState<Status>('idle');
 
   const today = useToday(lang);

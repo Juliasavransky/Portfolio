@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { type MouseEvent, type PointerEvent, useEffect, useRef, useState } from 'react';
 import Crystal from './Crystal';
 import styles from './HiddenCrystal.module.css';
-import { collect, CRYSTALS, CRYSTALS_ON, type CrystalName, hintOnce, isCalm, useCollected } from '@/lib/crystals';
+import { collect, CRYSTALS, type CrystalName, hintOnce, isCalm, useCollected } from '@/lib/crystals';
 import { useLang, useT } from '@/lib/i18n';
 
 /** Seconds on a page, with its tab open, before an arrow points at its crystal. */
@@ -13,10 +13,6 @@ type Place = 'here' | 'above' | 'below' | 'busy';
 
 /** One crystal at the side of a page. Under the mouse, or after a tap, it flies into its slot in the header. */
 export default function HiddenCrystal({ name }: { name: CrystalName }) {
-  return CRYSTALS_ON ? <Shown name={name} /> : null;
-}
-
-function Shown({ name }: { name: CrystalName }) {
   const lang = useLang();
   const { crystals: t } = useT();
   const collected = useCollected();

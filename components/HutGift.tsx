@@ -4,7 +4,7 @@ import styles from './HutGift.module.css';
 import ScratchCard from './ScratchCard';
 import { isCalm } from '@/lib/crystals';
 import { useLang, useT } from '@/lib/i18n';
-import { myCoupon } from '@/lib/myCoupon';
+import { COUPON_CODE, myCoupon, startCoupon } from '@/lib/myCoupon';
 import { EMAIL } from '@/lib/site';
 
 /** To the contact form. ContactForm has written the code into the letter by then. */
@@ -30,46 +30,13 @@ function Gift({ onWrite }: { onWrite: () => void }) {
   const lang = useLang();
   const { crystals: t } = useT();
   const coupon = myCoupon.useValue();
-  const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
-  const asking = useRef(false);
   const card = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (failed || asking.current || myCoupon.get()) return;
-    asking.current = true;
-    fetch('/api/coupon', { method: 'POST' })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(String(res.status));
-        myCoupon.set(await res.json());
-      })
-      .catch(() => setFailed(true))
-      .finally(() => {
-        asking.current = false;
-      });
-  }, [failed]);
-
-  if (!coupon) {
-    return failed ? (
-      <div role='alert'>
-        <p className='lead'>{t.failed}</p>
-        <button type='button' className='button' onClick={() => setFailed(false)}>
-          {t.retry}
-        </button>
-      </div>
-    ) : (
-      <p className='lead' role='status'>
-        {t.waiting}
-      </p>
-    );
-  }
+  useEffect(startCoupon, []);
+  if (!coupon) return null;
 
   const { scratched = false } = coupon;
-  const isTest = coupon.code.startsWith('TEST');
-  const cover = (scratched: boolean) => {
-    setCopied(false);
-    myCoupon.set({ ...coupon, scratched });
-  };
+  const uncover = () => myCoupon.set({ ...coupon, scratched: true });
 
   const until = new Date(`${coupon.until}T12:00:00Z`).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB', {
     day: 'numeric',
@@ -78,17 +45,17 @@ function Gift({ onWrite }: { onWrite: () => void }) {
     timeZone: 'UTC',
   });
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(
-    t.mailBody.replace('{code}', coupon.code),
+    t.mailBody.replace('{code}', COUPON_CODE),
   )}`;
   return (
     <>
       <p className='lead'>{scratched ? t.gift : t.sealed}</p>
       <div ref={card} tabIndex={-1} className={styles.ticket}>
-        <ScratchCard label={t.scratch} covered={!scratched} onReveal={() => cover(true)}>
+        <ScratchCard label={t.scratch} covered={!scratched} onReveal={uncover}>
           <div className={styles.coupon}>
             <p>
               {t.code}
-              <strong dir='ltr'>{coupon.code}</strong>
+              <strong dir='ltr'>{COUPON_CODE}</strong>
               {t.until.replace('{date}', until)}
             </p>
             <span>10%</span>
@@ -101,7 +68,7 @@ function Gift({ onWrite }: { onWrite: () => void }) {
             type='button'
             className={styles.copy}
             onClick={() => {
-              cover(true);
+              uncover();
               // This button is gone now, so the focus moves to what it showed.
               card.current?.focus({ preventScroll: true });
             }}
@@ -112,14 +79,6 @@ function Gift({ onWrite }: { onWrite: () => void }) {
       )}
       {scratched && (
         <>
-          {isTest && (
-            <p className={styles.test}>
-              {t.test}{' '}
-              <button type='button' onClick={() => cover(false)}>
-                {t.coverAgain}
-              </button>
-            </p>
-          )}
           <p className={styles.actions}>
             <button type='button' className='button' onClick={onWrite}>
               {t.write}
@@ -128,7 +87,7 @@ function Gift({ onWrite }: { onWrite: () => void }) {
               type='button'
               className={styles.copy}
               onClick={() =>
-                navigator.clipboard.writeText(coupon.code).then(
+                navigator.clipboard.writeText(COUPON_CODE).then(
                   () => setCopied(true),
                   () => setCopied(false),
                 )
@@ -146,7 +105,7 @@ function Gift({ onWrite }: { onWrite: () => void }) {
         </>
       )}
       <p role='status' className='srOnly'>
-        {scratched && (copied ? t.copied : `${t.code}: ${coupon.code}`)}
+        {scratched && (copied ? t.copied : `${t.code}: ${COUPON_CODE}`)}
       </p>
       <h3>{t.termsTitle}</h3>
       <ul className='list'>

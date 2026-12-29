@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import Crystal from './Crystal';
 import styles from './CrystalSlots.module.css';
-import { CRYSTALS, CRYSTALS_ON, useCollected } from '@/lib/crystals';
+import { CRYSTALS, useCollected } from '@/lib/crystals';
 import { useLang, useT } from '@/lib/i18n';
 import { myCoupon } from '@/lib/myCoupon';
 
@@ -12,7 +12,6 @@ export default function CrystalSlots() {
   const { crystals: t } = useT();
   const collected = useCollected();
   const onContact = useRouter().pathname.endsWith('/contact');
-  if (!CRYSTALS_ON) return null;
 
   const full = collected.length === CRYSTALS.length;
   const opened = myCoupon.useValue()?.scratched;
