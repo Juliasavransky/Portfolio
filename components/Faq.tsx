@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import styles from './Faq.module.css';
 import { useLang, useT } from '@/lib/i18n';
+import { BOOKING_URL } from '@/lib/site';
 
 export default function Faq({ drafts }: { drafts: boolean }) {
   const lang = useLang();
@@ -30,7 +31,25 @@ export default function Faq({ drafts }: { drafts: boolean }) {
               </span>
               <span className={styles.mark} aria-hidden='true' />
             </summary>
-            <p className={styles.answer}>{item.a}</p>
+            <div className={styles.answer}>
+              {item.a.split('\n').map((part) => (
+                <p key={part}>{part}</p>
+              ))}
+              {'book' in item && (
+                <p>
+                  {BOOKING_URL ? (
+                    <a href={BOOKING_URL} target='_blank' rel='noopener noreferrer' className={styles.link}>
+                      {item.book}
+                      <span className='srOnly'> {common.newTab}</span>
+                    </a>
+                  ) : (
+                    <Link href={`/${lang}/contact`} className={styles.link}>
+                      {item.book}
+                    </Link>
+                  )}
+                </p>
+              )}
+            </div>
           </details>
         ))}
       </div>

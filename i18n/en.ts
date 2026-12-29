@@ -212,8 +212,9 @@ const en: Dictionary = {
       },
       {
         q: "How much does it cost?",
-        a: "Waiting for Julia: how the price is set, with no amount.",
-        missing: true
+        a: "It depends on what your business needs. Every type of site has a base price.\nFrom there it changes with the number of pages and what the site has to do. A shop, for example, is a very different job from a landing page.\nYou can know your price after a discovery call.",
+        book: "Want to book one?",
+        missing: false
       },
       {
         q: "How long does it take?",
@@ -222,13 +223,13 @@ const en: Dictionary = {
       },
       {
         q: "Can I update the site myself?",
-        a: "Waiting for Julia: what a client can change alone, and how.",
-        missing: true
+        a: "Yes, if we plan for it. And if you'd rather not, you can leave it to me.\nOn your own: I build you one more system, a kind of back room for your site. You use it to change what the site shows. It mostly suits shops with up to 100 or 200 products. It also suits talks, workshops and anything with a changing price or date.\nWith me: you write to me what to change, and I change it. The price is by the hour.",
+        missing: false
       },
       {
         q: "What happens after launch?",
-        a: "Waiting for Julia: what support comes after launch.",
-        missing: true
+        a: "I don't disappear. I'm still here after the site is live.\nSomething isn't working in the first month? You write to me, and I fix it as soon as I can. It shouldn't happen, but it's good to know who to ask.\nLater on, you can still ask me about upgrades, additions and new ideas. Changes and additions are priced by the hour.",
+        missing: false
       }
     ]
   },
@@ -320,8 +321,8 @@ const en: Dictionary = {
       {
         title: "And then?",
         note: "",
-        me: "I check that everything works, hand over the access and show you around. A week later I come back to ask how it's going.",
-        you: "You try to update something yourself, and ask whatever you need."
+        me: "I hand over the access, and a week later I come back to ask how it's going. Something isn't working in the first month? I fix it.",
+        you: "You write to me if something isn't working, or if you have a new idea."
       },
     ],
     paymentsTitle: "When do I pay?",
