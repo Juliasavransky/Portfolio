@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import styles from './ProcessPicture.module.css';
+import type { ProcessSite } from '@/data/processSites';
 import { useLang, useT } from '@/lib/i18n';
-import { roughBox, scribble } from '@/lib/rough';
 import { useBroom } from '@/lib/useBroom';
 
 /** The step in which the site goes live: the sketch is swept away for good. */
@@ -29,18 +29,6 @@ const LAYERS: Layer[] = [
     'M330 170c30-50 60 40 90-10s50 40 80-6',
   ] },
   { name: 'heart', from: 0, to: 2, paths: ['M410 640C250 540 260 420 330 410c50-6 76 40 80 70 8-34 40-76 90-66 70 14 70 130-90 226z', 'M420 610C300 530 296 450 336 436'] },
-  { name: 'skeleton', from: 1, to: 4, paths: [
-    roughBox(16, 18, 788, 116, 2, 7),
-    'M410 28a48 48 0 1 1-2 0z',
-    roughBox(24, 36, 98, 44, 9),
-    'M750 56h40M750 70h40',
-    roughBox(130, 164, 560, 124, 14, 7),
-    roughBox(202, 308, 416, 446, 5, 8),
-    roughBox(213, 876, 181, 48, 20),
-    roughBox(406, 876, 201, 48, 31),
-  ] },
-  { name: 'skeleton', from: 1, to: 1, paths: [scribble(170, 200, 480, 8), scribble(145, 256, 530, 12)] },
-  { name: 'skeleton', from: 1, to: 2, paths: [scribble(150, 806, 520, 15), scribble(170, 842, 480, 21)] },
 ];
 
 /** Drawn over both sides, once there is a working site. */
@@ -50,7 +38,6 @@ const OVER: Layer[] = [
     'M740 250l18 52 54 2-42 32 16 54-46-32-46 32 16-54-42-32 54-2z',
     'M110 420l12 36 38 2-30 22 10 38-30-22-30 22 10-38-30-22 38-2z',
   ] },
-  { name: 'alive', from: LAST, paths: [roughBox(122, 158, 576, 136, 14, 7), 'M690 330l-20-46 46 20 78 78-26 26zM716 304l-26 26'] },
   { name: 'beat', from: LAST, paths: ['M30 716h110l26-60 40 130 36-100 18 30h300l26-60 40 130 36-100 18 30h110'] },
 ];
 
@@ -58,7 +45,7 @@ function Lines({ layers, stage, className }: { layers: Layer[]; stage: number; c
   return (
     <svg viewBox={BOX} className={className}>
       {layers.map(({ name, from, to = LAST, paths }) => (
-        <g key={name + from + to} className={styles[name]} data-shown={stage >= from && stage <= to}>
+        <g key={name + from + to + paths.length} className={styles[name]} data-shown={stage >= from && stage <= to}>
           {paths.map((d, i) => (
             <path key={d} d={d} pathLength={1} style={{ '--turn': i } as CSSProperties} />
           ))}
@@ -69,7 +56,7 @@ function Lines({ layers, stage, className }: { layers: Layer[]; stage: number; c
 }
 
 /** One site, on one side finished and on the other still growing, a layer for every step. A broom moves the line between them. */
-export default function ProcessPicture({ stage: target, title }: { stage: number; title: string }) {
+export default function ProcessPicture({ stage: target, title, site }: { stage: number; title: string; site: ProcessSite }) {
   const rtl = useLang() === 'he';
   const { process: t } = useT();
   const { at, setAt, dragging, handlers } = useBroom();
@@ -99,22 +86,27 @@ export default function ProcessPicture({ stage: target, title }: { stage: number
       <div
         className={styles.frame}
         data-live={live || undefined}
+        data-dark={stage >= 2 || undefined}
         data-dragging={dragging || undefined}
         style={at === null || live ? undefined : ({ '--sketch-x': `${at}%` } as CSSProperties)}
       >
-        <Image src='/images/kerenTablet.webp' alt='' width={1025} height={1188} sizes='30rem' />
+        <Image src={site.tablet.src} alt='' width={1025} height={1188} sizes='30rem' />
         <div className={styles.growing}>
-          <Image src='/images/kerenColors.webp' alt='' width={512} height={593} sizes='30rem' data-shown={stage >= 2} />
-          <Image src='/images/kerenTablet.webp' alt='' width={1025} height={1188} sizes='30rem' data-shown={stage >= 3} />
-          <Lines layers={LAYERS} stage={stage} className={styles.lines} />
+          <Image src={site.tablet.colors} alt='' width={512} height={593} sizes='30rem' data-shown={stage >= 2} />
+          <Image src={site.tablet.src} alt='' width={1025} height={1188} sizes='30rem' data-shown={stage >= 3} />
+          <Lines layers={[
+              ...LAYERS,
+              { name: 'skeleton', from: 1, to: 4, paths: site.tablet.boxes },
+              { name: 'skeleton', from: 1, to: 2, paths: site.tablet.texts },
+            ]} stage={stage} className={styles.lines} />
         </div>
-        <Lines layers={OVER} stage={stage} className={styles.lines} />
+        <Lines layers={[...OVER, { name: 'alive', from: LAST, paths: site.tablet.pencil }]} stage={stage} className={styles.lines} />
         {/* The site also answers to a click, and fits a phone. */}
         <svg viewBox='0 0 60 60' className={styles.click} data-shown={stage === 4}>
           <path d='M22 22l10 34 7-14 15-5z' />
           <path d='M14 4l3 9M3 15l9 3M27 5l-2 8' />
         </svg>
-        <Image src='/images/kerenPhone.jpg' alt='' width={780} height={1240} sizes='9rem' className={styles.phone} data-shown={stage >= 4} />
+        <Image src={site.phone.src} alt='' width={780} height={1240} sizes='9rem' className={styles.phone} data-shown={stage >= 4} />
         {!live && (
           <input
             type='range'

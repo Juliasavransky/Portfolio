@@ -6,6 +6,7 @@ import HiddenCrystal from '@/components/HiddenCrystal';
 import ProcessPicture from '@/components/ProcessPicture';
 import Seo from '@/components/Seo';
 import SketchToSite from '@/components/SketchToSite';
+import { processSites } from '@/data/processSites';
 import { type DraftProps, draftProps } from '@/lib/drafts';
 import { langPaths, useLang, useT } from '@/lib/i18n';
 import { BOOKING_URL } from '@/lib/site';
@@ -18,6 +19,7 @@ export default function Process({ drafts }: DraftProps) {
   const lang = useLang();
   const { process: t, common } = useT();
   const [stage, setStage] = useState(0);
+  const [site, setSite] = useState<keyof typeof processSites>('current');
   const list = useRef<HTMLOListElement>(null);
 
   // The step that crosses the middle of the screen decides what the wide-screen picture shows.
@@ -38,7 +40,7 @@ export default function Process({ drafts }: DraftProps) {
   return (
     <>
       <Seo page='process' />
-      <SketchToSite />
+      <SketchToSite key={site} site={processSites[site]} />
       <div className='page'>
         <ul className={styles.facts}>
           {t.facts.map((fact) => (
@@ -63,7 +65,7 @@ export default function Process({ drafts }: DraftProps) {
                   <span className={styles.number}>{i + 1}</span> {step.title}
                 </h2>
                 <div className={styles.small}>
-                  <ProcessPicture stage={i} title={step.title} />
+                  <ProcessPicture stage={i} title={step.title} site={processSites[site]} />
                 </div>
                 {step.note && <p className={styles.note}>{step.note}</p>}
                 <dl>
@@ -80,7 +82,7 @@ export default function Process({ drafts }: DraftProps) {
             ))}
           </ol>
           <div className={styles.big}>
-            <ProcessPicture stage={stage} title={t.steps[stage].title} />
+            <ProcessPicture stage={stage} title={t.steps[stage].title} site={processSites[site]} />
           </div>
         </div>
         <div className={styles.finish}>
@@ -103,6 +105,16 @@ export default function Process({ drafts }: DraftProps) {
         </div>
       </div>
       <Faq drafts={drafts} />
+      {/* Previews only, until Julia picks the site for the pictures. */}
+      {drafts && (
+        <div className={styles.compare} role='group' aria-label={t.compare.label}>
+          {(['current', 'next'] as const).map((name) => (
+            <button key={name} type='button' aria-pressed={site === name} onClick={() => setSite(name)}>
+              {t.compare[name]}
+            </button>
+          ))}
+        </div>
+      )}
     </>
   );
 }

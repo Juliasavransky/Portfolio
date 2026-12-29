@@ -329,6 +329,8 @@ const he = {
       label: "מטאטא שהופך סקיצה לאתר",
       value: "{n} אחוז אתר, והשאר סקיצה",
     },
+    // Previews only.
+    compare: { label: "איזה אתר יופיע באיורים", current: "האתר הנוכחי", next: "האתר החדש" },
     // What the site has grown so far, like a body: one part for each step.
     body: ["רעיון", "שלד", "כלי דם", "איברים", "שרירים", "עור", "חיים"],
     me: "אני",

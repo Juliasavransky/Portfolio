@@ -71,9 +71,15 @@ html[lang='en'] .growing {
   fill: none;
   stroke: var(--purple);
   stroke-width: 6;
+  transition: stroke 600ms 400ms;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
+}
+/* From the third step on, the site is dark, and the lines turn white. */
+.frame[data-dark] .lines {
+  stroke: var(--white);
+  filter: drop-shadow(0 0 1.5px var(--bg));
 }
 .lines g {
   opacity: 0;
@@ -98,12 +104,11 @@ html[lang='en'] .growing {
   stroke-width: 8;
 }
 .wow path,
-.beat path,
 .alive path {
-  stroke: var(--purple);
   stroke-width: 7;
 }
-.wow path {
+.wow path,
+.alive path:last-child {
   fill: var(--yellow);
 }
 .beat path {
@@ -170,7 +175,7 @@ html[lang='en'] .phone {
 
 .broom {
   position: absolute;
-  /* Low, so the face and the headline stay clear. */
+  /* Low, so the headline stays clear. */
   top: 60%;
   left: clamp(0.75rem, var(--sketch-x), 100% - 0.75rem);
   width: max(15%, 44px);

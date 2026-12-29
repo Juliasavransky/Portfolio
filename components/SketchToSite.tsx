@@ -1,35 +1,9 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import styles from './SketchToSite.module.css';
+import type { ProcessSite } from '@/data/processSites';
 import { useLang, useT } from '@/lib/i18n';
-import { roughBox, scribble } from '@/lib/rough';
 import { useBroom } from '@/lib/useBroom';
-
-/** The same home page twice, drawn by hand over its real screenshot: wide, and as it looks on a phone. */
-const WIDE = [
-  roughBox(6, 6, 748, 349, 2),
-  roughBox(82, 16, 596, 48, 3),
-  'M380 14a25 25 0 1 1-1 0z',
-  scribble(120, 40, 200, 5),
-  scribble(450, 40, 200, 8),
-  'M150 330c-80-40-80-180 0-220s190-10 200 80-60 140-100 150z',
-  'M219 200a32 32 0 1 1-1 0zM140 350c6-90 150-90 158 0',
-  scribble(480, 124, 190, 8),
-  scribble(500, 156, 170, 12),
-  scribble(465, 188, 205, 15),
-  scribble(420, 270, 250, 21),
-  roughBox(566, 318, 106, 28, 20),
-];
-const PHONE = [
-  roughBox(6, 6, 378, 608, 2),
-  'M195 12a41 41 0 1 1-1 0z',
-  'M328 52h24M328 65h24',
-  scribble(90, 172, 215, 8),
-  scribble(105, 212, 180, 12),
-  scribble(70, 252, 250, 15),
-  'M80 600c-60-70-50-230 40-280s230-10 245 110-20 140-40 170z',
-  'M195 432a42 42 0 1 1-1 0zM98 606c6-112 188-112 194 0',
-];
 
 const Drawing = ({ paths, box, className }: { paths: string[]; box: string; className: string }) => (
   <svg viewBox={box} className={className}>
@@ -40,7 +14,7 @@ const Drawing = ({ paths, box, className }: { paths: string[]; box: string; clas
 );
 
 /** The opening of the process page: a sketch on paper, and a broom that sweeps it into the finished site. */
-export default function SketchToSite() {
+export default function SketchToSite({ site: picture }: { site: ProcessSite }) {
   const rtl = useLang() === 'he';
   const { process: t } = useT();
   const { at, setAt, dragging, handlers } = useBroom();
@@ -67,8 +41,8 @@ export default function SketchToSite() {
           <p className={styles.lead}>{t.lead}</p>
         </div>
         <div className={styles.screen}>
-          <Image src='/images/kerenSite.jpg' alt='' width={1440} height={684} sizes='55vw' className={styles.wide} />
-          <Image src='/images/kerenPhone.jpg' alt='' width={780} height={1240} sizes='20rem' className={styles.phone} />
+          <Image src={picture.wide.src} alt='' width={1440} height={684} sizes='55vw' className={styles.wide} />
+          <Image src={picture.phone.src} alt='' width={780} height={1240} sizes='20rem' className={styles.phone} />
         </div>
       </div>
       <div className={styles.sketch} aria-hidden='true'>
@@ -82,8 +56,8 @@ export default function SketchToSite() {
           <p className={styles.lead}>{t.lead}</p>
         </div>
         <div className={styles.screen}>
-          <Drawing paths={WIDE} box='0 0 760 361' className={styles.wide} />
-          <Drawing paths={PHONE} box='0 0 390 620' className={styles.phone} />
+          <Drawing paths={picture.wide.paths} box='0 0 760 361' className={styles.wide} />
+          <Drawing paths={picture.phone.paths} box='0 0 390 620' className={styles.phone} />
         </div>
       </div>
       {/* For the keyboard and for screen readers. The pointer drags the broom itself, or taps it. */}

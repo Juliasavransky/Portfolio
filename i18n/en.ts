@@ -323,6 +323,7 @@ const en: Dictionary = {
       label: "A broom that turns a sketch into a website",
       value: "{n} percent website, the rest is a sketch",
     },
+    compare: { label: "Which site the pictures show", current: "Current site", next: "New site" },
     body: ["idea", "skeleton", "veins", "organs", "muscles", "skin", "life"],
     me: "Me",
     you: "You",
