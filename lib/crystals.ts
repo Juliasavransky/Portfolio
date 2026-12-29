@@ -1,7 +1,7 @@
 import { hasOption } from './a11y';
 import { stored } from './stored';
 
-/** The three crystals that hide on the About, Process and Projects pages. Collected, they fill the slots in the header. */
+/** The three crystals that hide on the About, Process and Projects pages. The missing ones wait on the contact page too. Collected, they fill the slots in the header. */
 export const CRYSTALS = ['star', 'bolt', 'spiral'] as const;
 export type CrystalName = (typeof CRYSTALS)[number];
 
@@ -43,7 +43,9 @@ export async function collect(name: CrystalName, picture: SVGElement) {
   flying.delete(name);
 
   const mine = ++landed;
-  await wait(collected.get().length === CRYSTALS.length ? STAY_FULL : STAY);
+  // On the contact page the gift itself is in front of the visitor, so the slots need not stay.
+  const stays = collected.get().length === CRYSTALS.length && !document.getElementById('gift');
+  await wait(stays ? STAY_FULL : STAY);
   while (tray?.matches(':hover, :focus-within')) await wait(1);
   if (!tray?.dataset.out || mine !== landed || flying.size) return;
   tray.dataset.out = 'leaving';

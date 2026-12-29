@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react';
+import Crystal from './Crystal';
 import styles from './GiftBox.module.css';
 import HutGift, { goToLetter } from './HutGift';
-import { CRYSTALS, isCalm, useCollected } from '@/lib/crystals';
+import { collect, type CrystalName, CRYSTALS, isCalm, useCollected } from '@/lib/crystals';
 import { useT } from '@/lib/i18n';
 import { COUPON_CODE, myCoupon } from '@/lib/myCoupon';
 
 /** The gift opens as a window on phones, where a longer page would push the form away, and in place on wider screens. */
 const SMALL = '(max-width: 799px)';
 
-/** On the contact page, only for a visitor who collected all three crystals. */
+/** On the contact page, for everyone. Whoever misses crystals can collect them right here, and then it becomes the gift. */
 export default function GiftBox() {
   const { crystals: t } = useT();
   const collected = useCollected();
@@ -17,7 +18,24 @@ export default function GiftBox() {
   const [popup, setPopup] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const section = useRef<HTMLElement>(null);
-  if (collected.length < CRYSTALS.length) return null;
+
+  if (collected.length < CRYSTALS.length) {
+    return (
+      <section ref={section} id='gift' tabIndex={-1} className={styles.missing} aria-labelledby='gift-title'>
+        <h2 id='gift-title'>{t.missing[CRYSTALS.length - collected.length - 1]}</h2>
+        <div>
+          {/* A collected crystal leaves its place empty, so the next one does not move under the mouse. */}
+          {CRYSTALS.map((name) =>
+            collected.includes(name) ? (
+              <span key={name} />
+            ) : (
+              <Loose key={name} name={name} onTake={() => section.current!.focus({ preventScroll: true })} />
+            ),
+          )}
+        </div>
+      </section>
+    );
+  }
 
   const toggle = () => {
     if (matchMedia(SMALL).matches) {
@@ -37,7 +55,7 @@ export default function GiftBox() {
 
   const known = coupon?.scratched;
   return (
-    <section ref={section} id='gift' className={styles.gift} aria-labelledby='gift-title'>
+    <section ref={section} id='gift' tabIndex={-1} className={styles.gift} aria-labelledby='gift-title'>
       <div className={styles.top}>
         {/* The button beside it does the same, so the picture is only for the mouse and the finger. */}
         <div className={styles.box} data-open={open || popup} onClick={toggle}>
@@ -89,5 +107,29 @@ export default function GiftBox() {
         )}
       </dialog>
     </section>
+  );
+}
+
+/** A crystal that flies to its slot from the banner, under the mouse or after a tap. */
+function Loose({ name, onTake }: { name: CrystalName; onTake: () => void }) {
+  const { crystals: t } = useT();
+  const [leaving, setLeaving] = useState(false);
+  const take = (button: HTMLButtonElement) => {
+    if (leaving) return;
+    setLeaving(true);
+    // The button is about to go, so the focus moves to the banner.
+    if (document.activeElement === button) onTake();
+    collect(name, button.querySelector('svg')!);
+  };
+  return (
+    <button
+      type='button'
+      aria-disabled={leaving}
+      aria-label={`${t.names[name]}. ${t.collect}`}
+      onPointerEnter={(event) => event.pointerType === 'mouse' && take(event.currentTarget)}
+      onClick={(event) => take(event.currentTarget)}
+    >
+      <Crystal name={name} />
+    </button>
   );
 }

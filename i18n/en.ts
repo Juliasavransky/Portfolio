@@ -423,6 +423,12 @@ const en: Dictionary = {
     full: "You have them all! Want to see what's waiting?",
     hint: "A secret crystal hides here. Want to collect it?",
     hintClose: "Close the hint",
+    // One, two or three crystals are missing.
+    missing: [
+      "One more crystal and a surprise is yours. Want to collect it?",
+      "Two more crystals and a surprise is yours. Want to collect them?",
+      "A surprise is waiting here. Want to collect the three crystals?"
+    ],
     giftTitle: "You collected all the crystals. A surprise is yours!",
     giftText: "It's waiting inside the box.",
     unwrap: "Want to open it?",
