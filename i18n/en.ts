@@ -211,14 +211,34 @@ const en: Dictionary = {
         missing: false
       },
       {
+        q: "What should I prepare before we start?",
+        a: "For the first call? Nothing. Just tell me about your business.\nAfter it I send you a questionnaire. If you have a logo, pictures or texts, that's the time to send them. We fill in the rest along the way.",
+        missing: false
+      },
+      {
         q: "How much does it cost?",
         a: "It depends on what your business needs. Every type of site has a base price.\nFrom there it changes with the number of pages and what the site has to do. A shop, for example, is a very different job from a landing page.\nYou can know your price after a discovery call.",
         book: "Want to book one?",
         missing: false
       },
       {
+        q: "What else will I pay for, besides building the site?",
+        a: "Every site needs two things. An address, called a domain, which usually renews once a year. And hosting, the place where the site lives.\nSome things are needed only sometimes. Card payments for a shop, for example, an email with your business name or a mailing system.\nI tell you in advance what your site needs, so there are no surprises.",
+        missing: true
+      },
+      {
         q: "How long does it take?",
         a: "Usually up to a month. It depends on many things, and we'll talk about them in the discovery call.",
+        missing: false
+      },
+      {
+        q: "What if I already have an old site?",
+        a: "We don't start from zero. We go over it together and decide what to take along. Texts, pictures and testimonials, for example.\nThe old site can stay live until the new one is ready.\nPages that already appear on Google can lead to the new pages. Your place on Google may move a little at first, and that's normal.",
+        missing: true
+      },
+      {
+        q: "Can I keep the address of my old site?",
+        a: "Yes, if the address is yours. I connect it to the new site, and anyone who knows it will still find you.\nSometimes the address is registered to whoever built the old site. Then it has to be moved to you first. Not sure? We can check it together.",
         missing: false
       },
       {
@@ -228,8 +248,13 @@ const en: Dictionary = {
       },
       {
         q: "What happens after launch?",
-        a: "I don't disappear. I'm still here after the site is live.\nSomething isn't working in the first month? You write to me, and I fix it as soon as I can. It shouldn't happen, but it's good to know who to ask.\nLater on, you can still ask me about upgrades, additions and new ideas. Changes and additions are priced by the hour.",
+        a: "I don't disappear. I'm still here when the site is live, and I reply within 24 hours.\nSomething isn't working in the first month? I fix it, free of charge.\nI fix technical faults after that too. Only a fault that comes from a change you made yourself isn't covered. But there's nothing to worry about: the site is closed, and it's almost impossible to break anything.\nWant to upgrade or add something? You can always ask me. Changes and additions are priced by the hour.",
         missing: false
+      },
+      {
+        q: "Will the site be mine in the end?",
+        a: "Waiting for Julia: who owns the site, the code and the design after the last payment.",
+        missing: true
       }
     ]
   },
@@ -321,7 +346,7 @@ const en: Dictionary = {
       {
         title: "And then?",
         note: "",
-        me: "I hand over the access, and a week later I come back to ask how it's going. Something isn't working in the first month? I fix it.",
+        me: "I hand over the access, and a week later I come back to ask how it's going. Something isn't working in the first month? I fix it, free of charge.",
         you: "You write to me if something isn't working, or if you have a new idea."
       },
     ],
