@@ -1,7 +1,7 @@
 import { type CSSProperties, Fragment } from 'react';
 import Closing from '@/components/Closing';
 import CodePortrait from '@/components/CodePortrait';
-import HiddenSign from '@/components/HiddenSign';
+import HiddenCrystal from '@/components/HiddenCrystal';
 import Seo from '@/components/Seo';
 import Testimonials from '@/components/Testimonials';
 import Toolbox from '@/components/Toolbox';
@@ -48,7 +48,7 @@ export default function About() {
             </p>
           ))}
         </div>
-        <HiddenSign sign='star' />
+        <HiddenCrystal name='star' />
       </div>
       <Toolbox />
       <Testimonials />

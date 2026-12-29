@@ -1,0 +1,190 @@
+/* The room stays the same after the crystal is gone. */
+.hidden {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 6rem;
+}
+.hidden:focus {
+  outline: none;
+}
+.hidden button {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: 0;
+  text-align: start;
+}
+.crystal {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+}
+/* The light around the crystal. It beats three times, less than five seconds, and then rests. */
+.crystal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--yellow), transparent 70%);
+  opacity: 0.35;
+  transition: opacity 200ms ease;
+}
+.hidden button[aria-disabled='true'] .crystal::before {
+  opacity: 0;
+}
+.crystal svg {
+  position: relative;
+  width: 4.25rem;
+  rotate: -8deg;
+}
+[data-glows='true'] .crystal::before {
+  animation: hidden-crystal-light 1.4s var(--ease-in-out) 0.3s 3;
+}
+[data-glows='true'] .crystal svg {
+  animation: hidden-crystal-jump 1.4s var(--ease-in-out) 0.3s 3;
+}
+@keyframes hidden-crystal-light {
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes hidden-crystal-jump {
+  30% {
+    translate: 0 -0.5rem;
+    rotate: 6deg;
+    scale: 1.12;
+  }
+  60% {
+    translate: 0 0.1rem;
+    rotate: -12deg;
+  }
+}
+
+.text {
+  font-family: var(--font-hand), sans-serif;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.text a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35rem;
+}
+/* With a mouse the crystal flies at once, so the question shows only with the arrow or the keyboard. */
+.ask {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.hidden button:focus-visible .ask,
+[data-hint='true'] .ask {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ask {
+    opacity: 1;
+  }
+}
+.hidden button[aria-disabled='true'] .ask {
+  opacity: 0;
+}
+
+/* Drawn for Hebrew, where the crystal is on the left. */
+.arrow {
+  display: none;
+  flex: none;
+  width: 4rem;
+}
+:global([dir='ltr']) .arrow {
+  transform: scaleX(-1);
+}
+:is(.arrow, .note) path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-hint='true'] .arrow {
+  display: block;
+  animation: hidden-crystal-point 0.9s var(--ease-in-out) 4;
+}
+@keyframes hidden-crystal-point {
+  50% {
+    translate: -0.6rem 0;
+  }
+}
+:global([dir='ltr']) [data-hint='true'] .arrow {
+  animation-name: hidden-crystal-point-ltr;
+}
+@keyframes hidden-crystal-point-ltr {
+  50% {
+    translate: 0.6rem 0;
+  }
+}
+
+/* The crystal is off the screen: a note between the floating buttons shows the way. */
+.note {
+  position: fixed;
+  z-index: 20;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline: 5.25rem;
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+  background: var(--yellow);
+  border-radius: var(--radius);
+  color: var(--bg);
+  font-weight: 700;
+  line-height: 1.25;
+  transition:
+    opacity 200ms ease,
+    translate 400ms var(--ease-out);
+}
+@starting-style {
+  .note {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+/* The question about measuring comes first. */
+:global(body:has(#consent)) .note {
+  display: none;
+}
+.note button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 2.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.9rem;
+  background: none;
+  border: 0;
+  text-align: start;
+}
+.note button:focus-visible {
+  outline-color: var(--bg);
+  outline-offset: -4px;
+}
+.note svg {
+  flex: none;
+  width: 1.5rem;
+}
+.note svg[data-place='above'] {
+  rotate: 180deg;
+}
+.note .close {
+  justify-content: center;
+  padding-inline: 0.5rem;
+}
+.close svg {
+  width: 0.8rem;
+}
+.close path {
+  stroke-width: 2;
+}

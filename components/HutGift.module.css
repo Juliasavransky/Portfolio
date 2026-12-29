@@ -1,106 +1,13 @@
-.signs {
+.gift {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem clamp(2rem, 6vw, 6rem);
-  align-items: center;
-  margin-block-start: clamp(4rem, 8vw, 7rem);
-  scroll-margin-block: 1rem;
-}
-.signs h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(min(2.25rem, 10vw), 4vw, 3.5rem);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.signs h2:focus:not(:focus-visible) {
-  outline: none;
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+  padding: clamp(1rem, 3vw, 2rem);
 }
 .hut {
-  width: min(100%, 17rem);
+  width: min(40%, 17rem);
   margin-inline: auto;
-}
-
-.count {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  font-weight: 700;
-}
-.slots {
-  display: inline-flex;
-  gap: 0.6em;
-}
-.slots > span {
-  display: grid;
-  place-items: center;
-  width: 2.2em;
-  height: 2.2em;
-  border: 2px dashed currentColor;
-  border-radius: 50%;
-  font-weight: 700;
-  line-height: 1;
-}
-.slots > span[data-collected='true'] {
-  border-style: solid;
-}
-.slots > span[data-found='true'] {
-  background: #ffcc00;
-  border: 2px solid #ffcc00;
-  color: #1d1d1d;
-  transition:
-    scale 400ms var(--ease-out),
-    opacity 200ms ease;
-}
-@starting-style {
-  .slots > span[data-found='true'] {
-    scale: 1.6;
-    opacity: 0;
-  }
-}
-.slots svg {
-  width: 72%;
-}
-
-.pick {
-  margin-block-start: 1.5rem;
-}
-.pick summary {
-  width: fit-content;
-  min-height: 2.75rem;
-  align-content: center;
-  text-decoration: underline;
-  text-underline-offset: 0.35rem;
-  cursor: pointer;
-}
-.pick > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-block: 0.75rem;
-}
-.pick button {
-  display: grid;
-  justify-items: center;
-  gap: 0.25rem;
-  min-width: 5.5rem;
-  padding: 0.6rem 0.5rem;
-  background: none;
-  border: 2px solid var(--grey);
-  border-radius: var(--radius);
-  line-height: 1.2;
-}
-.pick svg {
-  width: 2.25rem;
-}
-.pick button[aria-pressed='true'] {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--bg);
-  font-weight: 700;
-}
-.pick [role='status'] {
-  min-height: 1.6em;
 }
 
 .ticket:focus:not(:focus-visible) {
@@ -180,16 +87,16 @@
   font-size: 1.25rem;
 }
 @media (hover: hover) {
-  .pick button:not([aria-pressed='true']):hover {
-    border-color: var(--yellow);
-  }
   .copy:hover {
     background: var(--yellow);
     color: var(--bg);
   }
 }
 @media (min-width: 900px) {
-  .signs {
+  .gift {
     grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .hut {
+    width: 100%;
   }
 }

@@ -1,102 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import Hut from './Hut';
+import styles from './HutGift.module.css';
 import ScratchCard from './ScratchCard';
-import styles from './SecretSigns.module.css';
-import SignPicture, { type SignName } from './SignPicture';
-import type { Coupon } from '@/lib/coupon';
+import { isCalm } from '@/lib/crystals';
 import { useLang, useT } from '@/lib/i18n';
-import { findSign, foundSigns, SIGNS, type Sign, useCollected } from '@/lib/signs';
+import { myCoupon } from '@/lib/myCoupon';
 import { EMAIL } from '@/lib/site';
-import { stored } from '@/lib/stored';
 
-/** The visitor keeps one code, also after coming back. */
-const myCoupon = stored<(Coupon & { scratched?: boolean }) | null>('ww-coupon', null);
-
-const CHOICES: SignName[] = ['moon', 'star', 'wave', 'bolt', 'heart', 'spiral'];
-const isSign = (name: SignName): name is Sign => (SIGNS as readonly string[]).includes(name);
-
-/** Brings the open hut into sight, and the focus with it. */
-export function goToHut() {
-  const title = document.getElementById('signs-title');
-  title?.focus({ preventScroll: true });
-  title?.closest('section')?.scrollIntoView({ block: 'center' });
+/** To the contact form. ContactForm has written the code into the letter by then. */
+export function goToLetter() {
+  const letter = document.getElementById('letter');
+  letter?.scrollIntoView({ block: 'start', behavior: isCalm() ? 'auto' : 'smooth' });
+  letter?.querySelector('textarea')?.focus({ preventScroll: true });
 }
 
-/** Three places for the signs: full when a sign was drawn, an outline to copy when it was only collected. */
-export function SignSlots({ className }: { className?: string }) {
-  const drawn = foundSigns.useValue().length;
-  const signs = useCollected();
+/** What is inside the gift on the contact page: the hut opens, and there is a coupon in it. */
+export default function HutGift({ onWrite = goToLetter }: { onWrite?: () => void }) {
   return (
-    <span className={`${styles.slots} ${className ?? ''}`} aria-hidden='true'>
-      {SIGNS.map((_, i) => (
-        <span key={`${signs[i] ?? i} ${i < drawn}`} data-found={i < drawn} data-collected={i < signs.length}>
-          {signs[i] ? <SignPicture sign={signs[i]} /> : '?'}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-/** The locked hut under the drawing paper. Three signs open it, and inside there is a coupon. */
-export default function SecretSigns() {
-  const { signs: t } = useT();
-  const found = foundSigns.useValue();
-  const collected = useCollected().length;
-  const open = found.length === SIGNS.length;
-  const [message, setMessage] = useState('');
-
-  const pick = (name: SignName) => {
-    if (!isSign(name)) return setMessage(t.wrong.replace('{name}', t.names[name]));
-    const isNew = findSign(name);
-    const count = foundSigns.get().length;
-    setMessage((isNew ? t.found : t.again).replace('{name}', t.names[name]).replace('{n}', String(count)));
-    // The buttons are gone once the hut is open, so the focus moves to it.
-    if (count === SIGNS.length) requestAnimationFrame(goToHut);
-  };
-
-  return (
-    <section className={styles.signs} aria-labelledby='signs-title'>
-      <Hut awake={open} playful className={styles.hut} />
+    <div className={styles.gift}>
+      <Hut awake playful className={styles.hut} />
       <div>
-        <h2 id='signs-title' tabIndex={-1}>
-          {open ? t.open : t.locked}
-        </h2>
-        {open ? (
-          <Gift />
-        ) : (
-          <>
-            <p className='lead'>{t.lead}</p>
-            <p className={styles.count}>
-              <SignSlots />
-              {t.count.replace('{c}', String(collected)).replace('{n}', String(found.length))}
-            </p>
-            <details className={styles.pick}>
-              <summary>{t.pick}</summary>
-              <div role='group' aria-label={t.pick}>
-                {CHOICES.map((name) => (
-                  <button
-                    key={name}
-                    type='button'
-                    aria-pressed={isSign(name) && found.includes(name)}
-                    onClick={() => pick(name)}
-                  >
-                    <SignPicture sign={name} />
-                    {t.names[name]}
-                  </button>
-                ))}
-              </div>
-              <p role='status'>{message}</p>
-            </details>
-          </>
-        )}
+        <Gift onWrite={onWrite} />
       </div>
-    </section>
+    </div>
   );
 }
 
-function Gift() {
+function Gift({ onWrite }: { onWrite: () => void }) {
   const lang = useLang();
-  const { signs: t } = useT();
+  const { crystals: t } = useT();
   const coupon = myCoupon.useValue();
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -149,7 +81,7 @@ function Gift() {
     t.mailBody.replace('{code}', coupon.code),
   )}`;
   return (
-    <div className={styles.gift}>
+    <>
       <p className='lead'>{scratched ? t.gift : t.sealed}</p>
       <div ref={card} tabIndex={-1} className={styles.ticket}>
         <ScratchCard label={t.scratch} covered={!scratched} onReveal={() => cover(true)}>
@@ -189,9 +121,9 @@ function Gift() {
             </p>
           )}
           <p className={styles.actions}>
-            <a href={mail} className='button'>
-              {t.mail}
-            </a>
+            <button type='button' className='button' onClick={onWrite}>
+              {t.write}
+            </button>
             <button
               type='button'
               className={styles.copy}
@@ -207,7 +139,7 @@ function Gift() {
           </p>
           <p>
             {t.address}{' '}
-            <a href={`mailto:${EMAIL}`} dir='ltr'>
+            <a href={mail} dir='ltr'>
               {EMAIL}
             </a>
           </p>
@@ -222,6 +154,6 @@ function Gift() {
           <li key={line}>{line}</li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

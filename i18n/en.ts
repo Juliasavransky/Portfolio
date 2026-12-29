@@ -32,10 +32,6 @@ const en: Dictionary = {
       title: "Contact and Discovery Call for a New Website | Web Witch",
       description: "Want a website that actually feels like you? Write to me in the form or on WhatsApp, or book a short discovery call."
     },
-    play: {
-      title: "The Play Page: Draw with a Magic Broom | Web Witch",
-      description: "Every line opens like a flower, there are stickers, and your drawing can turn into code. No drawing skills needed."
-    },
     accessibility: {
       title: "Accessibility Statement | Web Witch",
       description: "What I did to make this site comfortable for everyone, and how to reach me if something doesn't work."
@@ -59,7 +55,6 @@ const en: Dictionary = {
     about: "About",
     process: "How it works",
     projects: "Projects",
-    play: "Feel like doodling?",
     contact: "Contact"
   },
   common: {
@@ -386,9 +381,6 @@ const en: Dictionary = {
     open: "You can open it in a new window"
   },
   play: {
-    topic: "The play page",
-    title: "Feel like doodling?",
-    lead: "Every line here opens like a flower. No drawing skills needed.",
     paper: "Drawing paper",
     hint: "Start anywhere you like",
     keys: "With a keyboard: the arrows move the broom, and Space starts or ends a line.",
@@ -420,43 +412,37 @@ const en: Dictionary = {
     save: "Save the picture?",
     saved: "The picture is saved",
     failed: "The picture wasn't saved. Try again?",
-    privacy: "Your drawing stays with you. I can't see it.",
-    end: "What if this were your website?",
-    cta: "Want to tell me about your idea?"
+    privacy: "Your drawing stays with you. I can't see it."
   },
-  signs: {
-    names: { bolt: "Lightning", star: "Star", spiral: "Spiral", moon: "Moon", heart: "Heart", wave: "Wave" },
-    secret: "Secret sign",
+  crystals: {
+    names: { bolt: "Lightning", star: "Star", spiral: "Spiral" },
+    secret: "Secret crystal",
     collect: "Want to collect me?",
-    collected: "You have {n} of 3. Want to draw it?",
-    collectedAll: "You have them all! Want to draw them?",
-    drawn: "You already drew this one. You have {n} of 3.",
-    hint: "A secret sign hides here. Want to collect it?",
+    count: "You have {n} of 3 crystals",
+    full: "You have them all! Want to see what's waiting?",
+    hint: "A secret crystal hides here. Want to collect it?",
     hintClose: "Close the hint",
-    cheer: "The sign worked!",
-    found: "The sign worked: {name}. {n} of 3.",
-    again: "This one already worked: {name}. {n} of 3.",
-    wrong: "{name}? This sign opens nothing.",
-    locked: "The hut is locked",
-    lead: "Three small signs hide on the pages of this site. Collected one? You can draw it on the paper, in one line. A gift waits inside.",
-    count: "You collected {c} of 3 and drew {n}.",
-    pick: "Rather choose than draw?",
-    open: "The hut is open!",
-    sealed: "You found all the signs. What waits under the grey layer?",
+    giftTitle: "You collected all the crystals. A surprise is yours!",
+    giftText: "It's waiting inside the box.",
+    unwrap: "Want to open it?",
+    wrap: "Close the box?",
+    seeAgain: "See the surprise again?",
+    sealed: "You collected all the crystals. What waits under the grey layer?",
+    gift: "You get 10% off working with me.",
+    failed: "The code got stuck in the chimney. Your crystals are safe.",
+    write: "The code is in the letter. Shall we go on?",
+    letter: "I found the three crystals. My code: {code}",
+    mailSubject: "I opened the hut",
+    mailBody: "Hi Julia, I found the three crystals. My code: {code}",
+    address: "Email works too:",
     scratch: "Feel like scratching?",
     reveal: "Reveal without scratching?",
     coverAgain: "Cover it and scratch again?",
-    gift: "You found all the signs. You get 10% off working with me.",
     waiting: "The witch is writing your code",
-    failed: "The code got stuck in the chimney. Your signs are safe.",
     retry: "Try again?",
     code: "Your code",
     until: "Good until {date}",
     test: "This is a trial version, so this code isn't worth a discount.",
-    mail: "Want to email me the code?",
-    mailSubject: "I opened the hut",
-    mailBody: "Hi Julia, I found the three signs. My code: {code}",
-    address: "You can also write straight to",
     copy: "Copy the code?",
     copied: "Code copied",
     termsTitle: "Good to know",
@@ -571,8 +557,8 @@ const en: Dictionary = {
         items: [
           { text: "Your choices: accessibility, where the buttons sit, and your answer about measuring.", missing: false },
           { text: "They stay in your browser and aren't sent to me.", missing: false },
-          { text: "A drawing from the play page isn't saved on the site or sent to me.", missing: false },
-          { text: "Secret signs you found and your coupon also stay only with you.", missing: false },
+          { text: "A drawing from the drawing board isn't saved on the site or sent to me.", missing: false },
+          { text: "Crystals you collected and your coupon also stay only with you.", missing: false },
           { text: "The code isn't tied to your name. I know it's yours only if you send it to me.", missing: false },
         ]
       },
@@ -627,7 +613,7 @@ const en: Dictionary = {
         ]
       },
       {
-        // Shows while the secret signs are on.
+        // Shows while the crystals are on.
         coupon: true,
         title: "Found a coupon in the hut?",
         items: ["The coupon is worth 10% off.", ...couponTerms].map((text) => ({ text, missing: false }))
