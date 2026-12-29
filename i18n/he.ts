@@ -146,7 +146,9 @@ const he = {
     ],
     skip: "לדלג על ההקלדה?",
     again: "להקליד שוב?",
-    hint: "עכשיו תורך. רוצה ללחוץ?",
+    // First one key leads. After any press the rest wake up too.
+    hint: "עכשיו תורך. רוצה קונפטי?",
+    more: "רוצה לנסות עוד מקש?",
     keys: {
       escape: "Esc",
       confetti: "קונפטי",
@@ -161,7 +163,7 @@ const he = {
       escape: { text: "ברחתי לפרויקטים. רוצה לבוא?", page: "projects" },
       mail: { text: "גם לך יש מה לספר לי?", page: "contact" }
     },
-    confettiDone: "יש סיבה למסיבה",
+    confettiDone: "יש סיבה למסיבה. עוד מקש?",
     floating: "אופס, אין כוח משיכה. Ctrl+Z מסדר",
     undone: "הכול חזר למקום",
     // Ends the magnifying glass.

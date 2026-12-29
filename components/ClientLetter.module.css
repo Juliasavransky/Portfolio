@@ -1,6 +1,6 @@
 /* The same yellow as the testimonials below, so the two share one calm background. */
 .section {
-  padding: clamp(4rem, 8vw, 7rem) var(--gutter) 0;
+  padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) 0;
   background: var(--yellow);
 }
 /* The letter is white paper in every display setting, so its colors are fixed. */

@@ -47,6 +47,8 @@ export default function TypingHero() {
   const [away, setAway] = useState(false);
   /** The drawing board took the place of the typed text. Once opened it stays, so the drawing is kept. */
   const [board, setBoard] = useState<'never' | 'open' | 'closed'>('never');
+  /** One key leads. The others get up after the first press. */
+  const [woken, setWoken] = useState(false);
   const [show, setShow] = useState<Show | null>(null);
   /** The rocket took the gravity with it, until Ctrl+Z. */
   const [floating, setFloating] = useState(false);
@@ -156,6 +158,21 @@ export default function TypingHero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // On a phone the floating buttons step aside while the keyboard or the drawing board is under them.
+  useEffect(() => {
+    const under = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => (isIntersecting ? under.add(target) : under.delete(target)));
+        root.current?.toggleAttribute('data-under-tools', under.size > 0);
+      },
+      // The lowest part of the screen, where the buttons are.
+      { rootMargin: '-80% 0px 0px' },
+    );
+    [monitor, keyboard].forEach(({ current }) => observer.observe(current!));
+    return () => observer.disconnect();
+  }, []);
+
   const rain = () => {
     if (isCalm()) return;
     const el = paper.current!;
@@ -218,6 +235,7 @@ export default function TypingHero() {
 
   const onPress = (key: Magic) => {
     if (phase === 'typing') finish();
+    setWoken(true);
     setOffer(null);
     setNote('');
     if (key !== 'lens') putDown();
@@ -364,10 +382,10 @@ export default function TypingHero() {
         ) : offer ? (
           <Link href={`/${lang}/${home.offers[offer].page}`}>{home.offers[offer].text}</Link>
         ) : (
-          note || (done && home.hint)
+          note || (done && (woken ? home.more : home.hint))
         )}
       </p>
-      <div ref={keyboard} className={styles.keyboard} dir='ltr' data-awake={done} inert={drawing}>
+      <div ref={keyboard} className={styles.keyboard} dir='ltr' data-awake={done && (woken ? 'all' : 'first')} inert={drawing}>
         <div className={styles.top}>
           <MagicKey name='escape' onPress={onPress} />
           <MagicKey name='confetti' onPress={onPress} />

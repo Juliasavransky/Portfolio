@@ -28,7 +28,7 @@ const PICTURES: Record<Magic, ReactNode> = {
   ),
   confetti: (
     <>
-      <path d='M6 43 17 17l15 15z' fill={Y} />
+      <path d='M6 43 17 17l15 15z' fill={Y} stroke={P} strokeWidth='3' />
       <path d='M11 31.500 18 38M14 24l11 11' stroke={P} strokeWidth='3' />
       <path d='M24 17c-1-5 3-6 1-11M32 25c5 1 6-3 11-1' stroke={P} strokeWidth='3' />
       <path d='m31 16 6-6' stroke={Y} strokeWidth='4' />
