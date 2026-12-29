@@ -192,7 +192,7 @@ const en: Dictionary = {
       "And who is definitely not your client?",
       "If anything is possible, what is your wildest vision?"
     ],
-    start: "Then you talk, and I mostly listen. Now and then I'll guide you with another question. You can also start from a song or a color you love. You won't have to explain the vibe to me again and again.",
+    start: "Then you talk, and I mostly listen. Now and then I'll guide you with another question. You can also start from a song or a color you love.",
     wish: "It usually starts with \"I want a beautiful website\". I want yours to be beautiful, striking and cool too.",
     need: "Then we find out together what else it can do for you. Maybe answer the question you've heard a hundred times. Maybe help someone who hesitates to finally write to you.",
     result: "That's how a website is born that doesn't feel like everyone else's. It feels like you.",
