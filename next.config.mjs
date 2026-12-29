@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Turns on components/PlayAgain.tsx, never on the live site.
+  env: { TRIAL: process.env.VERCEL_ENV === 'production' ? '' : '1' },
   async redirects() {
     return [
       { source: '/', destination: '/he/home', permanent: true },

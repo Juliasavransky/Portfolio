@@ -422,6 +422,8 @@ const he = {
   crystals: {
     names: { bolt: "ברק", star: "כוכב", spiral: "ספירלה" },
     secret: "קריסטל סודי",
+    // Only in trial versions.
+    again: "גרסת ניסיון: להתחיל את המשחק מחדש?",
     collect: "רוצה לאסוף אותי?",
     count: "אספת {n} מתוך 3 קריסטלים",
     full: "אספת את כולם! רוצה לראות מה מחכה לך?",

@@ -100,3 +100,14 @@ export function hintOnce(name: CrystalName) {
   hinted.add(name);
   return true;
 }
+
+/** Forgets the crystals, the arrows and the coupon, and opens the About page as on a first visit. */
+export function startOver(lang: string) {
+  try {
+    ['ww-collected', 'ww-coupon'].forEach((key) => localStorage.removeItem(key));
+    CRYSTALS.forEach((name) => sessionStorage.removeItem(`ww-hint-${name}`));
+  } catch {
+    // Storage can be blocked. Loading the page again is enough then.
+  }
+  location.replace(`/${lang}/about`);
+}

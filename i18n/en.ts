@@ -416,6 +416,8 @@ const en: Dictionary = {
   crystals: {
     names: { bolt: "Lightning", star: "Star", spiral: "Spiral" },
     secret: "Secret crystal",
+    // Only in trial versions.
+    again: "Trial version: start the game over?",
     collect: "Want to collect me?",
     count: "You have {n} of 3 crystals",
     full: "You have them all! Want to see what's waiting?",

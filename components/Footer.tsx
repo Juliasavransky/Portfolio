@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import styles from './Footer.module.css';
+import PlayAgain from './PlayAgain';
 import Logo from './Logo';
 import { GA_ID, askAgain } from '@/lib/consent';
 import { PAGES, useLang, useT } from '@/lib/i18n';
@@ -73,6 +74,7 @@ export default function Footer() {
       <p className={styles.rights}>
         <span dir='ltr'>© Julia Savransky-Perl</span>
       </p>
+      <PlayAgain />
     </footer>
   );
 }
