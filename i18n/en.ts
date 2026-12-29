@@ -277,7 +277,7 @@ const en: Dictionary = {
       },
       {
         q: "Will the site be mine in the end?",
-        a: "Yes. The site is yours, and so is the domain.\nThe code behind the site stays mine.",
+        a: "Yes. The site is yours, and so is the domain.\nWant the code too, for example to move to another developer? I'll give it to you.",
         missing: false
       }
     ]
