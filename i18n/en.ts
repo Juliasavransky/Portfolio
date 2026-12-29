@@ -212,7 +212,7 @@ const en: Dictionary = {
       },
       {
         q: "What should I prepare before we start?",
-        a: "For the first call? Nothing. Just tell me about your business.\nAfter it I send you a questionnaire. If you have a logo, pictures or texts, that's the time to send them. We fill in the rest along the way.",
+        a: "For the discovery call? Nothing. Just tell me about your business.\nAfter it I send you a questionnaire. Have a logo, pictures or texts? That's the time to send them. No texts yet? I can help you write them.",
         missing: false
       },
       {
@@ -223,8 +223,8 @@ const en: Dictionary = {
       },
       {
         q: "What else will I pay for, besides building the site?",
-        a: "Every site needs two things. An address, called a domain, which usually renews once a year. And hosting, the place where the site lives.\nSome things are needed only sometimes. Card payments for a shop, for example, an email with your business name or a mailing system.\nI tell you in advance what your site needs, so there are no surprises.",
-        missing: true
+        a: "Every site needs a domain, which is its address, and hosting, the place where it lives.\nSometimes it also needs card payments, an automation or an add-on from another company.\nNone of these are part of the building price. Before we start, we'll go over what your site needs.",
+        missing: false
       },
       {
         q: "How long does it take?",
@@ -233,8 +233,8 @@ const en: Dictionary = {
       },
       {
         q: "What if I already have an old site?",
-        a: "We don't start from zero. We go over it together and decide what to take along. Texts, pictures and testimonials, for example.\nThe old site can stay live until the new one is ready.\nPages that already appear on Google can lead to the new pages. Your place on Google may move a little at first, and that's normal.",
-        missing: true
+        a: "We can take the good parts with us. First we look at what's there together. In most cases I can move the content to the new site.\nThe old site can stay live until the new one is ready.\nPages that already appear on Google can lead to the new pages. Your place on Google may move a little at first, and that's normal.",
+        missing: false
       },
       {
         q: "Can I keep the address of my old site?",
@@ -243,18 +243,18 @@ const en: Dictionary = {
       },
       {
         q: "Can I update the site myself?",
-        a: "Yes, if we plan for it. And if you'd rather not, you can leave it to me.\nOn your own: I build you one more system, a kind of back room for your site. You use it to change what the site shows. It mostly suits shops with up to 100 or 200 products. It also suits talks, workshops and anything with a changing price or date.\nWith me: you write to me what to change, and I change it. The price is by the hour.",
+        a: "Yes, if we plan for it. And if you'd rather not, you can leave it to me.\nOn your own: I build you one more system, a kind of back room for your site, at an extra charge. You use it to change what the site shows. It mostly suits shops with up to 100 or 200 products. It also suits talks, workshops and anything with a changing price or date.\nWith me: you write to me what to change, and I change it. The price is by the hour.",
         missing: false
       },
       {
         q: "What happens after launch?",
-        a: "I don't disappear. I'm still here when the site is live, and I reply within 24 hours.\nSomething isn't working in the first month? I fix it, free of charge.\nI fix technical faults after that too. Only a fault that comes from a change you made yourself isn't covered. But there's nothing to worry about: the site is closed, and it's almost impossible to break anything.\nWant to upgrade or add something? You can always ask me. Changes and additions are priced by the hour.",
+        a: "I don't disappear. I'm still here when the site is live, and I reply within 24 hours on working days.\nSomething isn't working in the first month? I fix it, free of charge.\nSomething stopped working for a technical reason later on? I make sure the site works again. Changes made to the site without me aren't part of the support.\nWant to upgrade or add something? You can always ask me. Changes and additions are priced by the hour.",
         missing: false
       },
       {
         q: "Will the site be mine in the end?",
-        a: "Waiting for Julia: who owns the site, the code and the design after the last payment.",
-        missing: true
+        a: "Yes. The site is yours, and so is the domain.\nThe code behind the site stays mine.",
+        missing: false
       }
     ]
   },
