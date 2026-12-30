@@ -1,25 +1,27 @@
+import ClientLetter from '@/components/ClientLetter';
 import Clients from '@/components/Clients';
 import Closing from '@/components/Closing';
-import Faq from '@/components/Faq';
-import Hero from '@/components/Hero';
+import Dots from '@/components/Dots';
 import PhoneTestimonials from '@/components/PhoneTestimonials';
 import Seo from '@/components/Seo';
+import TypingHero from '@/components/TypingHero';
 import Work from '@/components/Work';
-import { type DraftProps, draftProps } from '@/lib/drafts';
-import { langPaths } from '@/lib/i18n';
+import { langPaths, langProps } from '@/lib/i18n';
 
 export const getStaticPaths = langPaths;
-export const getStaticProps = draftProps;
+export const getStaticProps = langProps;
 
-export default function Home({ drafts }: DraftProps) {
+export default function Home() {
   return (
     <>
       <Seo page='home' />
-      <Hero />
+      <TypingHero />
       <Work />
+      <ClientLetter />
       <PhoneTestimonials />
+      <Dots color='white' up />
       <Clients />
-      <Faq drafts={drafts} />
+      <Dots color='white' />
       <Closing />
     </>
   );

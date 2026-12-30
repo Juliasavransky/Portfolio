@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { useOptions } from '@/lib/a11y';
-import { drawHut, HUT_BACK, HUT_HEIGHT, HUT_SECONDS, HUT_WIDTH } from '@/lib/hut';
+import { drawHut, HUT_HEIGHT, HUT_SECONDS, HUT_WIDTH } from '@/lib/hut';
 
 /** Turning back is faster than the story itself. */
 const WAY_BACK = 1.6;
-/** So is the first half of a full circle. */
-const WAY_AROUND = 1.8;
+/** So is a half turn under the mouse. */
+const TURN_SPEED = 1.8;
 
 type Props = {
   /** Plays the story forwards. When it turns false, the hut turns its back to us again. */
   awake: boolean;
   onDone?: () => void;
-  /** Hover or a tap turns the open hut in a full circle, back to its open door. */
+  /** Each hover or tap turns the open hut half a circle: its back, and then its open door again. */
   playful?: boolean;
   className?: string;
 };
@@ -23,7 +23,7 @@ export default function Hut({ awake, onDone, playful, className }: Props) {
   /** Where the story is, in seconds. It turns around from there when the visitor changes their mind. */
   const time = useRef(0);
   const smoky = useRef(true);
-  const circle = useRef<() => void>(() => {});
+  const halfTurn = useRef<() => void>(() => {});
   const still = useOptions().includes('still');
 
   useEffect(() => {
@@ -36,8 +36,8 @@ export default function Hut({ awake, onDone, playful, className }: Props) {
     const read = (name: string) => css.getPropertyValue(`--${name}`).trim();
     const color = { bg: read('bg'), yellow: read('yellow'), purple: read('purple'), grey: read('grey'), white: read('white') };
     let frame = 0;
-    /** The first half of a full circle, when the hut turns its back. */
     let away = false;
+    let turning = false;
 
     const draw = () => {
       const scale = Math.min(devicePixelRatio, 2);
@@ -68,20 +68,22 @@ export default function Hut({ awake, onDone, playful, className }: Props) {
       };
       frame = requestAnimationFrame(run);
     }
-    circle.current = () => {
-      if (!awake || calm || away || time.current !== HUT_SECONDS) return;
+    halfTurn.current = () => {
+      if (!awake || calm || turning || (time.current !== HUT_SECONDS && time.current !== 0)) return;
+      const front = time.current === HUT_SECONDS;
+      const goal = front ? 0 : HUT_SECONDS;
+      turning = true;
+      // Always around in the same direction: away from us by going on, not by going back
+      away = front;
       smoky.current = false;
-      away = true;
       let last = performance.now();
       const run = (now: number) => {
-        const passed = Math.min(0.05, Math.max(0, now - last) / 1000);
+        const passed = Math.min(0.05, Math.max(0, now - last) / 1000) * TURN_SPEED;
         last = now;
-        if (away) time.current = Math.max(HUT_BACK, time.current - passed * WAY_AROUND);
-        else time.current = Math.min(HUT_SECONDS, time.current + passed);
-        if (time.current === HUT_BACK) away = false;
+        time.current = front ? Math.max(goal, time.current - passed) : Math.min(goal, time.current + passed);
         draw();
-        // The first frame can start before the hover did, and then no time has passed yet
-        if (away || time.current !== HUT_SECONDS) frame = requestAnimationFrame(run);
+        if (time.current !== goal) frame = requestAnimationFrame(run);
+        else turning = false;
       };
       frame = requestAnimationFrame(run);
     };
@@ -99,8 +101,8 @@ export default function Hut({ awake, onDone, playful, className }: Props) {
       className={className}
       style={{ aspectRatio: `${HUT_WIDTH} / ${HUT_HEIGHT}` }}
       aria-hidden='true'
-      onPointerEnter={playful ? (event) => event.pointerType === 'mouse' && circle.current() : undefined}
-      onClick={playful ? () => circle.current() : undefined}
+      onPointerEnter={playful ? (event) => event.pointerType === 'mouse' && halfTurn.current() : undefined}
+      onClick={playful ? () => halfTurn.current() : undefined}
     />
   );
 }

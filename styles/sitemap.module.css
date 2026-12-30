@@ -1,0 +1,37 @@
+.groups {
+  display: grid;
+  gap: 0 clamp(3rem, 7vw, 8rem);
+}
+.list li {
+  padding-block: 1.25rem;
+  border-block-end: 2px solid var(--purple);
+}
+.list li:first-child {
+  border-block-start: 2px solid var(--purple);
+}
+.link {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--yellow);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35rem;
+}
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.list p {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .groups {
+    grid-template-columns: 1fr 1fr;
+  }
+}

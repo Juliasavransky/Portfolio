@@ -1,0 +1,189 @@
+/* Before the gift: small and dark, so the form stays the main thing on the page. */
+.missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  scroll-margin-block: 1rem;
+}
+.missing:focus,
+.gift:focus {
+  outline: none;
+}
+.missing h2 {
+  flex: 1 1 15rem;
+  margin: 0;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.missing div {
+  display: flex;
+  gap: 0.75rem;
+}
+.missing button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.missing svg,
+.missing span {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+}
+/* One frame: the yellow lid of the gift, and what is inside opens below it. */
+.gift {
+  margin-block-end: clamp(2rem, 5vw, 3.5rem);
+  border: 3px solid #ffcc00;
+  border-radius: var(--radius);
+  scroll-margin-block: 1rem;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 1rem clamp(1rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #ffcc00;
+  color: #1d1d1d;
+}
+.top > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.top h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.toggle {
+  min-height: 2.75rem;
+  background: none;
+  border: 0;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.35rem;
+}
+.toggle:focus-visible {
+  outline-color: #1d1d1d;
+}
+.inside {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 600ms var(--ease-in-out);
+}
+.inside > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.inside[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+/* The window, on phones. The page behind it stays where it is. */
+.popup {
+  width: min(100vw - 1.5rem, 34rem);
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  border: 3px solid var(--yellow);
+  border-radius: var(--radius);
+  color: var(--white);
+}
+.popup[open] {
+  transition:
+    opacity 200ms ease,
+    translate 400ms var(--ease-out);
+}
+@starting-style {
+  .popup[open] {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+.popup::backdrop {
+  background: rgb(29 29 29 / 0.8);
+}
+:global(html:has(dialog[open])) {
+  overflow: hidden;
+}
+.close {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  /* Takes no room of its own, so the hut can sit beside it. */
+  margin: 0.5rem 0.5rem -3.25rem;
+  margin-inline-start: auto;
+  background: var(--yellow);
+  border: 0;
+  border-radius: 50%;
+  color: var(--bg);
+}
+.close svg {
+  width: 0.9rem;
+}
+.close path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.box {
+  flex: none;
+  width: clamp(4.5rem, 14vw, 9rem);
+  cursor: pointer;
+}
+.box svg {
+  display: block;
+  overflow: visible;
+}
+/* A few hops, less than five seconds, to say that something is inside. */
+.box:not([data-open='true']) svg {
+  transform-origin: 50% 100%;
+  animation: gift-hops 1.3s var(--ease-in-out) 0.6s 3;
+}
+@keyframes gift-hops {
+  20% {
+    rotate: -5deg;
+  }
+  45% {
+    translate: 0 -0.5rem;
+    rotate: 5deg;
+  }
+  70% {
+    rotate: -3deg;
+  }
+}
+.lid {
+  transform-origin: 108px 54px;
+  transition: transform 500ms var(--ease-out);
+}
+.light {
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 300ms ease 150ms;
+}
+.box[data-open='true'] .lid {
+  transform: translate(10px, -26px) rotate(28deg);
+}
+.box[data-open='true'] .light {
+  opacity: 0.8;
+}
+@media (hover: hover) {
+  .box:hover:not([data-open='true']) .lid {
+    transform: translate(2px, -6px) rotate(6deg);
+  }
+}

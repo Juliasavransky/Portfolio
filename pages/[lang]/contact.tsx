@@ -1,5 +1,6 @@
 import BookingLink from '@/components/BookingLink';
 import ContactForm from '@/components/ContactForm';
+import GiftBox from '@/components/GiftBox';
 import Seo from '@/components/Seo';
 import { ProcessQuote } from '@/components/Testimonials';
 import { langPaths, langProps, useT } from '@/lib/i18n';
@@ -19,6 +20,7 @@ export default function Contact() {
         {contact.title}
       </h1>
       <p className='lead'>{contact.lead}</p>
+      <GiftBox />
       <div className={styles.ways}>
         <div className={styles.talk}>
           <BookingLink />

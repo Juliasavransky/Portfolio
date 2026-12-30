@@ -1,0 +1,124 @@
+/* Keeps its room in the header while the tray is out. */
+.place {
+  flex: none;
+  width: 7.1rem;
+  height: 2.75rem;
+}
+.tray {
+  position: relative;
+  width: 7.1rem;
+  height: 2.75rem;
+  padding: 0.4rem 0.45rem;
+  background: var(--purple);
+  border-radius: 0.6rem;
+}
+.tray,
+.tray a {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.tray a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.slot {
+  position: relative;
+  flex: none;
+  display: grid;
+  width: 1.93rem;
+  height: 1.95rem;
+}
+/* The tray has to stay the place that lib/crystals.ts measures from. */
+.slot > svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+.crystal {
+  scale: 0.92;
+  animation: crystal-lands 500ms var(--ease-out);
+}
+@keyframes crystal-lands {
+  0% {
+    scale: 1.5;
+  }
+  45% {
+    scale: 0.75;
+  }
+}
+
+/* The header is scrolled away: the tray comes down to catch the crystal. */
+.tray[data-out] {
+  position: fixed;
+  z-index: 41;
+  top: 0.75rem;
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+.tray[data-out='in'] {
+  animation: tray-comes 350ms var(--ease-out);
+}
+.tray[data-out='leaving'] {
+  translate: 0 -5rem;
+  transition: translate 280ms var(--ease-in-out);
+}
+@keyframes tray-comes {
+  from {
+    translate: 0 -5rem;
+  }
+}
+
+/* All three: the tray lights up and says where to go. */
+.tray[data-full='true'] {
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+.tray[data-full='true']::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  box-shadow: 0 0 1.5rem 0.3rem var(--yellow);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: tray-glows 1.4s var(--ease-in-out) 3;
+}
+@keyframes tray-glows {
+  50% {
+    opacity: 1;
+  }
+}
+.call {
+  position: absolute;
+  inset-block-start: calc(100% + 0.6rem);
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: min(15rem, 70vw);
+  padding: 0.5rem 0.9rem;
+  background: var(--yellow);
+  border-radius: var(--radius);
+  color: var(--bg);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.tray[data-out] .call,
+.tray a:focus-visible .call {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .tray a:hover .call {
+    opacity: 1;
+  }
+}
+@media (max-width: 799px) {
+  .place {
+    order: 1;
+    margin-inline: auto 0.75rem;
+  }
+}

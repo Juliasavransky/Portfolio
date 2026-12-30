@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import styles from './Footer.module.css';
+import PlayAgain from './PlayAgain';
 import Logo from './Logo';
 import { GA_ID, askAgain } from '@/lib/consent';
-import { PAGES, useLang, useT } from '@/lib/i18n';
+import { INFO_PAGES, PAGES, useLang, useT } from '@/lib/i18n';
 import { SOCIAL, whatsappUrl } from '@/lib/site';
-
-const INFO = ['accessibility', 'privacy', 'terms'] as const;
 
 export default function Footer() {
   const lang = useLang();
@@ -56,7 +55,7 @@ export default function Footer() {
       <nav aria-labelledby='footer-info'>
         <h2 id='footer-info'>{t.info}</h2>
         <ul>
-          {INFO.map((page) => (
+          {INFO_PAGES.map((page) => (
             <li key={page}>
               <Link href={`/${lang}/${page}`}>{t[page]}</Link>
             </li>
@@ -73,6 +72,7 @@ export default function Footer() {
       <p className={styles.rights}>
         <span dir='ltr'>© Julia Savransky-Perl</span>
       </p>
+      <PlayAgain />
     </footer>
   );
 }

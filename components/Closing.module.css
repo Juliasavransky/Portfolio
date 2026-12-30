@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(6rem, 15vw, 13rem) var(--gutter);
+  padding: max(var(--dots) + 1.5rem, min(15vw, 13rem)) var(--gutter);
   font-family: var(--font-title), sans-serif;
   font-size: clamp(min(2rem, 9vw), 8.5vw, 8rem);
   font-weight: 800;

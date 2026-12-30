@@ -24,10 +24,12 @@
   min-height: 2.75rem;
   padding-inline: 1rem;
   background: none;
+  order: 2;
   border: 1px solid var(--grey);
   border-radius: var(--radius);
 }
 .nav {
+  order: 3;
   flex-basis: 100%;
   display: none;
   padding-block-start: 0.75rem;
@@ -62,6 +64,20 @@
     text-decoration: underline var(--yellow) 3px;
   }
 }
+/* A page that ends in purple has no change of color before the purple footer, so a line parts them. */
+.main:has([data-ends='purple']) + .toFooter {
+  height: 6px;
+  background: var(--yellow);
+}
+.main:has([data-ends='purple']) + .toFooter::before,
+html[data-a11y~='contrast'] .toFooter::before {
+  display: none;
+}
+/* Purple is black here, like the page, so the dots would not show. */
+html[data-a11y~='contrast'] .toFooter {
+  height: 6px;
+  background: var(--yellow);
+}
 .main {
   flex: 1;
   outline: none;
@@ -72,6 +88,7 @@
   }
   .nav,
   .nav[data-open='true'] {
+    order: 0;
     flex-basis: auto;
     display: flex;
     /* With large text the links take more rows instead of leaving the screen. */
@@ -79,6 +96,9 @@
     align-items: center;
     gap: 0 clamp(1rem, 1.8vw, 2rem);
     padding: 0;
+  }
+  .nav {
+    margin-inline: auto clamp(1rem, 1.8vw, 2rem);
   }
   .nav a {
     white-space: nowrap;
@@ -88,5 +108,13 @@
     padding: 0.4rem 1rem;
     border: 2px solid var(--yellow);
     border-radius: var(--radius);
+  }
+}
+/* Too narrow for one row: the logo and the crystals above, the links below. */
+@media (min-width: 800px) and (max-width: 999px) {
+  .nav,
+  .nav[data-open='true'] {
+    order: 3;
+    flex-basis: 100%;
   }
 }

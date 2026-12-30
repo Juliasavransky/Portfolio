@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import Dots from './Dots';
 import styles from './Toolbox.module.css';
 import { useOptions } from '@/lib/a11y';
 import { useT } from '@/lib/i18n';
@@ -61,24 +62,27 @@ export default function Toolbox() {
   }, [seen, tidy, still]);
 
   return (
-    <section className={styles.section} aria-labelledby='tools'>
-      <div ref={stage} className={styles.stage}>
-        <h2 id='tools'>
-          {t.tools.split(' ').map((word, i) => (
-            <Fragment key={i}>
-              <span>{word}</span>{' '}
-            </Fragment>
-          ))}
-        </h2>
-        <ul dir='ltr'>
-          {TOOLS.map((tool) => (
-            <li key={tool}>{tool}</li>
-          ))}
-        </ul>
-      </div>
-      <button type='button' className={styles.tidy} onClick={() => setTidy(!tidy)}>
-        {tidy ? t.mess : t.tidy}
-      </button>
-    </section>
+    <>
+      <section className={styles.section} aria-labelledby='tools'>
+        <div ref={stage} className={styles.stage}>
+          <h2 id='tools'>
+            {t.tools.split(' ').map((word, i) => (
+              <Fragment key={i}>
+                <span>{word}</span>{' '}
+              </Fragment>
+            ))}
+          </h2>
+          <ul dir='ltr'>
+            {TOOLS.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </div>
+        <button type='button' className={styles.tidy} onClick={() => setTidy(!tidy)}>
+          {tidy ? t.mess : t.tidy}
+        </button>
+      </section>
+      <Dots color='purple' className={styles.edge} />
+    </>
   );
 }

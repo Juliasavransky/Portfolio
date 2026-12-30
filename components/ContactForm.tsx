@@ -1,10 +1,11 @@
 import { flushSync } from 'react-dom';
 import Link from 'next/link';
-import { type FormEvent, type InputHTMLAttributes, useId, useRef, useState, useSyncExternalStore } from 'react';
+import { type FormEvent, type InputHTMLAttributes, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import styles from './ContactForm.module.css';
 import { PlaneIcon } from './Icons';
 import { hasOption } from '@/lib/a11y';
 import { useLang, useT } from '@/lib/i18n';
+import { COUPON_CODE, myCoupon } from '@/lib/myCoupon';
 import { flyLetter } from '@/lib/paperPlane';
 import { BOOKING_URL, whatsappUrl } from '@/lib/site';
 
@@ -23,13 +24,23 @@ const useToday = (lang: string) =>
 /** The contact form as a letter. Once it is sent, it folds into a paper plane and flies away. */
 export default function ContactForm() {
   const lang = useLang();
-  const { contact: t, booking, common, footer } = useT();
+  const { contact: t, booking, common, footer, crystals } = useT();
+  const coupon = myCoupon.useValue();
+  const code = coupon?.scratched && !coupon.sent ? COUPON_CODE : '';
   const [status, setStatus] = useState<Status>('idle');
 
   const today = useToday(lang);
   const letter = useRef<HTMLDivElement>(null);
   const thanks = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // A scratched coupon is written into the letter by itself, until it was sent once.
+  useEffect(() => {
+    const message = letter.current?.querySelector('textarea');
+    if (!code || !message || message.value.includes(code)) return;
+    const line = crystals.letter.replace('{code}', code);
+    message.value = message.value.trim() ? `${message.value.trimEnd()}\n\n${line}` : `${line}\n\n`;
+  }, [code, crystals]);
 
   const check = (field: Field) => {
     if (field.validity.valid && field.value.trim()) return '';
@@ -63,6 +74,7 @@ export default function ContactForm() {
       setStatus('flying');
       await flight;
     }
+    if (code && new FormData(form).get('message')?.toString().includes(code)) myCoupon.set({ ...coupon!, sent: true });
     form.reset();
     setStatus('sent');
     thanks.current?.focus({ preventScroll: true });
@@ -84,7 +96,7 @@ export default function ContactForm() {
         if (errors[field.name]) setErrors({ ...errors, [field.name]: check(field) });
       }}
     >
-      <div ref={letter} className={styles.letter} data-status={status}>
+      <div ref={letter} id='letter' className={styles.letter} data-status={status}>
         <div className={styles.head}>
           <p>
             <span data-ink>{t.to}</span>

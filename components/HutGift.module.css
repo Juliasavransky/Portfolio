@@ -1,0 +1,91 @@
+.gift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.hut {
+  width: min(40%, 17rem);
+  margin-inline: auto;
+}
+
+.ticket:focus:not(:focus-visible) {
+  outline: none;
+}
+.ticket {
+  max-width: 34rem;
+}
+.coupon {
+  display: flex;
+  align-items: center;
+  min-height: 11rem;
+  background: #ffcc00;
+  border-radius: var(--radius);
+  color: #1d1d1d;
+  /* Two bites at the fold, like a paper ticket. */
+  --ten: min(7.5rem, 28vw);
+  --fold: var(--ten);
+  mask:
+    radial-gradient(circle 0.7rem at var(--fold) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 0.7rem at var(--fold) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+.coupon p {
+  flex: 1;
+  min-width: 0;
+  padding: min(1.25rem, 4vw);
+}
+.coupon strong {
+  display: block;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(1rem, 4.2vw, 1.5rem);
+  line-height: 1.5;
+  text-align: start;
+}
+.coupon > span {
+  order: -1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: var(--ten);
+  border-inline-end: 3px dashed #1d1d1d;
+  font-family: var(--font-title), sans-serif;
+  font-size: min(2.5rem, 9vw);
+  font-weight: 800;
+}
+:global([dir='rtl']) .coupon {
+  --fold: calc(100% - var(--ten));
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+}
+.copy {
+  min-height: 3.5rem;
+  padding: 0.5rem 1.25rem;
+  background: none;
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.gift h3 {
+  margin-block: 1.5rem 0.5rem;
+  font-size: 1.25rem;
+}
+@media (hover: hover) {
+  .copy:hover {
+    background: var(--yellow);
+    color: var(--bg);
+  }
+}
+@media (min-width: 900px) {
+  .gift {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .hut {
+    width: 100%;
+  }
+}
