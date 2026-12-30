@@ -16,12 +16,15 @@ const Doodle = dynamic(() => import('./Doodle'), { ssr: false });
 const TYPE_MS = 65;
 const DELETE_MS = 26;
 const HOLD_MS = 400;
-const LEAD_STEP = 3;
-const LEAD_MS = 24;
+/** The opening types only these two of `home.phrases`, so the title comes soon. "Type it again" plays them all. */
+const OPENING = [1, 4];
 const LENS_STEP = 40;
 /** How much the magnifying glass enlarges the code. */
 const ZOOM = 1.25;
 const SIDES = ['left', 'right'] as const satisfies readonly Side[];
+
+/** Whoever comes back to the home page in the same visit gets the title at once. */
+let played = false;
 
 type Phase = 'typing' | 'done';
 type Spot = { x: number; y: number };
@@ -41,7 +44,6 @@ export default function TypingHero() {
   const title = home.title.join('\n');
   const [phase, setPhase] = useState<Phase>('typing');
   const [text, setText] = useState('');
-  const [lead, setLead] = useState(0);
   const [lens, setLens] = useState<Lens | null>(null);
   /** The mouse is over a button or outside, so the glass steps aside. */
   const [away, setAway] = useState(false);
@@ -92,8 +94,8 @@ export default function TypingHero() {
   const finish = () => {
     turn.current++;
     setText(title);
-    setLead(home.lead.length);
     setPhase('done');
+    played = true;
     rest(0.42);
   };
 
@@ -106,7 +108,6 @@ export default function TypingHero() {
     };
     setPhase('typing');
     setText('');
-    setLead(0);
     rest(0);
     let now = '';
     if (!(await wait(HOLD_MS))) return;
@@ -125,12 +126,6 @@ export default function TypingHero() {
       }
       if (!(await wait(HOLD_MS))) return;
     }
-    for (let n = 0; n < home.lead.length; n += LEAD_STEP) {
-      setLead(n);
-      // The keys follow slower than the letters, or they would only flicker.
-      if (n % (LEAD_STEP * 3) === 0) press(keyOf(home.lead[n]));
-      if (!(await wait(LEAD_MS))) return;
-    }
     finish();
   };
 
@@ -143,7 +138,7 @@ export default function TypingHero() {
 
   useEffect(() => {
     // One frame later, when the sizes of the keys are known.
-    const frame = requestAnimationFrame(() => (isCalm() ? finish() : type(home.phrases)));
+    const frame = requestAnimationFrame(() => (isCalm() || played ? finish() : type(OPENING.map((n) => home.phrases[n]))));
     const onResize = () => rest(0.42);
     window.addEventListener('resize', onResize);
     return () => {
@@ -325,7 +320,6 @@ export default function TypingHero() {
           <h1 className='srOnly'>
             {home.topic}. {home.title.join(' ')}
           </h1>
-          <p className='srOnly'>{home.lead}</p>
           <p className={styles.topic} aria-hidden='true'>
             {home.topic}
           </p>
@@ -343,7 +337,7 @@ export default function TypingHero() {
                       </span>
                     ))
                   : lines[line]}
-                {line === lines.length - 1 && !floating && (!lead || done) && <i className={styles.caret} />}
+                {line === lines.length - 1 && !floating && <i className={styles.caret} />}
               </div>
             ))}
           </div>
@@ -355,11 +349,7 @@ export default function TypingHero() {
         </div>
       </div>
       <div ref={words} className={styles.words}>
-        <p className={styles.lead} aria-hidden='true'>
-          {/* The whole text keeps its place, so nothing moves while it is typed. */}
-          {home.lead.slice(0, lead)}
-          <span>{home.lead.slice(lead)}</span>
-        </p>
+        <p className={styles.lead}>{home.lead}</p>
         <div className={styles.actions}>
           <Link href={`/${lang}/contact`} className={`${styles.cta} pressable`}>
             {home.cta}
@@ -369,6 +359,10 @@ export default function TypingHero() {
           </Link>
         </div>
       </div>
+      {/* On a phone the way to a first call stands above the keyboard, and the one in the card is hidden. */}
+      <Link href={`/${lang}/contact`} className={`${styles.cta} ${styles.early} pressable`}>
+        {home.cta}
+      </Link>
       <p className={styles.hint} role='status'>
         {lens || drawing ? (
           <button type='button' onClick={() => (drawing ? showBoard(false) : putDown())}>

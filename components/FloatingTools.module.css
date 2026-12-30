@@ -90,10 +90,15 @@
 .slot[data-small='true']:is(:hover, :focus-within, [data-held='true'], [data-dragging='true']) .tool {
   opacity: 1;
 }
-/* On a phone they step aside while the keyboard of the home page is under them, so its keys can be pressed.
+/* On a phone they step aside while the page is read down, and while the keyboard of the home page is under them.
+   Share and "back to top" leave until the page is scrolled up.
    A button that the visitor placed or shrank stays as it was left. */
 @media (max-width: 899px) {
-  :global(body:has([data-under-tools])) .slot:not([data-placed='true'], [data-small='true'], :focus-within, [data-held='true']) {
+  [data-away='true'] .second .slot:not([data-placed='true'], [data-small='true'], :focus-within, [data-held='true']) {
+    visibility: hidden;
+    opacity: 0;
+  }
+  :is(:global(body:has([data-under-tools])), [data-away='true']) .slot:not([data-placed='true'], [data-small='true'], :focus-within, [data-held='true']) {
     /* Only the button itself catches a finger, and not the empty space around it. */
     pointer-events: none;
 
