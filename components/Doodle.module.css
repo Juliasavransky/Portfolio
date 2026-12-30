@@ -18,19 +18,19 @@
 }
 /* Paper colours stay the same in every colour setting: they are part of the visitor's picture. */
 .stage[data-paper='purple'] {
-  --sheet: #4b116f;
+  --sheet: var(--plum);
 }
 .stage[data-paper='black'] {
-  --sheet: #1d1d1d;
+  --sheet: var(--ink);
   outline: 2px solid var(--grey);
   outline-offset: -2px;
 }
 .stage[data-paper='yellow'] {
-  --sheet: #ffcc00;
+  --sheet: var(--sun);
   --dot: rgb(75 17 111 / 0.16);
 }
 .stage[data-paper='white'] {
-  --sheet: #fff;
+  --sheet: var(--paper);
   --dot: rgb(75 17 111 / 0.16);
 }
 .paper,
@@ -60,7 +60,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  color: #fff;
+  color: var(--paper);
   font-family: var(--font-hand), sans-serif;
   font-size: clamp(2.5rem, 6vw, 5rem);
   line-height: 1;
@@ -68,7 +68,7 @@
   pointer-events: none;
 }
 .stage:is([data-paper='yellow'], [data-paper='white']) .hint {
-  color: #4b116f;
+  color: var(--plum);
 }
 
 .stuck {
@@ -102,9 +102,9 @@
   cursor: grabbing;
 }
 .sticker > button:focus-visible {
-  outline: 3px dashed #fff;
+  outline: 3px dashed var(--paper);
   outline-offset: 0;
-  box-shadow: 0 0 0 3px #1d1d1d;
+  box-shadow: 0 0 0 3px var(--ink);
 }
 /* Peeled off the sheet and pressed on the paper. */
 .sticker img {
@@ -129,8 +129,8 @@
   --from-middle: calc(var(--at-x) * var(--unit));
   translate: calc(-50% + clamp(6rem - 50cqw - var(--from-middle), 0px, 50cqw - 6rem - var(--from-middle)));
   display: flex;
-  background: #1d1d1d;
-  border: 2px solid #ffcc00;
+  background: var(--ink);
+  border: 2px solid var(--sun);
   border-radius: var(--radius);
   pointer-events: auto;
 }
@@ -145,7 +145,7 @@
   height: 2.75rem;
   background: none;
   border: 0;
-  color: #fff;
+  color: var(--paper);
 }
 .handles button:focus-visible {
   outline-offset: -4px;
@@ -257,10 +257,10 @@
   gap: 0.15rem;
   min-height: 4.75rem;
   padding: 0.4rem 0.25rem;
-  background: #1d1d1d;
-  border: 2px solid #7b7b7d;
+  background: var(--ink);
+  border: 2px solid var(--stone);
   border-radius: var(--radius);
-  color: #fff;
+  color: var(--paper);
   font-size: 1rem;
   line-height: 1.2;
 }
@@ -276,9 +276,9 @@
 }
 .brushes button[aria-pressed='true'],
 .mirrors button[aria-pressed='true'] {
-  background: #ffcc00;
-  border-color: #ffcc00;
-  color: #1d1d1d;
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--ink);
   font-weight: 700;
 }
 .pair {
@@ -296,7 +296,7 @@
 .sheets button {
   width: 2.75rem;
   height: 2.75rem;
-  border: 2px solid #7b7b7d;
+  border: 2px solid var(--stone);
 }
 .dots button {
   border-radius: 50%;
@@ -310,7 +310,7 @@
   outline-offset: 3px;
 }
 .sheets button[aria-pressed='true'] {
-  border: 5px solid #7b7b7d;
+  border: 5px solid var(--stone);
   clip-path: none;
   outline: 3px solid var(--white);
   outline-offset: 3px;
@@ -320,7 +320,7 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.35rem;
   padding: 0.6rem;
-  background: #ffcc00;
+  background: var(--sun);
   border-radius: var(--radius);
 }
 .sheet button {
@@ -330,7 +330,7 @@
   border: 0;
 }
 .sheet button:focus-visible {
-  outline-color: #1d1d1d;
+  outline-color: var(--ink);
   outline-offset: 0;
 }
 .sheet img {
@@ -346,7 +346,7 @@
   }
   .brushes button:hover,
   .mirrors button:hover {
-    border-color: #ffcc00;
+    border-color: var(--sun);
   }
   .sheet button:hover img {
     transform: rotate(-6deg) scale(1.08);
@@ -374,17 +374,17 @@
     min-width: 0;
     min-height: 4.5rem;
     padding: 0.4rem 0.15rem;
-    background: #1d1d1d;
-    border: 2px solid #7b7b7d;
+    background: var(--ink);
+    border: 2px solid var(--stone);
     border-radius: var(--radius);
-    color: #fff;
+    color: var(--paper);
     font-size: 1rem;
     line-height: 1.2;
   }
   .drawers button[aria-expanded='true'] {
-    background: #ffcc00;
-    border-color: #ffcc00;
-    color: #1d1d1d;
+    background: var(--sun);
+    border-color: var(--sun);
+    color: var(--ink);
     font-weight: 700;
   }
   .drawers :is(canvas, img, .chip) {
@@ -397,7 +397,7 @@
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    border: 2px solid #7b7b7d;
+    border: 2px solid var(--stone);
     border-radius: var(--radius);
   }
   .chip span {

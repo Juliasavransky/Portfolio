@@ -24,7 +24,7 @@ html[dir='rtl'] .section {
 
 .stage {
   display: grid;
-  justify-items: center;
+  place-items: center;
   touch-action: pan-y;
 }
 .phone {
@@ -34,10 +34,10 @@ html[dir='rtl'] .section {
   width: var(--phone);
   padding: 0.6rem;
   /* A phone stays dark in every color setting. */
-  background: #1d1d1d;
+  background: var(--ink);
   border: 2px solid var(--purple);
   border-radius: 2.75rem;
-  color: #fff;
+  color: var(--paper);
   translate: calc(var(--shift) * var(--side) * var(--phone) * 1.12 + var(--drag, 0px));
   transition:
     translate 500ms var(--ease-out),
@@ -75,7 +75,8 @@ html[dir='rtl'] .section {
 .screen {
   display: flex;
   flex-direction: column;
-  aspect-ratio: 9 / 16;
+  /* As tall as the message, and still a phone when the message is short. */
+  min-height: calc(var(--phone) * 1.15);
   overflow: hidden;
   background: #0a1014;
   border-radius: 2.15rem;
@@ -98,11 +99,6 @@ html[dir='rtl'] .section {
 }
 .chat {
   flex: 1;
-  min-height: 0;
-  /* As in WhatsApp, a short chat sits at the bottom. */
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
 }
 .shot {
   width: 100%;

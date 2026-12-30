@@ -20,9 +20,9 @@
   display: flex;
   align-items: center;
   min-height: 11rem;
-  background: #ffcc00;
+  background: var(--sun);
   border-radius: var(--radius);
-  color: #1d1d1d;
+  color: var(--ink);
   /* Two bites at the fold, like a paper ticket. */
   --ten: min(7.5rem, 28vw);
   --fold: var(--ten);
@@ -49,7 +49,7 @@
   place-items: center;
   align-self: stretch;
   width: var(--ten);
-  border-inline-end: 3px dashed #1d1d1d;
+  border-inline-end: 3px dashed var(--ink);
   font-family: var(--font-title), sans-serif;
   font-size: min(2.5rem, 9vw);
   font-weight: 800;

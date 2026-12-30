@@ -40,7 +40,7 @@
 /* One frame: the yellow lid of the gift, and what is inside opens below it. */
 .gift {
   margin-block-end: clamp(2rem, 5vw, 3.5rem);
-  border: 3px solid #ffcc00;
+  border: 3px solid var(--sun);
   border-radius: var(--radius);
   scroll-margin-block: 1rem;
 }
@@ -49,8 +49,8 @@
   align-items: center;
   gap: 1rem clamp(1rem, 4vw, 3rem);
   padding: clamp(1rem, 3vw, 2rem);
-  background: #ffcc00;
-  color: #1d1d1d;
+  background: var(--sun);
+  color: var(--ink);
 }
 .top > div:last-child {
   flex: 1;
@@ -72,7 +72,7 @@
   text-underline-offset: 0.35rem;
 }
 .toggle:focus-visible {
-  outline-color: #1d1d1d;
+  outline-color: var(--ink);
 }
 .inside {
   display: grid;
@@ -88,7 +88,7 @@
 }
 /* The window, on phones. The page behind it stays where it is. */
 .popup {
-  width: min(100vw - 1.5rem, 34rem);
+  width: min(100% - 1.5rem, 34rem);
   max-width: none;
   max-height: calc(100dvh - 1.5rem);
   margin: auto;
@@ -172,7 +172,7 @@
   transition: transform 500ms var(--ease-out);
 }
 .light {
-  fill: #fff;
+  fill: var(--paper);
   opacity: 0;
   transition: opacity 300ms ease 150ms;
 }

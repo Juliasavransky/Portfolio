@@ -10,6 +10,9 @@ import { canRead, pauseReading, resumeReading, startReading, stopReading } from 
 import { whatsappUrl } from '@/lib/site';
 import { resetToolbox, switchSide, useToolbox } from '@/lib/toolbox';
 
+/** A smaller move than this is not a change of direction. */
+const TURN = 8;
+
 /** The controls that follow the visitor: share, back to top, the accessibility menu and WhatsApp. */
 export default function FloatingTools() {
   const lang = useLang();
@@ -19,6 +22,8 @@ export default function FloatingTools() {
   const textSize = useTextSize();
   const { otherSide } = useToolbox();
   const [scrolled, setScrolled] = useState(false);
+  /** Scrolling down, so on a phone the buttons make room for the words. */
+  const [away, setAway] = useState(false);
   const [reading, setReading] = useState<'off' | 'on' | 'paused'>('off');
   const [noVoice, setNoVoice] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -27,7 +32,14 @@ export default function FloatingTools() {
   const selection = useRef('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const now = window.scrollY;
+      setScrolled(now > window.innerHeight * 0.6);
+      if (Math.abs(now - last) < TURN) return;
+      setAway(now > last);
+      last = now;
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -108,7 +120,7 @@ export default function FloatingTools() {
     <>
       {showGuide && <div ref={guide} className={styles.guide} aria-hidden='true' />}
 
-      <aside data-other-side={otherSide} aria-label={t.label}>
+      <aside data-other-side={otherSide} data-away={away} aria-label={t.label}>
         <div className={styles.second}>
           <FloatingTool id='share' name={t.share} hidden={!scrolled}>
             <button type='button' className={styles.tool} onClick={share} aria-label={t.share}>

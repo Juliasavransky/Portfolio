@@ -65,8 +65,8 @@ html[dir='rtl'] .line {
   width: 0.7rem;
   height: 1.9rem;
   background: linear-gradient(var(--clip-dark) 0 0) center 60% / 100% 2px no-repeat var(--clip);
-  --clip: #ffcc00;
-  --clip-dark: #1d1d1d;
+  --clip: var(--sun);
+  --clip-dark: var(--ink);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -74,9 +74,9 @@ html[dir='rtl'] .line {
 .photo a {
   display: block;
   padding: 5% 5% 0;
-  background: #fff;
-  border: 1px solid #7b7b7d;
-  color: #1d1d1d;
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  color: var(--ink);
   text-align: center;
   text-decoration: none;
   cursor: inherit;

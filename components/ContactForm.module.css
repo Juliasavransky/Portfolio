@@ -1,7 +1,6 @@
 /* The letter is white paper in every display setting, so its colors are fixed. */
 .form {
-  --ink: #1d1d1d;
-  --accent: #4b116f;
+  --accent: var(--plum);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere;
@@ -14,7 +13,7 @@
 .thanks {
   /* Seen only when the page is white as well. */
   border: 1px solid var(--grey);
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
 }
 .letter {
@@ -49,7 +48,7 @@
   width: 6rem;
   padding: 0.7rem 0.4rem 0.6rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--paper);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
@@ -92,10 +91,10 @@
   display: block;
   resize: vertical;
   /* Ruled paper: the lines move with the writing. */
-  background: repeating-linear-gradient(#0000 0 calc(2.25rem - 1px), var(--rule, #7b7b7d) calc(2.25rem - 1px) 2.25rem) local;
+  background: repeating-linear-gradient(#0000 0 calc(2.25rem - 1px), var(--rule, var(--stone)) calc(2.25rem - 1px) 2.25rem) local;
 }
 .field input {
-  border-block-end: 2px dashed var(--rule, #7b7b7d);
+  border-block-end: 2px dashed var(--rule, var(--stone));
 }
 @media (hover: hover) {
   .field :is(input, textarea):hover {
@@ -133,7 +132,7 @@
   gap: 0.6rem;
   justify-self: end;
   background: var(--ink);
-  color: #ffcc00;
+  color: var(--sun);
 }
 .send svg {
   width: 1.4em;
@@ -145,7 +144,7 @@
 @media (hover: hover) {
   .form .send:hover {
     background: var(--accent);
-    color: #fff;
+    color: var(--paper);
   }
 }
 /* At the bottom, where the send button was pressed. */

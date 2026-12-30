@@ -12,12 +12,12 @@
   max-width: 62rem;
   margin-inline: auto;
   padding: clamp(1.5rem, 5vw, 4rem);
-  background: #fff;
-  border: 2px solid #1d1d1d;
-  color: #1d1d1d;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
 }
 .paper :focus-visible {
-  outline-color: #4b116f;
+  outline-color: var(--plum);
 }
 
 /* A printed photo, held by a strip of tape */
@@ -27,8 +27,8 @@
   width: min(11rem, 60%);
   height: fit-content;
   padding: 0.6rem 0.6rem 2rem;
-  background: #fff;
-  border: 2px solid #1d1d1d;
+  background: var(--paper);
+  border: 2px solid var(--ink);
   rotate: -3deg;
 }
 .photo::before {
@@ -40,7 +40,7 @@
   width: min(5.5rem, 45%);
   height: 1.6rem;
   margin-inline: auto;
-  background: #4b116f;
+  background: var(--plum);
   rotate: 4deg;
 }
 .photo img {
@@ -77,7 +77,7 @@
 }
 /* The yellow is behind dark words, so nothing is lost without it. */
 .stroke {
-  background: linear-gradient(#ffcc00, #ffcc00) 0 88% / 0 0.55em no-repeat;
+  background: linear-gradient(var(--sun), var(--sun)) 0 88% / 0 0.55em no-repeat;
   font-weight: 700;
   transition: background-size 700ms 250ms var(--ease-in-out);
 }
@@ -94,8 +94,8 @@ html[dir='rtl'] .stroke {
   margin: 0;
   padding: 0;
   padding-inline-start: 1.25rem;
-  border-inline-start: 4px solid #ffcc00;
-  color: #4b116f;
+  border-inline-start: 4px solid var(--sun);
+  color: var(--plum);
   font-family: var(--font-hand), var(--font-title), sans-serif;
   font-size: clamp(1.875rem, 3vw, 2.375rem);
   font-weight: 700;
@@ -123,13 +123,13 @@ html[lang='en'] .name small {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: #4b116f;
+  color: var(--plum);
   font-weight: 700;
   text-underline-offset: 0.3em;
 }
 @media (hover: hover) {
   .reply:hover {
-    color: #1d1d1d;
+    color: var(--ink);
   }
 }
 @media (min-width: 800px) {

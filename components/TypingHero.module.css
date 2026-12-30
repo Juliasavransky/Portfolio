@@ -44,9 +44,9 @@ html:has(.hero[data-board='true']) {
   grid-row: 1;
   width: min(66rem, 100%);
   background: var(--bg);
-  border: 5px solid #fff;
+  border: 5px solid var(--paper);
   border-radius: 14px;
-  box-shadow: 0 0 0 2px #1d1d1d, 0 18px 40px rgb(0 0 0 / 0.45);
+  box-shadow: 0 0 0 2px var(--ink), 0 18px 40px rgb(0 0 0 / 0.45);
 }
 .bar {
   display: flex;
@@ -131,14 +131,31 @@ html:has(.hero[data-board='true']) {
   margin-block-end: 1.5rem;
   padding: 1rem 1.25rem 1.25rem;
   background: var(--bg);
-  border: 5px solid #fff;
+  border: 5px solid var(--paper);
   border-radius: 14px;
 }
 /* With room for it, the text and the buttons sit on the screen, beside the title. */
 @media (max-width: 899px) {
-  /* The way to a first call comes first on a phone. */
-  .lead {
-    order: 1;
+  /* The way to a first call comes before the keyboard on a phone, and the text after it. */
+  .hero {
+    grid-template-rows: repeat(4, auto) 1fr;
+  }
+  .early {
+    grid-row: 2;
+    margin-block-start: 0.75rem;
+  }
+  .words .cta,
+  .hero[data-board='true'] .early {
+    display: none;
+  }
+  .hero .hint {
+    grid-row: 3;
+  }
+  .hero :is(.keyboard, .small) {
+    grid-row: 4;
+  }
+  .hero .words {
+    grid-row: 5;
   }
   /* The hands disappear under the text, and do not come out below it. */
   .keyboard {
@@ -146,6 +163,9 @@ html:has(.hero[data-board='true']) {
   }
 }
 @media (min-width: 900px) {
+  .hero .early {
+    display: none;
+  }
   .hero .typed {
     --size: min(9.5cqi, 14svh, 6.5rem);
   }
@@ -198,9 +218,6 @@ html:has(.hero[data-board='true']) {
 .lead {
   max-width: 38em;
   text-wrap: pretty;
-}
-.lead span {
-  visibility: hidden;
 }
 .actions {
   display: flex;
@@ -263,10 +280,10 @@ html:has(.hero[data-board='true']) {
   gap: 0.6rem;
   min-height: 2.75rem;
   padding-inline: 1.1rem;
-  background: #ffcc00;
-  border: 3px solid #1d1d1d;
+  background: var(--sun);
+  border: 3px solid var(--ink);
   border-radius: 9px;
-  color: #1d1d1d;
+  color: var(--ink);
   font-size: 1.75rem;
   line-height: 1;
   text-shadow: none;
@@ -282,7 +299,7 @@ html:has(.hero[data-board='true']) {
   display: grid;
   align-items: center;
   min-height: 2.75rem;
-  text-decoration: underline #ffcc00 3px;
+  text-decoration: underline var(--sun) 3px;
   text-underline-offset: 0.25rem;
 }
 
@@ -295,10 +312,10 @@ html:has(.hero[data-board='true']) {
   width: min(47rem, 100%);
   padding: calc(var(--gap) * 2);
   margin-block-end: 1.5rem;
-  background: #fff;
+  background: var(--paper);
   border-radius: 16px;
-  box-shadow: 0 0 0 2px #1d1d1d, 0 14px 30px rgb(0 0 0 / 0.4);
-  color: #1d1d1d;
+  box-shadow: 0 0 0 2px var(--ink), 0 14px 30px rgb(0 0 0 / 0.4);
+  color: var(--ink);
 }
 .top,
 .bottom {
@@ -319,11 +336,11 @@ html:has(.hero[data-board='true']) {
   width: 100%;
   min-height: 3.5rem;
   padding: 0.25rem;
-  background: #fff;
-  border: 2px solid #1d1d1d;
+  background: var(--paper);
+  border: 2px solid var(--ink);
   border-radius: 9px;
-  box-shadow: 0 1px 0 #1d1d1d;
-  color: #1d1d1d;
+  box-shadow: 0 1px 0 var(--ink);
+  color: var(--ink);
   font-size: clamp(0.8rem, 1.6vw, 1rem);
   font-weight: 700;
   line-height: 1.05;
@@ -349,19 +366,19 @@ html:has(.hero[data-board='true']) {
 }
 /* Awake keys stand higher than the letters. One leads, and the others follow after the first press. */
 .keyboard[data-awake='first'] .magic[data-name='confetti'] {
-  background: #ffcc00;
+  background: var(--sun);
   animation: hop 900ms var(--ease-in-out) 500ms 3;
 }
 @keyframes hop {
   40% {
     transform: translateY(-11px);
-    box-shadow: 0 12px 0 #1d1d1d;
+    box-shadow: 0 12px 0 var(--ink);
   }
 }
 .keyboard[data-awake='all'] .magic,
 .keyboard[data-awake='first'] .magic[data-name='confetti'] {
   transform: translateY(-4px);
-  box-shadow: 0 5px 0 #1d1d1d;
+  box-shadow: 0 5px 0 var(--ink);
 }
 .keyboard[data-awake='all'] .magic:nth-child(2) {
   transition-delay: 120ms;
@@ -375,18 +392,18 @@ html:has(.hero[data-board='true']) {
 .keyboard[data-awake] .magic:active,
 .keyboard[data-awake] .magic[aria-pressed='true'],
 [data-down] .magic {
-  background: #ffcc00;
+  background: var(--sun);
   transform: translateY(0);
-  box-shadow: 0 1px 0 #1d1d1d;
+  box-shadow: 0 1px 0 var(--ink);
   transition-delay: 0ms;
 }
 .magic:focus-visible {
-  outline: 3px solid #4b116f;
+  outline: 3px solid var(--plum);
   outline-offset: -7px;
 }
 @media (hover: hover) {
   .keyboard:is([data-awake='all'], [data-awake='first']) .magic:hover {
-    background: #ffcc00;
+    background: var(--sun);
   }
 }
 .keys {
@@ -399,7 +416,7 @@ html:has(.hero[data-board='true']) {
   justify-content: space-between;
   height: clamp(1.9rem, 4.6svh, 2.9rem);
   padding: 0.15rem 0.35rem;
-  border: 1.5px solid #7b7b7d;
+  border: 1.5px solid var(--stone);
   border-radius: 7px;
   font-family: var(--font-title), sans-serif;
   font-size: clamp(0.7rem, 1.4vw, 0.95rem);
@@ -410,8 +427,8 @@ html:has(.hero[data-board='true']) {
   font-weight: 500;
 }
 .keys > span[data-down] {
-  background: #ffcc00;
-  border-color: #1d1d1d;
+  background: var(--sun);
+  border-color: var(--ink);
 }
 .hand {
   position: absolute;
@@ -441,11 +458,11 @@ html:has(.hero[data-board='true']) {
   aspect-ratio: 1;
   translate: -50% -50%;
   padding: 1.25rem;
-  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.85), transparent 28%), #ffcc00;
-  border: 9px solid #1d1d1d;
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.85), transparent 28%), var(--sun);
+  border: 9px solid var(--ink);
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #fff, 0 16px 30px rgb(0 0 0 / 0.45);
-  color: #4b116f;
+  box-shadow: 0 0 0 3px var(--paper), 0 16px 30px rgb(0 0 0 / 0.45);
+  color: var(--plum);
   font-family: var(--font-title), sans-serif;
   font-size: clamp(1.35rem, 2.3vw, 1.85rem);
   font-weight: 800;
@@ -461,21 +478,21 @@ html:has(.hero[data-board='true']) {
   left: 78%;
   width: 1.6rem;
   height: 7rem;
-  background: #1d1d1d;
+  background: var(--ink);
   border-radius: 0.8rem;
-  box-shadow: 0 0 0 3px #fff;
+  box-shadow: 0 0 0 3px var(--paper);
   rotate: -42deg;
   transform-origin: top;
 }
 /* Over a window the glass is clear. */
 .lens[data-clear='true'] {
   background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.35), transparent 24%);
-  border-color: #ffcc00;
-  box-shadow: 0 0 0 3px #1d1d1d, 0 16px 30px rgb(0 0 0 / 0.45);
+  border-color: var(--sun);
+  box-shadow: 0 0 0 3px var(--ink), 0 16px 30px rgb(0 0 0 / 0.45);
 }
 .lens[data-clear='true']::before {
-  background: #ffcc00;
-  box-shadow: 0 0 0 3px #1d1d1d;
+  background: var(--sun);
+  box-shadow: 0 0 0 3px var(--ink);
 }
 /* A finger drags the glass itself, and the page still scrolls around it. */
 @media (hover: none) {
@@ -506,31 +523,31 @@ html:has(.hero[data-board='true']) {
   pointer-events: none;
 }
 .monitor.code {
-  background: #4b116f;
-  color: #fff;
+  background: var(--plum);
+  color: var(--paper);
 }
 .code .bar {
   min-height: 2.75rem;
-  border-color: #ffcc00;
+  border-color: var(--sun);
 }
 .code em {
-  color: #ffcc00;
+  color: var(--sun);
 }
 .code .typed > div,
 .code .typed > div:last-child {
-  color: #4b116f;
-  -webkit-text-stroke: 5px #ffcc00;
+  color: var(--plum);
+  -webkit-text-stroke: 5px var(--sun);
   paint-order: stroke fill;
 }
 .code :is(.typed, .lead, .topic) {
-  outline: 1px dashed #ffcc00;
+  outline: 1px dashed var(--sun);
 }
 /* Lines of code under the outlined words */
 .source {
   position: absolute;
   z-index: -1;
   inset: 0.5rem 1rem 0;
-  color: #fff;
+  color: var(--paper);
   font-size: 0.85rem;
   line-height: 1.75;
   text-align: left;
@@ -541,17 +558,17 @@ html:has(.hero[data-board='true']) {
   z-index: 0;
 }
 .words.code {
-  color: #fff;
+  color: var(--paper);
 }
 .code .cta,
 .code .second {
   background: none;
   border-style: dashed;
-  color: #ffcc00;
+  color: var(--sun);
 }
 .tag {
   margin-inline: 0.3rem;
-  color: #ffcc00;
+  color: var(--sun);
   font-family: var(--font-tag), cursive;
   font-size: 1.35rem;
   font-style: normal;
@@ -566,7 +583,7 @@ html:has(.hero[data-board='true']) {
 }
 @media (max-width: 899px) {
   .words.code {
-    background: #4b116f;
+    background: var(--plum);
   }
 }
 
