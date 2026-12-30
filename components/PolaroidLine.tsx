@@ -209,7 +209,7 @@ export default function PolaroidLine({ projects }: { projects: Project[] }) {
       {count > 1 && (
         <div className={styles.controls}>
           <button type='button' aria-label={t.previous} aria-disabled={!loops && active === 0} onClick={() => next(-1)}>
-            <span aria-hidden='true'>{lang === 'he' ? '>' : '<'}</span>
+            <span aria-hidden='true' dir='ltr'>{lang === 'he' ? '>' : '<'}</span>
           </button>
           <input
             type='range'
@@ -221,7 +221,7 @@ export default function PolaroidLine({ projects }: { projects: Project[] }) {
             onChange={(e) => show(Number(e.target.value) - 1)}
           />
           <button type='button' aria-label={t.next} aria-disabled={!loops && active === count - 1} onClick={() => next(1)}>
-            <span aria-hidden='true'>{lang === 'he' ? '<' : '>'}</span>
+            <span aria-hidden='true' dir='ltr'>{lang === 'he' ? '<' : '>'}</span>
           </button>
           <span className={styles.count} dir='ltr' aria-hidden='true'>
             {active + 1} / {count}
