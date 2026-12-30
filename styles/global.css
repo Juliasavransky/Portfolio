@@ -6,6 +6,14 @@
   --grey: #7b7b7d;
   --white: #fff;
 
+  /* The same five colors on drawn objects (paper, screens, the keyboard, the phones),
+     which keep their colors when the accessibility menu changes the page. */
+  --ink: #1d1d1d;
+  --sun: #ffcc00;
+  --plum: #4b116f;
+  --stone: #7b7b7d;
+  --paper: #fff;
+
   --radius: 3px;
   --gutter: clamp(1rem, 4vw, 3rem);
   /* Height of the printed dots between two colors (components/Dots.tsx). */

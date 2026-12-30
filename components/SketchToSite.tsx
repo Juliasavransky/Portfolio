@@ -6,7 +6,7 @@ import { useLang, useT } from '@/lib/i18n';
 import { useBroom } from '@/lib/useBroom';
 
 const Drawing = ({ paths, box, className }: { paths: string[]; box: string; className: string }) => (
-  <svg viewBox={box} className={className}>
+  <svg viewBox={box} className={className} aria-hidden='true'>
     {paths.map((d, i) => (
       <path key={d} d={d} pathLength={1} style={{ '--turn': i } as CSSProperties} />
     ))}

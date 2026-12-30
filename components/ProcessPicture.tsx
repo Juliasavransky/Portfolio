@@ -43,7 +43,7 @@ const OVER: Layer[] = [
 
 function Lines({ layers, stage, className }: { layers: Layer[]; stage: number; className: string }) {
   return (
-    <svg viewBox={BOX} className={className}>
+    <svg viewBox={BOX} className={className} aria-hidden='true'>
       {layers.map(({ name, from, to = LAST, paths }) => (
         <g key={name + from + to + paths.length} className={styles[name]} data-shown={stage >= from && stage <= to}>
           {paths.map((d, i) => (
@@ -102,7 +102,7 @@ export default function ProcessPicture({ stage: target, title, site }: { stage: 
         </div>
         <Lines layers={[...OVER, { name: 'alive', from: LAST, paths: site.tablet.pencil }]} stage={stage} className={styles.lines} />
         {/* The site also answers to a click, and fits a phone. */}
-        <svg viewBox='0 0 60 60' className={styles.click} data-shown={stage === 4}>
+        <svg viewBox='0 0 60 60' className={styles.click} aria-hidden='true' data-shown={stage === 4}>
           <path d='M22 22l10 34 7-14 15-5z' />
           <path d='M14 4l3 9M3 15l9 3M27 5l-2 8' />
         </svg>

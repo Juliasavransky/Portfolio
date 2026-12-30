@@ -225,7 +225,7 @@
 }
 
 .menu {
-  width: min(26rem, 100vw);
+  width: min(26rem, 100%);
   max-width: none;
   height: 100dvh;
   max-height: none;

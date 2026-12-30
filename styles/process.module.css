@@ -136,7 +136,7 @@
 }
 .compare button[aria-pressed='true'] {
   background: var(--yellow);
-  color: #1d1d1d;
+  color: var(--ink);
 }
 .compare button:focus-visible {
   outline: 3px solid var(--white);

@@ -20,7 +20,7 @@
 .runner svg {
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 0 2px #1d1d1d);
+  filter: drop-shadow(0 0 2px var(--ink));
 }
 .body {
   animation: bob 180ms ease-in-out infinite alternate;

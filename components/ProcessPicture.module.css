@@ -13,10 +13,10 @@
 }
 /* The picture shows a site with its own colours, so the light mode leaves it as it is. */
 html[data-a11y~='light'] .frame {
-  --bg: #1d1d1d;
-  --white: #fff;
-  --yellow: #ffcc00;
-  --purple: #4b116f;
+  --bg: var(--ink);
+  --white: var(--paper);
+  --yellow: var(--sun);
+  --purple: var(--plum);
 }
 html[lang='en'] .frame {
   --sketch-x: 45%;

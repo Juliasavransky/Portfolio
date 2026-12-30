@@ -34,10 +34,10 @@ html[dir='rtl'] .section {
   width: var(--phone);
   padding: 0.6rem;
   /* A phone stays dark in every color setting. */
-  background: #1d1d1d;
+  background: var(--ink);
   border: 2px solid var(--purple);
   border-radius: 2.75rem;
-  color: #fff;
+  color: var(--paper);
   translate: calc(var(--shift) * var(--side) * var(--phone) * 1.12 + var(--drag, 0px));
   transition:
     translate 500ms var(--ease-out),
