@@ -94,4 +94,18 @@ export const testimonials: Testimonial[] = [
       en: 'Number one, Yulia, you are an asset to business owners',
     },
   },
+  {
+    // A comment on Julia's Facebook post, 2027-01-01. Words only, so it shows as text.
+    id: 'orly-facebook',
+    name: { he: 'Or-ly Katzir Ben-shlush', en: 'Or-ly Katzir Ben-shlush' },
+    role: null,
+    photo: null,
+    image: null,
+    message:
+      'יוליה המדהימה, עשית עבודה מעולה עם הפרויקט שלנו, מקצועית נטו וסופר מוכשרת! ממליצה בחום ומודה לך מקרב לב.',
+    quote: {
+      he: 'יוליה המדהימה, עשית עבודה מעולה עם הפרויקט שלנו, מקצועית נטו וסופר מוכשרת! ממליצה בחום ומודה לך מקרב לב.',
+      en: 'Amazing Yulia, you did an excellent job on our project, truly professional and super talented! I warmly recommend you and thank you from the bottom of my heart.',
+    },
+  },
 ];
