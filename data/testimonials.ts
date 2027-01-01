@@ -6,8 +6,8 @@ export type Testimonial = {
   name: Localized;
   role: Localized | null;
   photo: string | null;
-  /** WhatsApp screenshot, cropped to the client's message. */
-  image: { src: string; width: number; height: number };
+  /** WhatsApp screenshot, cropped to the client's message. Words from elsewhere have none and show as text only. */
+  image: { src: string; width: number; height: number } | null;
   /** The whole message as written. It is the text alternative of the screenshot. */
   message: string;
   /** Exact words from the message, shortened. The English is a translation. */
@@ -66,6 +66,32 @@ export const testimonials: Testimonial[] = [
     quote: {
       he: 'הכל מתאים לי כמו כפפה ליד, עשית כל מה שאפשר כדי שהעריכה תהיה לי קלה ואינטואיטיבית.',
       en: 'It all fits me like a glove. You did everything you could to make editing easy and intuitive for me.',
+    },
+  },
+  {
+    // A comment on Julia's Instagram post, 2027-01-01. Words only, so it shows as text.
+    id: 'mati-instagram',
+    name: { he: 'מתי מור', en: 'Mati Mor' },
+    role: { he: 'נומרולוגית', en: 'Numerologist' },
+    photo: null,
+    image: null,
+    message: 'אנחנו כבר יחד מזה זמן ואת ממש מקצועית ואלופה🙌❤️',
+    quote: {
+      he: 'אנחנו כבר יחד מזה זמן ואת ממש מקצועית ואלופה',
+      en: 'We have been together for a while now, and you are truly professional and a champion',
+    },
+  },
+  {
+    // A comment on Julia's Instagram post, 2027-01-01. Words only, so it shows as text.
+    id: 'havaya',
+    name: { he: 'Havaya Gems', en: 'Havaya Gems' },
+    role: { he: 'חנות קריסטלים', en: 'Crystal shop' },
+    photo: null,
+    image: null,
+    message: 'מספר אחת🙌 יוליה את נכס לבעלי עסקים❤️❤️❤️❤️',
+    quote: {
+      he: 'מספר אחת, יוליה את נכס לבעלי עסקים',
+      en: 'Number one, Yulia, you are an asset to business owners',
     },
   },
 ];

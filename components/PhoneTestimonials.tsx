@@ -1,8 +1,13 @@
 import Image from 'next/image';
 import { type PointerEvent, useRef, useState } from 'react';
 import styles from './PhoneTestimonials.module.css';
-import { testimonials } from '@/data/testimonials';
+import { type Testimonial, testimonials as all } from '@/data/testimonials';
 import { useLang, useT } from '@/lib/i18n';
+
+/** The phones show WhatsApp screenshots only. Words from elsewhere stay in the text list. */
+const testimonials = all.filter(
+  (item): item is Testimonial & { image: NonNullable<Testimonial['image']> } => item.image !== null
+);
 
 /** A swipe counts when it is long enough, or quick enough. */
 const SWIPE = 60;
